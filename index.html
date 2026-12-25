@@ -195,8 +195,9 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 /* ---------- bottom nav ---------- */
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
   border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
-.nav .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;color:#8D9A92;font-size:10.5px;font-weight:700}
+.nav .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 1px;min-height:48px;color:#8D9A92;font-size:10px;font-weight:700;line-height:1.2}
+.nav .ic{width:20px;height:20px}
 .nav button.on{color:var(--emerald-d)}
 .nav button.on .ic{stroke-width:2.3}
 .nav button.on .dot{opacity:1}
@@ -328,6 +329,8 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   var DAD_CATS = ['المصروف الشخصي','المواصلات','الهاتف والإنترنت','الملابس','العناية الشخصية','العلاج والأدوية','الخروجات والزيارات','الهدايا','الجمعيات','الادخار الشخصي'];
   function catsFor(who){ return who === 'dad' ? DAD_CATS : MOM_CATS; }
   function personName(who){ return who === 'dad' ? 'بابا' : 'ماما'; }
+  function lastPerson(){ var p = (S && S.meta && S.meta.lastPerson); return p === 'dad' ? 'dad' : 'mom'; }
+  function setLastPerson(who){ if (!S.meta) S.meta = {}; S.meta.lastPerson = (who === 'dad') ? 'dad' : 'mom'; persist(); }
 
   /* ---------------- tiny helpers ---------------- */
   function $(s, r){ return (r||document).querySelector(s); }
@@ -525,6 +528,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     { key:'home',    label:'الرئيسية', icon:'home' },
     { key:'market',  label:'السوق',    icon:'store' },
     { key:'kids',    label:'أولادي',   icon:'users' },
+    { key:'dad',     label:'بابا',     icon:'wallet' },
     { key:'reports', label:'التقارير',  icon:'chart' },
     { key:'settings',label:'الإعدادات', icon:'gear' }
   ];
@@ -562,6 +566,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     var on = route.name;
     if (on === 'expenses' || on === 'envelopes' || on === 'lesson') on = 'home';
     if (on === 'kid') on = 'kids';
+    if (on === 'person') on = (route.params.who === 'dad') ? 'dad' : '';
     navEl.innerHTML = '<div class="in">' + TABS.map(function(t){
       return '<button data-act="tab" data-val="'+t.key+'" class="'+(on===t.key?'on':'')+'">'+icon(t.icon)+
              '<span>'+t.label+'</span><i class="dot"></i></button>';
@@ -1098,10 +1103,17 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     var other = (key === 'dad') ? 'mom' : 'dad';
 
     return ''+
-      '<div class="top"><button class="iconbtn" data-act="go" data-val="home" style="margin-top:6px">'+icon('back')+'</button>'+
-        '<div class="grow"><h1 style="font-size:20px">مصروف '+personName(key)+'</h1>'+
-        '<div class="sub">ظرف مستقل — مش داخل في ظرف '+personName(other)+'</div></div>'+
-        '<button class="iconbtn" data-act="person" data-val="'+other+'" style="margin-top:8px" title="روحي لمصروف '+personName(other)+'">'+icon('users','sm')+'</button></div>'+
+      '<div class="top"><div class="grow"><h1>مصروف '+personName(key)+'</h1>'+
+        '<div class="sub">ظرف مستقل — مش داخل في ظرف '+personName(other)+'</div></div></div>'+
+
+      '<div class="two" style="margin-bottom:14px">'+
+        ['mom','dad'].map(function(w){
+          var a = envAlloc(w), sp2 = envPaid(w, mk), act = (w === key);
+          return '<button data-act="person" data-val="'+w+'" class="card" style="text-align:right;padding:12px;border:1.5px solid '+(act?'var(--emerald)':'var(--line)')+';background:'+(act?'var(--emerald-l)':'#fff')+';box-shadow:none">'+
+            '<div class="row" style="gap:6px"><b style="font-size:15px">'+personName(w)+'</b>'+(act?'<span class="tag paid">ظاهر</span>':'')+'</div>'+
+            '<div class="num" style="font-weight:800;font-size:18px;margin-top:2px">'+EG(sp2)+'</div>'+
+            '<div class="tiny muted">من '+EG(a)+'</div></button>';
+        }).join('')+'</div>'+
 
       '<div class="card">'+
         '<div class="between"><div><div class="small muted">المخصص الشهر ده</div>'+
@@ -1704,7 +1716,10 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     var act = el.getAttribute('data-act');
     var val = el.getAttribute('data-val');
     switch (act){
-      case 'tab': go(val); break;
+      case 'tab':
+        if (val === 'dad') go('person', { who: 'dad' });
+        else go(val);
+        break;
       case 'go': go(val); break;
       case 'closesheet': closeSheet(); break;
 
@@ -1733,7 +1748,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         break;
 
       case 'openenv': openEnv(val); break;
-      case 'person': go('person', { who: val }); break;
+      case 'person': setLastPerson(val); go('person', { who: val }); break;
       case 'newpersonal':
         var bits = String(val||'').split('|');
         route.params = { env: bits[0] === 'dad' ? 'dad' : 'mom', cat: bits[1] || '' };
