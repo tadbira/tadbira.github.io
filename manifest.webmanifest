@@ -1,0 +1,17 @@
+{
+  "name": "تدبيرة — كل جنيه محسوب",
+  "short_name": "تدبيرة",
+  "description": "ميزانية البيت المصري: مصاريف، أظرف، أولاد ودروس، وأسعار السوق.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF5EA",
+  "theme_color": "#0E7C5A",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
