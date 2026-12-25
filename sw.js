@@ -1,4 +1,4 @@
-var C = 'tadbira-v1';
+var C = 'tadbira-v2';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
@@ -17,6 +17,14 @@ self.addEventListener('fetch', function (e) {
       caches.open(C).then(function (c) { c.put('./index.html', cp); });
       return r;
     }).catch(function () { return caches.match('./index.html'); }));
+    return;
+  }
+  if (req.url.indexOf('/data/') !== -1) {
+    e.respondWith(fetch(req).then(function (r) {
+      var cp = r.clone();
+      caches.open(C).then(function (c) { c.put(req, cp); });
+      return r;
+    }).catch(function () { return caches.match(req); }));
     return;
   }
   e.respondWith(caches.match(req).then(function (r) {

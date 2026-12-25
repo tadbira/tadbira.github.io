@@ -108,6 +108,7 @@ input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
 .eicon.transport{background:#E7F3F1;color:#2C7C71}
 .eicon.bills{background:#F3EEE6;color:#8A6E45}
 .eicon.mom{background:#FCEBE9;color:#B4554A}
+.eicon.dad{background:#E8EEF9;color:#3D5A8A}
 .eicon.emergency{background:#FBF0DC;color:#A97C24}
 .eicon.savings{background:#E5F4EA;color:#2F7D4F}
 .envrow .nm{font-weight:700;font-size:14.5px}
@@ -130,6 +131,7 @@ input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
 .tag{font-size:10.5px;padding:2px 7px;border-radius:99px;font-weight:700;display:inline-block}
 .tag.exp{background:var(--orange-l);color:var(--orange-d)}
 .tag.paid{background:var(--emerald-l);color:var(--emerald-d)}
+.tag.net{background:#EFF3F9;color:#3D5A7A}
 
 /* ---------- empty ---------- */
 .empty{text-align:center;padding:26px 14px;color:var(--muted)}
@@ -299,13 +301,14 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   var UNITS = ['كيلو','نصف كيلو','لتر','علبة','دستة','رغيف','شيكارة','زجاجة','كرتونة','قطعة'];
 
   var ENV = [
-    { key:'food',      name:'الأكل والشرب',        icon:'cart',      share:.30, color:'food' },
-    { key:'home',      name:'طلبات البيت',          icon:'tag',       share:.12, color:'home' },
+    { key:'food',      name:'الأكل والشرب',        icon:'cart',      share:.29, color:'food' },
+    { key:'home',      name:'طلبات البيت',          icon:'tag',       share:.11, color:'home' },
     { key:'kids',      name:'مصروف الأولاد',        icon:'users',     share:.10, color:'kids' },
     { key:'lessons',   name:'الدروس والحضانة',      icon:'book',      share:.14, color:'lessons' },
     { key:'transport', name:'المواصلات',            icon:'bus',       share:.07, color:'transport' },
-    { key:'bills',     name:'الفواتير والالتزامات',  icon:'wallet',    share:.17, color:'bills' },
+    { key:'bills',     name:'الفواتير والالتزامات',  icon:'wallet',    share:.15, color:'bills' },
     { key:'mom',       name:'مصروف ماما',           icon:'coin',      share:.04, color:'mom' },
+    { key:'dad',       name:'مصروف بابا',           icon:'wallet',    share:.04, color:'dad' },
     { key:'emergency', name:'ظرف الطوارئ',          icon:'bell',      share:.03, color:'emergency' },
     { key:'savings',   name:'ظرف الادخار',          icon:'trend',     share:.03, color:'savings' }
   ];
@@ -321,6 +324,10 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     { cat:'مستلزمات البيت', items:['مسحوق غسيل','منظفات','صابون','مناديل','حفاضات'] }
   ];
   var SOURCES = ['سوق محلي','سوبر ماركت','سوق العبور','بوابة الأسعار','تاني'];
+  var MOM_CATS = ['المصروف الشخصي','الملابس','مستحضرات التجميل','العناية الشخصية','المواصلات','الهاتف والإنترنت','العلاج والأدوية','الخروجات والزيارات','الهدايا','الجمعيات','الادخار الشخصي'];
+  var DAD_CATS = ['المصروف الشخصي','المواصلات','الهاتف والإنترنت','الملابس','العناية الشخصية','العلاج والأدوية','الخروجات والزيارات','الهدايا','الجمعيات','الادخار الشخصي'];
+  function catsFor(who){ return who === 'dad' ? DAD_CATS : MOM_CATS; }
+  function personName(who){ return who === 'dad' ? 'بابا' : 'ماما'; }
 
   /* ---------------- tiny helpers ---------------- */
   function $(s, r){ return (r||document).querySelector(s); }
@@ -331,11 +338,40 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   function iso(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
   function todayISO(){ return iso(new Date()); }
   function mkOf(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1); }
-  function curMK(){ return mkOf(new Date()); }
+  /* ---- budget cycle: starts on setup.cycleStart (1..28) ---- */
+  function cycleStartDay(){
+    var d = num(S && S.setup && S.setup.cycleStart);
+    return (d >= 1 && d <= 28) ? Math.round(d) : 1;
+  }
+  function cycleStartFor(dateISO){
+    var d = parseISO(dateISO), sd = cycleStartDay();
+    if (d.getDate() >= sd) return iso(new Date(d.getFullYear(), d.getMonth(), sd));
+    return iso(new Date(d.getFullYear(), d.getMonth()-1, sd));
+  }
+  function cycleEnd(startISO){
+    var d = parseISO(startISO), sd = cycleStartDay();
+    return iso(new Date(d.getFullYear(), d.getMonth()+1, sd-1));
+  }
+  function curCycle(){ return cycleStartFor(todayISO()); }
+  function cycleDayCount(startISO){ return daysBetween(startISO, cycleEnd(startISO)) + 1; }
+  function cycleDayIndex(startISO){ return Math.max(1, daysBetween(startISO, todayISO()) + 1); }
+  function cycleDaysLeft(startISO){ return Math.max(0, daysBetween(todayISO(), cycleEnd(startISO)) + 1); }
+  function prevCycle(startISO){ var s2 = parseISO(startISO); return cycleStartFor(iso(new Date(s2.getFullYear(), s2.getMonth(), s2.getDate()-1))); }
+  function nextCycle(startISO){ var e2 = parseISO(cycleEnd(startISO)); return cycleStartFor(iso(new Date(e2.getFullYear(), e2.getMonth(), e2.getDate()+1))); }
+  function cycleLabel(startISO){
+    var s2 = parseISO(startISO), e2 = parseISO(cycleEnd(startISO));
+    var sameYear = s2.getFullYear() === e2.getFullYear();
+    return 'من ' + s2.getDate() + ' ' + MONTHS[s2.getMonth()] + (sameYear ? '' : ' ' + s2.getFullYear()) +
+           ' لـ ' + e2.getDate() + ' ' + MONTHS[e2.getMonth()] + ' ' + e2.getFullYear();
+  }
+  function nextDueOnOrAfter(day, fromISO){
+    var f = parseISO(fromISO), dd = clamp(num(day)||1, 1, 28);
+    var d = new Date(f.getFullYear(), f.getMonth(), dd);
+    if (iso(d) < fromISO) d = new Date(f.getFullYear(), f.getMonth()+1, dd);
+    return iso(d);
+  }
   function parseISO(s){ var p=String(s||'').split('-'); return new Date(+p[0], (+p[1]||1)-1, +p[2]||1, 12, 0, 0); }
   function mkParts(mk){ var p=String(mk).split('-'); return { y:+p[0], m:+p[1] }; }
-  function mkLabel(mk){ var p=mkParts(mk); return MONTHS[p.m-1]+' '+p.y; }
-  function daysInMonth(mk){ var p=mkParts(mk); return new Date(p.y, p.m, 0).getDate(); }
   function daysBetween(aISO, bISO){ return Math.round((parseISO(bISO)-parseISO(aISO))/86400000); }
   function fmt(n, dec){
     var v = isFinite(n)? n : 0;
@@ -382,6 +418,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   }
   function normalize(s){
     s = s || blank();
+    if (s.setup && !s.setup.cycleStart) s.setup.cycleStart = 1;
     s.kids = s.kids || []; s.expenses = s.expenses || []; s.lessons = s.lessons || [];
     s.prices = s.prices || []; s.env = s.env || {};
     ENV.forEach(function(e){ if (!s.env[e.key]) s.env[e.key] = { alloc:0 }; });
@@ -401,9 +438,10 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   function income(){ return num(S.setup && S.setup.income); }
   function savingsTarget(){ return num(S.setup && S.setup.savingsTarget); }
 
-  function expIn(mk, filter){
+  function inCycle(e, startISO){ return cycleStartFor(e.date) === startISO; }
+  function expIn(startISO, filter){
     return S.expenses.filter(function(e){
-      if (mk && String(e.date).slice(0,7) !== mk) return false;
+      if (startISO && !inCycle(e, startISO)) return false;
       if (filter && !filter(e)) return false;
       return true;
     });
@@ -439,34 +477,33 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   }
 
   function upcoming(){
-    var out = [], now = new Date(), mk = curMK(), dim = daysInMonth(mk), today = now.getDate();
+    var out = [], cur = curCycle(), end = cycleEnd(cur), today = todayISO();
     ((S.setup && S.setup.commitments) || []).forEach(function(c){
-      var day = clamp(num(c.day) || 1, 1, dim);
-      out.push({ kind:'commit', name: c.name || 'التزام', amount: num(c.amount), date: mk+'-'+pad2(day), day: day, id: c.id });
+      var due = nextDueOnOrAfter(c.day, today);
+      if (due > end) return;
+      out.push({ kind:'commit', name: c.name || 'التزام', amount: num(c.amount), date: due, id: c.id });
     });
     S.lessons.forEach(function(l){
-      if (!l.nextDue) return;
-      if (String(l.nextDue).slice(0,7) !== mk) return;
+      if (!l.nextDue || l.nextDue < today || l.nextDue > end) return;
       var k = kidById(l.kidId);
-      out.push({ kind:'lesson', name: (l.subject||'درس') + (k? ' — '+k.name : ''), amount: Math.max(0, lessonMonthly(l) - lessonPaid(l)),
-                 date: l.nextDue, day: parseISO(l.nextDue).getDate(), id: l.id });
+      out.push({ kind:'lesson', name: (l.subject||'درس') + (k? ' — '+k.name : ''), amount: Math.max(0, lessonMonthly(l) - lessonPaid(l)), date: l.nextDue, id: l.id });
     });
     S.kids.forEach(function(k){
-      if (k.nursery && k.nurseryDue && String(k.nurseryDue).slice(0,7) === mk){
-        out.push({ kind:'nursery', name:'حضانة '+(k.name||''), amount: Math.max(0, num(k.nurseryMonthly) - num(k.nurseryPaid)), date: k.nurseryDue, day: parseISO(k.nurseryDue).getDate(), id: k.id });
+      if (k.nursery && k.nurseryDue && k.nurseryDue >= today && k.nurseryDue <= end){
+        out.push({ kind:'nursery', name:'حضانة '+(k.name||''), amount: Math.max(0, num(k.nurseryMonthly) - num(k.nurseryPaid)), date: k.nurseryDue, id: k.id });
       }
     });
-    out.sort(function(a,b){ return a.day - b.day; });
-    out.forEach(function(o){ o.daysLeft = daysBetween(todayISO(), o.date); });
+    out.sort(function(a,b){ return a.date.localeCompare(b.date); });
+    out.forEach(function(o){ o.daysLeft = daysBetween(today, o.date); });
     return out;
   }
 
   function alerts(){
-    var a = [], mk = curMK(), b = budget(), spent = paidIn(mk);
+    var a = [], mk = curCycle(), b = budget(), spent = paidIn(mk);
     if (b > 0){
       var used = pct(spent, b);
-      if (used >= 100) a.push({ t:'الميزانية خلصت', d:'صرفتي '+EG(spent)+' من '+EG(b)+' هذا الشهر.', c:'bad' });
-      else if (used >= 80) a.push({ t:'قربتي تخلصي الميزانية', d:'استهلكتي '+Math.round(used)+'% من ميزانية الشهر.', c:'warn' });
+      if (used >= 100) a.push({ t:'الميزانية خلصت', d:'صرفتي '+EG(spent)+' من '+EG(b)+' في الدورة دي.', c:'bad' });
+      else if (used >= 80) a.push({ t:'قربتي تخلصي الميزانية', d:'استهلكتي '+Math.round(used)+'% من ميزانية الدورة.', c:'warn' });
     }
     ENV.forEach(function(e){
       var al = envAlloc(e.key), sp = envPaid(e.key, mk);
@@ -507,6 +544,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       case 'home':      html = screenHome(); break;
       case 'expenses':  html = screenExpenses(); break;
       case 'envelopes': html = screenEnvelopes(); break;
+      case 'person':    html = screenPerson(route.params.who || 'mom'); break;
       case 'kids':      html = screenKids(); break;
       case 'kid':       html = screenKid(route.params.id); break;
       case 'lessons':   html = screenLessons(); break;
@@ -552,7 +590,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   /* ============================================================
      WIZARD — first run
      ============================================================ */
-  var wiz = { step:0, name:'', gov:'القليوبية', area:'', familySize:5, kidsCount:0, kids:[], income:'', budget:'', savings:'', commitments:[], err:'' };
+  var wiz = { step:0, name:'', gov:'القليوبية', area:'', familySize:5, kidsCount:0, kids:[], income:'', budget:'', savings:'', cycle:1, commitments:[], err:'' };
 
   function wizSyncKids(){
     var n = clamp(num(wiz.kidsCount), 0, 10);
@@ -628,7 +666,10 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         '</div>'+
         '<div class="field"><label>مبلغ عايزة تدخريه كل شهر</label>'+
           '<input class="input num" id="w-sav" data-wiz="savings" inputmode="decimal" placeholder="1000" value="'+esc(wiz.savings)+'">'+
-          '<div class="hint">لو مش عارفة، سيبيه فاضي وحنا نقترح.</div></div>';
+          '<div class="hint">لو مش عارفة، سيبيه فاضي وحنا نقترح.</div></div>'+
+        '<div class="field"><label>الشهر بتبدأ من يوم كام؟</label>'+
+          '<select class="input" id="w-cycle" data-wiz="cycle">'+dayOptions(wiz.cycle||1)+'</select>'+
+          '<div class="hint">لو ميزانيتك بتبدأ مع المرتب يوم 25، اختاري 25. آخر اختيار 28 عشان كل دورة تبقى كاملة.</div></div>';
     } else {
       var total = sum(wiz.commitments, function(c){ return c.amount; });
       body =
@@ -697,6 +738,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       income: num(wiz.income) || num(wiz.budget),
       budget: num(wiz.budget),
       savingsTarget: num(wiz.savings),
+      cycleStart: clamp(Math.round(num(wiz.cycle)) || 1, 1, 28),
       commitments: wiz.commitments.filter(function(c){ return c.name.trim() && num(c.amount)>0; }).map(function(c){
         return { id: uid('c'), name: c.name.trim(), amount: num(c.amount), day: clamp(num(c.day)||1,1,31) };
       }),
@@ -736,34 +778,29 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   /* ============================================================
      HOME
      ============================================================ */
-  function prevMK(mk){
-    var p = mkParts(mk); var m = p.m-1, y = p.y;
-    if (m === 0){ m = 12; y -= 1; }
-    return y+'-'+pad2(m);
-  }
-
   function screenHome(){
-    var mk = curMK(), b = budget(), spent = paidIn(mk), expd = expectedIn(mk);
+    var mk = curCycle(), b = budget(), spent = paidIn(mk), expd = expectedIn(mk);
     var rem = b - spent;
-    var dim = daysInMonth(mk), today = new Date().getDate();
-    var daysLeft = Math.max(1, dim - today + 1);
+    var today = cycleDayIndex(mk);
+    var daysLeft = Math.max(1, cycleDaysLeft(mk));
     var avg = today > 0 ? spent/today : 0;  // المصروف ÷ أيام الشهر اللي عدّت (بما فيهم النهاردة)
     var perDay = rem/daysLeft;
     var used = pct(spent, b);
     var todaySpent = sum(expIn(mk), function(e){ return (e.date===todayISO() && e.status!=='expected') ? e.amount : 0; });
     var kidsSpent = sum(expIn(mk), function(e){ return (e.status!=='expected' && (e.kidId || e.env==='kids' || e.env==='lessons')) ? e.amount : 0; });
     var foodSpent = envPaid('food', mk);
-    var pmk = prevMK(mk), pspent = paidIn(pmk);
+    var pmk = prevCycle(mk), pspent = paidIn(pmk);
     var diff = spent - pspent;
     var name = (S.setup.motherName||'').split(' ')[0];
     var al = alerts();
     var ups = upcoming().filter(function(u){ return u.daysLeft >= 0; }).slice(0,3);
     var recent = expIn(mk).slice().sort(function(a,b2){ return a.date===b2.date ? (b2.created||0)-(a.created||0) : b2.date.localeCompare(a.date); }).slice(0,4);
 
-    var envRows = ['food','home','kids','lessons','transport','bills'].map(function(k){
+    var envRows = ['food','home','kids','lessons','transport','bills','mom','dad'].map(function(k){
       var e = ENVMAP[k], al2 = envAlloc(k), sp = envPaid(k, mk), rest = al2 - sp;
       var p = pct(sp, al2);
-      return '<div class="envrow" data-act="openenv" data-val="'+k+'">'+
+      var act = (k === 'mom' || k === 'dad') ? 'person' : 'openenv';
+      return '<div class="envrow" data-act="'+act+'" data-val="'+k+'">'+
         '<div class="eicon '+e.color+'">'+icon(e.icon)+'</div>'+
         '<div class="grow"><div class="nm">'+e.name+'</div><div class="amt num">'+EG(sp)+' من '+EG(al2)+'</div>'+
           '<div class="mini"><i class="'+(p>=100?'over':(p>=80?'warn':''))+'" style="width:'+clamp(p,0,100)+'%"></i></div></div>'+
@@ -776,7 +813,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       '<div class="top">'+
         '<div class="grow"><div class="hello">'+greet()+'</div>'+
           '<h1>'+esc(name || 'أهلاً بيكي')+'</h1>'+
-          '<div class="sub">ميزانية بيتك لشهر '+mkLabel(mk)+'</div></div>'+
+          '<div class="sub">'+cycleLabel(mk)+'</div></div>'+
         '<div class="avatar" data-act="tab" data-val="settings">'+esc((name||'ت').charAt(0))+'</div>'+
       '</div>'+
 
@@ -785,7 +822,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         '<div class="big num">'+fmt(rem)+'<span>ج.م</span></div>'+
         '<div class="split"><span>الميزانية: <b class="num">'+fmt(b)+'</b></span><span>المصروف: <b class="num">'+fmt(spent)+'</b></span></div>'+
         '<div class="track"><i style="width:'+clamp(used,0,100)+'%"></i></div>'+
-        '<div class="foot"><span>استهلكتي '+Math.round(used)+'% ('+fmt(spent)+' من '+fmt(b)+')</span><span>فاضل '+daysLeft+' يوم</span></div>'+
+        '<div class="foot"><span>استهلكتي '+Math.round(used)+'% ('+fmt(spent)+' من '+fmt(b)+')</span><span>فاضل '+daysLeft+' يوم في الدورة</span></div>'+
       '</div>'+
 
       '<button class="addbtn" data-act="newexpense">'+icon('plus')+' سجلي مصروف</button>'+
@@ -801,10 +838,10 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 
       '<div class="grid2" style="margin-top:14px">'+
         statCard('مصروف النهاردة', EG(todaySpent), 'مجموع مصاريف '+fmtDay(todayISO())+'', 'orange')+
-        statCard('متوسط الإنفاق اليومي', EG(avg), 'المصروف ÷ '+today+' يوم عدّوا من الشهر', '')+
-        statCard('متاح لك كل يوم', EG(Math.max(0,perDay)), fmt(rem)+' ÷ '+daysLeft+' يوم (من النهاردة لآخر الشهر)', 'green')+
-        statCard('مصاريف الأولاد', EG(kidsSpent), 'مصروفهم + الدروس من أول الشهر', '')+
-        statCard('الأكل والشرب', EG(foodSpent), 'ظرف الأكل من أول الشهر', '')+
+        statCard('متوسط الإنفاق اليومي', EG(avg), 'المصروف ÷ '+today+' يوم من الدورة', '')+
+        statCard('متاح لك كل يوم', EG(Math.max(0,perDay)), fmt(rem)+' ÷ '+daysLeft+' يوم (من النهاردة لآخر الدورة)', 'green')+
+        statCard('مصاريف الأولاد', EG(kidsSpent), 'مصروفهم + الدروس من أول الدورة', '')+
+        statCard('الأكل والشرب', EG(foodSpent), 'ظرف الأكل من أول الدورة', '')+
         statCard('متوقع لسه', EG(expd), 'مصاريف مسجلها «متوقع» ولسه ما اتدفعتش', '')+
       '</div>'+
 
@@ -823,7 +860,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         '<div class="card"><div class="empty"><div class="em">🧾</div><p>لسه مفيش مصاريف مسجلة الشهر ده.<br>ابدئي بـ«سجلي مصروف» وكل حاجة هتتحسب لوحدها.</p></div></div>')+
 
       (pspent > 0 ? '<div class="card" style="margin-top:14px"><div class="between">'+
-        '<div><div class="small muted">مقارنة بالشهر اللي فات ('+mkLabel(pmk)+')</div>'+
+        '<div><div class="small muted">مقارنة بالدورة اللي فاتت ('+cycleLabel(pmk)+')</div>'+
         '<div style="font-weight:800;font-size:16px;margin-top:2px" class="num">'+EG(pspent)+'</div></div>'+
         '<div style="text-align:left"><div class="tag '+(diff>0?'exp':'paid')+'">'+(diff>0?'+':'')+fmt(diff)+' ج.م</div>'+
         '<div class="tiny muted" style="margin-top:4px">'+(diff>0?'صرفتي أكتر':'صرفتي أقل')+'</div></div></div></div>' : '')+
@@ -840,7 +877,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     var env = ENVMAP[e.env] || ENVMAP.home;
     var kid = e.kidId ? kidById(e.kidId) : null;
     var d = parseISO(e.date);
-    var sub = (kid ? kid.name : env.name) + ' · ' + DAYS[d.getDay()];
+    var sub = (kid ? kid.name : (e.cat ? env.name + ' · ' + e.cat : env.name)) + ' · ' + DAYS[d.getDay()];
     return '<div class="item" data-act="editexpense" data-val="'+e.id+'">'+
       '<div class="eicon '+env.color+'" style="width:38px;height:38px;border-radius:13px">'+icon(env.icon,'sm')+'</div>'+
       '<div class="grow"><div class="t">'+esc(e.note || env.name)+'</div><div class="d">'+esc(sub)+'</div></div>'+
@@ -852,7 +889,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
      ============================================================ */
   var expMonth = null;
   function screenExpenses(){
-    var mk = expMonth || curMK();
+    var mk = expMonth || curCycle();
     var list = expIn(mk).slice().sort(function(a,b){ return (b.date).localeCompare(a.date) || (b.created||0)-(a.created||0); });
     var paid = paidIn(mk), expd = expectedIn(mk);
     var byDay = {};
@@ -865,7 +902,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       var t = sum(byDay[d], function(e){ return e.status==='expected'?0:e.amount; });
       return '<div class="sec" style="margin:16px 0 8px"><h2 style="font-size:14px">'+label+'</h2><span class="small muted num">'+EG(t)+'</span></div>'+
         '<div class="card">'+byDay[d].map(expRow).join('')+'</div>';
-    }).join('') : '<div class="card"><div class="empty"><div class="em">🧾</div><p>مفيش مصاريف في '+mkLabel(mk)+'.</p>'+
+    }).join('') : '<div class="card"><div class="empty"><div class="em">🧾</div><p>مفيش مصاريف في الدورة دي ('+cycleLabel(mk)+').</p>'+
       '<button class="btn primary" style="margin-top:12px" data-act="newexpense">'+icon('plus','sm')+' سجلي أول مصروف</button></div></div>';
 
     return ''+
@@ -874,7 +911,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         '<button class="iconbtn" data-act="newexpense" style="margin-top:6px;background:var(--emerald);color:#fff">'+icon('plus','sm')+'</button></div>'+
       '<div class="card"><div class="between">'+
         '<button class="iconbtn" data-act="expmonth" data-val="-1">'+icon('back','sm')+'</button>'+
-        '<b>'+mkLabel(mk)+'</b>'+
+        '<b>'+cycleLabel(mk)+'</b>'+
         '<button class="iconbtn" data-act="expmonth" data-val="1">'+icon('back','sm')+'</button>'+
       '</div>'+
       '<div class="two" style="margin-top:12px">'+
@@ -888,7 +925,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
      ENVELOPES
      ============================================================ */
   function screenEnvelopes(){
-    var mk = curMK(), b = budget(), alloc = envTotalAlloc();
+    var mk = curCycle(), b = budget(), alloc = envTotalAlloc();
     var diff = b - alloc;
     return ''+
       '<div class="top"><button class="iconbtn" data-act="go" data-val="home" style="margin-top:6px">'+icon('back')+'</button>'+
@@ -910,7 +947,8 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 
       ENV.map(function(e){
         var al = envAlloc(e.key), sp = envPaid(e.key, mk), rest = al - sp, p = pct(sp, al);
-        return '<div class="card" style="margin-top:10px" data-act="openenv" data-val="'+e.key+'">'+
+        var eact = (e.key === 'mom' || e.key === 'dad') ? 'person' : 'openenv';
+        return '<div class="card" style="margin-top:10px" data-act="'+eact+'" data-val="'+e.key+'">'+
           '<div class="between"><div class="row">'+
             '<div class="eicon '+e.color+'">'+icon(e.icon)+'</div>'+
             '<div><div style="font-weight:800">'+e.name+'</div><div class="small muted num">'+EG(sp)+' من '+EG(al)+'</div></div>'+
@@ -1041,6 +1079,60 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   }
 
   /* ============================================================
+     PERSONAL BUDGETS — ماما / بابا, separate envelopes
+     ============================================================ */
+  function personalCatOptions(key, selected){
+    return catsFor(key).map(function(c){ return '<option '+(c===selected?'selected':'')+'>'+esc(c)+'</option>'; }).join('');
+  }
+
+  function screenPerson(who){
+    var key = (who === 'dad') ? 'dad' : 'mom';
+    var e = ENVMAP[key], mk = curCycle();
+    var alloc = envAlloc(key), spent = envPaid(key, mk), rest = alloc - spent;
+    var cats = catsFor(key);
+    var list = expIn(mk).filter(function(x){ return x.env === key; })
+      .sort(function(a,b){ return a.date===b.date ? (b.created||0)-(a.created||0) : b.date.localeCompare(a.date); });
+    var byCat = {};
+    list.forEach(function(x){ if (x.status !== 'expected'){ var c = x.cat || 'من غير بند'; byCat[c] = (byCat[c]||0) + num(x.amount); } });
+    var p = pct(spent, alloc);
+    var other = (key === 'dad') ? 'mom' : 'dad';
+
+    return ''+
+      '<div class="top"><button class="iconbtn" data-act="go" data-val="home" style="margin-top:6px">'+icon('back')+'</button>'+
+        '<div class="grow"><h1 style="font-size:20px">مصروف '+personName(key)+'</h1>'+
+        '<div class="sub">ظرف مستقل — مش داخل في ظرف '+personName(other)+'</div></div>'+
+        '<button class="iconbtn" data-act="person" data-val="'+other+'" style="margin-top:8px" title="روحي لمصروف '+personName(other)+'">'+icon('users','sm')+'</button></div>'+
+
+      '<div class="card">'+
+        '<div class="between"><div><div class="small muted">المخصص الشهر ده</div>'+
+          '<div style="font-size:22px;font-weight:800" class="num">'+EG(alloc)+'</div></div>'+
+          '<div style="text-align:left"><div class="small muted">اتصرف</div>'+
+          '<div style="font-size:22px;font-weight:800;color:var(--orange-d)" class="num">'+EG(spent)+'</div></div></div>'+
+        '<div class="mini" style="margin-top:12px"><i class="'+(p>=100?'over':(p>=80?'warn':''))+'" style="width:'+clamp(p,0,100)+'%"></i></div>'+
+        '<div class="between" style="margin-top:8px"><span class="small muted">فاضل في الظرف</span>'+
+          '<b class="num" style="'+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</b></div>'+
+      '</div>'+
+
+      '<button class="btn primary block" style="margin-top:12px" data-act="newpersonal" data-val="'+key+'|">'+icon('plus','sm')+' سجلي مصروف '+personName(key)+'</button>'+
+
+      '<div class="sec"><h2>البنود</h2><button class="link" data-act="openenv" data-val="'+key+'">تعديل المخصص</button></div>'+
+      '<div class="card">'+cats.map(function(c){
+        var v = byCat[c] || 0;
+        return '<div class="item" data-act="newpersonal" data-val="'+key+'|'+esc(c)+'">'+
+          '<div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(c)+'</div>'+
+          '<div class="d">'+(v>0?EG(v)+' الشهر ده':'لسه مفيش مصاريف')+'</div></div>'+
+          '<div class="a"><span class="pill">'+icon('plus','sm')+'</span></div></div>';
+      }).join('')+'</div>'+
+
+      '<div class="sec"><h2>مصاريف الشهر</h2><span class="small muted num">'+EG(spent)+'</span></div>'+
+      (list.length ? '<div class="card">'+list.map(expRow).join('')+'</div>'
+        : '<div class="card"><div class="empty"><div class="em">🧾</div><p>مفيش مصاريف مسجلة لـ'+personName(key)+' الشهر ده.</p></div></div>')+
+
+      '<div class="note info" style="margin-top:14px">مصروف '+personName(key)+' ليه ظرف لوحده جوه الميزانية، وتقدري تنقلي بينه وبين أي ظرف تاني من «الأظرف».</div>'+
+      '<div style="height:16px"></div>';
+  }
+
+  /* ============================================================
      LESSONS
      ============================================================ */
   function screenLessons(){
@@ -1107,6 +1199,86 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   }
 
   /* ============================================================
+     ONLINE PRICES — daily file written by the repo job
+     data/prices.json; cached on the device; never overwrites his own entries
+     ============================================================ */
+  var NET_KEY = 'tadbira.prices.online.v1';
+  var NET = { status:'idle', data:null, fetchedAt:0, lastTry:0, busy:false, err:'' };
+
+  function netAgeDays(){
+    if (!NET.data || !NET.data.updated_at) return null;
+    var t = Date.parse(NET.data.updated_at);
+    if (isNaN(t)) return null;
+    return (Date.now() - t) / 86400000;
+  }
+  function ageText(d){
+    if (d === null || d === undefined) return 'من غير تاريخ';
+    if (d < 0) return 'تاريخه في المستقبل';
+    if (d < 1/24) return 'قبل دقايق';
+    if (d < 1) return 'قبل ' + Math.round(d*24) + ' ساعة';
+    if (d < 2) return 'إمبارح';
+    return 'قبل ' + Math.floor(d) + ' يوم';
+  }
+  function loadNetCache(){
+    try {
+      var raw = localStorage.getItem(NET_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && o.data && Array.isArray(o.data.items)) { NET.data = o.data; NET.fetchedAt = o.at || 0; NET.status = 'ok'; }
+    } catch(e){}
+  }
+  function fetchNet(){
+    if (NET.busy) return;
+    NET.busy = true; NET.lastTry = Date.now();
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 8000);
+    var done = function(){
+      clearTimeout(timer); NET.busy = false;
+      if (route.name === 'market' && !sheetOpen) render();
+    };
+    fetch('data/prices.json', { cache:'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(d){
+        if (!d || !Array.isArray(d.items)) throw new Error('bad shape');
+        NET.data = d; NET.status = 'ok'; NET.err = '';
+        NET.fetchedAt = Date.now();
+        try { localStorage.setItem(NET_KEY, JSON.stringify({ at: NET.fetchedAt, data: d })); } catch(e){}
+      })
+      .catch(function(e){
+        NET.status = NET.data ? 'cached' : 'error';
+        NET.err = String((e && e.message) || e || '');
+      })
+      .then(done, done);
+  }
+  function normAr(x){
+    return String(x == null ? '' : x)
+      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+      .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/^\u0627\u0644/, '')
+      .replace(/[\s\u00A0]+/g, ' ')
+      .trim();
+  }
+  function netItems(){
+    if (!NET.data || !Array.isArray(NET.data.items)) return [];
+    return NET.data.items.filter(function(x){ return x && typeof x.avg === 'number' && isFinite(x.avg) && x.avg > 0; });
+  }
+  function matchNet(name){
+    var list = netItems();
+    if (!list.length) return null;
+    var want = normAr(name), i, n;
+    for (i = 0; i < list.length; i++){
+      if (normAr(list[i].name) === want || normAr(list[i].id) === want) return list[i];
+    }
+    for (i = 0; i < list.length; i++){
+      n = normAr(list[i].name);
+      if (n && want.length >= 4 && n.length >= 4 && (n.indexOf(want) === 0 || want.indexOf(n) === 0)) return list[i];
+    }
+    return null;
+  }
+
+  /* ============================================================
      MARKET — only prices the user records, with date + source
      ============================================================ */
   function pricesFor(item){
@@ -1120,51 +1292,92 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 
   function screenMarket(){
     var st = marketStats();
-    var lastTxt = st.last ? ('آخر سعر سجلتيه: '+st.last.item+' — '+EGp(st.last.price)+' بتاريخ '+fmtDay(st.last.date)) : 'لسه مفيش أسعار مسجلة';
+    var ageD = netAgeDays();
+    var staleNet = (ageD !== null && ageD > 2);
+    var items = netItems();
+    var hasNet = items.length > 0;
+    if (!NET.busy && Date.now() - (NET.lastTry || 0) > 600000) setTimeout(fetchNet, 60);
+
+    var mine = function(item){ return pricesFor(item)[0]; };
+
+    var topCard;
+    if (hasNet){
+      topCard = '<div class="card" style="background:#EFF3F9;border-color:#D9E3F0">'+
+        '<div class="between"><div class="row">'+icon('store','sm')+'<b class="small" style="color:#2C4560">أسعار من النت</b></div>'+
+          '<span class="tag net">تقريبي</span></div>'+
+        '<div class="small" style="color:#3D5A7A;margin-top:6px;line-height:1.7">متوسطات تجزئة تقريبية من '+
+          (NET.data.source_url ? '<a href="'+esc(NET.data.source_url)+'" target="_blank" rel="noopener" style="color:#2C4560">'+esc(NET.data.source_name||'المصدر')+'</a>' : esc(NET.data.source_name||'مصدر غير مذكور'))+
+          '<br>آخر تحديث: '+esc(fmtDay(String(NET.data.updated_at||'').slice(0,10)))+' — '+esc(ageText(ageD))+'</div>'+
+        (staleNet ? '<div class="note warn" style="margin-top:10px">أسعار النت قديمة ('+esc(ageText(ageD))+'). مش بنعرضها كسعر النهاردة — خديها كتقدير بس.</div>' : '')+
+        (NET.status === 'cached' ? '<div class="tiny" style="color:#8A5520;margin-top:8px">مش قادرين نحدّث الملف دلوقتي، فبنعرض آخر نسخة محفوظة على جهازك.</div>' : '')+
+        '<div class="tiny faint" style="margin-top:8px">سعرك انت اللي بتسجليه بيفضل هو الأول، وأسعار النت جنبه للمقارنة.</div>'+
+      '</div>';
+    } else if (NET.status === 'error'){
+      topCard = '<div class="note warn" style="margin-top:12px"><b>أسعار النت مش متاحة دلوقتي.</b><br>'+
+        'مش قادرين نوصل لملف الأسعار. بنعرضلك دفتر أسعارك انت بس، ومفيش أي رقم مخترع.</div>';
+    } else {
+      topCard = '<div class="card" style="margin-top:12px"><div class="row">'+icon('info','sm')+'<span class="small muted">بنجيب أسعار النت…</span></div></div>';
+    }
+
+    var rows = function(cat){
+      return CATALOG.filter(function(c){ return c.cat === cat; })[0].items.map(function(item){
+        var my = mine(item);
+        var on = matchNet(item);
+
+        if (my){
+          var age = daysBetween(my.date, todayISO());
+          var ageColor = age > 14 ? 'var(--danger)' : (age > 7 ? 'var(--orange-d)' : 'var(--muted)');
+          var meta = '<div class="d" style="color:'+ageColor+'">سعرك · '+esc(age<=0?'النهاردة':(age===1?'إمبارح':'قبل '+age+' يوم'))+' · '+esc(my.source||'')+' · '+esc(my.unit||'')+'</div>';
+          var sub = on ? '<div class="d" style="color:#3D5A7A">النت: '+EGp(on.avg)+' تقريبي'+(on.low!=null&&on.high!=null?' ('+fmt(on.low)+'–'+fmt(on.high)+')':'')+'</div>'
+                       : '<div class="d faint">مفيش سعر من النت للسلعة دي</div>';
+          return '<div class="item" data-act="itemprices" data-val="'+esc(item)+'">'+
+            '<div class="grow"><div class="t">'+esc(item)+' <span class="tag paid">سعرك</span></div>'+meta+sub+'</div>'+
+            '<div class="a num">'+EGp(my.price)+'<small style="color:var(--faint)">سعرك انت</small></div></div>';
+        }
+
+        if (on){
+          var day = String(NET.data.updated_at||'').slice(0,10);
+          return '<div class="item" data-act="itemprices" data-val="'+esc(item)+'">'+
+            '<div class="grow"><div class="t">'+esc(item)+' <span class="tag net">تقريبي</span></div>'+
+            '<div class="d">من النت · '+esc(on.unit||'')+' · '+esc(fmtDay(day))+'</div>'+
+            (on.low!=null&&on.high!=null?'<div class="d faint">من '+fmt(on.low)+' لـ '+fmt(on.high)+'</div>':'')+'</div>'+
+            '<div class="a num">'+EGp(on.avg)+(on.change!=null?'<small style="color:'+(on.change>0?'var(--danger)':'var(--emerald-d)')+'">'+(on.change>0?'▲ ':'▼ ')+fmt(Math.abs(on.change),1)+'%</small>':'')+'</div></div>';
+        }
+
+        return '<div class="item" data-act="newprice" data-val="'+esc(item)+'">'+
+          '<div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(item)+'</div>'+
+          '<div class="d">لسه مفيش سعر — لا من النت ولا منك</div></div>'+
+          '<div class="a"><span class="pill">'+icon('plus','sm')+' سعر</span></div></div>';
+      }).join('');
+    };
+
+    var extras = items.filter(function(x){
+      return !CATALOG.some(function(c){ return c.items.some(function(i){ return normAr(i) === normAr(x.name); }); });
+    }).slice(0,12);
 
     return ''+
       '<div class="top"><div class="grow"><div class="hello">أسعار السوق</div><h1>السوق</h1>'+
-        '<div class="sub">كل سعر بتسجليه بتاريخه ومصدره</div></div>'+
+        '<div class="sub">'+(hasNet ? 'تقريبي من النت + اللي بتسجليه انت' : 'دفتر أسعارك انت')+'</div></div>'+
         '<button class="iconbtn" data-act="newprice" style="margin-top:8px">'+icon('plus')+'</button></div>'+
 
-      '<div class="card" style="background:var(--emerald-l);border-color:var(--emerald-mid)">'+
-        '<div class="row" style="align-items:flex-start">'+icon('info','sm')+
-        '<div class="small" style="line-height:1.7;color:#205C46"><b>مفيش أسعار رسمية متوصلة تلقائيًا.</b><br>'+
-        'كل سعر في الصفحة دي إنتي اللي بتسجليه من السوق اللي بتشتري منه، وبيتسجل معاه التاريخ والمصدر. '+
-        'لو السعر قديم، البرنامج بيقولك تاريخه بدل ما يخترع رقم.</div></div>'+
-        '<div class="divider" style="background:rgba(32,92,70,.15)"></div>'+
-        '<div class="between"><span class="small" style="color:#205C46">'+esc(lastTxt)+'</span>'+
-        '<span class="pill" style="background:#fff">'+st.count+' سعر · '+st.items+' سلعة</span></div>'+
-      '</div>'+
+      topCard+
 
       '<button class="btn primary block" style="margin-top:12px" data-act="newprice">'+icon('plus','sm')+' سجلي سعر من السوق</button>'+
 
       CATALOG.map(function(cat){
         return '<div class="sec"><h2 style="font-size:15px">'+cat.cat+'</h2></div>'+
-          '<div class="card">'+cat.items.map(function(item){
-            var ps = pricesFor(item);
-            var p = ps[0];
-            if (!p){
-              return '<div class="item" data-act="newprice" data-val="'+esc(item)+'">'+
-                '<div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(item)+'</div>'+
-                '<div class="d">لسه مفيش سعر مسجل</div></div>'+
-                '<div class="a"><span class="pill">'+icon('plus','sm')+' سعر</span></div></div>';
-            }
-            var prev = ps[1];
-            var diff = prev ? p.price - prev.price : null;
-            var age = daysBetween(p.date, todayISO());
-            var ageTxt = age <= 0 ? 'النهاردة' : (age === 1 ? 'إمبارح' : 'قبل '+age+' يوم');
-            var ageColor = age > 14 ? 'var(--danger)' : (age > 7 ? 'var(--orange-d)' : 'var(--muted)');
-            return '<div class="item" data-act="itemprices" data-val="'+esc(item)+'">'+
-              '<div class="grow"><div class="t">'+esc(item)+'</div>'+
-              '<div class="d" style="color:'+ageColor+'">'+ageTxt+' · '+esc(p.source||'')+' · '+esc(p.unit||'')+'</div></div>'+
-              '<div class="a num">'+EGp(p.price)+
-                (diff!==null && Math.abs(diff) >= 0.01 ? '<small style="color:'+(diff>0?'var(--danger)':'var(--emerald-d)')+'">'+(diff>0?'▲ ':'▼ ')+fmt(Math.abs(diff))+'</small>' : '<small style="color:var(--faint)">مفيش سعر قبله</small>')+
-              '</div></div>';
-          }).join('')+'</div>';
+          '<div class="card">'+rows(cat.cat)+'</div>';
       }).join('')+
 
-      '<div class="note info" style="margin-top:16px">نصيحة: سجلي الأسعار مرة في الأسبوع من نفس السوق، وساعتها المقارنة بين الأسعار تبقى ليها معنى.</div>';
+      (extras.length ? '<div class="sec"><h2 style="font-size:15px">سلع تانية من النت</h2></div><div class="card">'+
+        extras.map(function(x){
+          return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+'</div>'+
+            '<div class="d">من النت · '+esc(x.unit||'')+' · '+esc(fmtDay(String(NET.data.updated_at||'').slice(0,10)))+'</div></div>'+
+            '<div class="a num">'+EGp(x.avg)+'<small>تقريبي</small></div></div>';
+        }).join('')+'</div>' : '')+
+
+      '<div class="note info" style="margin-top:16px">الأسعار التقريبية بتتحدث مرة في اليوم من المصدر المكتوب فوق. أي سعر مكتوب جنبه تاريخه — ولو قديم، بيتقالك.'+
+        (st.count ? ' وعندك '+st.count+' سعر مسجل بإيدك.' : '')+'</div>';
   }
 
   function fmtDay(isoStr){
@@ -1177,12 +1390,12 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
      ============================================================ */
   var repMonth = null;
   function screenReports(){
-    var mk = repMonth || curMK();
+    var mk = repMonth || curCycle();
     var b = budget(), spent = paidIn(mk), expd = expectedIn(mk);
     var list = expIn(mk);
-    var dim = daysInMonth(mk);
-    var avg = spent/dim;
-    var pmk = prevMK(mk), pspent = paidIn(pmk);
+    var elapsed = (mk === curCycle()) ? cycleDayIndex(mk) : cycleDayCount(mk);
+    var avg = spent / Math.max(1, elapsed);
+    var pmk = prevCycle(mk), pspent = paidIn(pmk);
     var diff = spent - pspent;
     var kidsRows = S.kids.map(function(k){
       var direct = sum(list, function(e){ return (e.status!=='expected' && e.kidId===k.id) ? e.amount : 0; });
@@ -1196,7 +1409,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 
       '<div class="card"><div class="between">'+
         '<button class="iconbtn" data-act="repmonth" data-val="-1">'+icon('back','sm')+'</button>'+
-        '<b>'+mkLabel(mk)+'</b>'+
+        '<b>'+cycleLabel(mk)+'</b>'+
         '<button class="iconbtn" data-act="repmonth" data-val="1">'+icon('back','sm')+'</button></div>'+
         '<div class="divider"></div>'+
         '<div class="between"><div><div class="small muted">إجمالي المصروف</div><div style="font-size:26px;font-weight:800" class="num">'+EG(spent)+'</div></div>'+
@@ -1204,7 +1417,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         '<div class="two" style="margin-top:12px">'+
           '<div class="pill">متوسط اليوم: '+EG(avg)+'</div><div class="pill">متوقع لسه: '+EG(expd)+'</div></div>'+
         '<div class="note '+(diff>0?'warn':'')+'" style="margin-top:12px">'+
-          (pspent>0 ? (diff>0 ? 'صرفتي '+EG(diff)+' أكتر من '+mkLabel(pmk)+'.' : (diff<0 ? 'صرفتي '+EG(-diff)+' أقل من '+mkLabel(pmk)+'. كده تمام.' : 'نفس مصروف الشهر اللي فات.')) : 'مفيش بيانات للشهر اللي فات للمقارنة.')+
+          (pspent>0 ? (diff>0 ? 'صرفتي '+EG(diff)+' أكتر من الدورة اللي فاتت ('+cycleLabel(pmk)+').' : (diff<0 ? 'صرفتي '+EG(-diff)+' أقل من الدورة اللي فاتت. كده تمام.' : 'نفس مصروف الدورة اللي فاتت.')) : 'مفيش بيانات للدورة اللي فاتت للمقارنة.')+
         '</div></div>'+
 
       '<div class="sec"><h2>التوزيع على الأظرف</h2></div>'+
@@ -1218,6 +1431,24 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         return '<div class="item"><div class="grow"><div class="t">'+esc(r.k.name)+'</div><div class="d">مصروف مسجل الشهر ده: '+EG(r.direct)+'</div></div>'+
           '<div class="a num">'+EG(r.planned)+'<small>تكلفة شهرية تقديرية</small></div></div>';
       }).join('')+'</div>' : '')+
+
+      ['mom','dad'].map(function(k){
+        var al = envAlloc(k), sp = envPaid(k, mk);
+        if (al <= 0 && sp <= 0) return '';
+        var rows = catsFor(k).map(function(c){
+          var v = sum(expIn(mk), function(e){ return (e.status!=='expected' && e.env===k && (e.cat||'')===c) ? e.amount : 0; });
+          return v > 0 ? '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(c)+'</div></div><div class="a num">'+EG(v)+'</div></div>' : '';
+        }).join('');
+        var noCat = sum(expIn(mk), function(e){ return (e.status!=='expected' && e.env===k && !e.cat) ? e.amount : 0; });
+        return '<div class="sec"><h2>مصروف '+personName(k)+'</h2><span class="small muted num">'+EG(sp)+' من '+EG(al)+'</span></div>'+
+          '<div class="card">'+(rows || '<div class="empty" style="padding:12px"><p>مفيش مصاريف مسجلة بالبنود.</p></div>')+
+          (noCat>0 ? '<div class="between" style="padding-top:8px"><span class="small muted">من غير بند</span><b class="num">'+EG(noCat)+'</b></div>' : '')+
+          '</div>';
+      }).join('')+
+      (function(){
+        var t = envPaid('mom', mk) + envPaid('dad', mk);
+        return t > 0 ? '<div class="note" style="margin-top:10px">إجمالي ماما وبابا مع بعض: <b>'+EG(t)+'</b> — وكل واحد فيهم ظرف لوحده.</div>' : '';
+      })()+
 
       (top.length ? '<div class="sec"><h2>أكبر 5 مصاريف</h2></div><div class="card">'+top.map(function(e){
         var env = ENVMAP[e.env]||ENVMAP.home;
@@ -1235,6 +1466,12 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   /* ============================================================
      SETTINGS
      ============================================================ */
+  function dayOptions(sel){
+    var out = '';
+    for (var d = 1; d <= 28; d++) out += '<option value="'+d+'" '+(+sel===d?'selected':'')+'>'+d+'</option>';
+    return out;
+  }
+
   function screenSettings(){
     var s = S.setup;
     var commitments = s.commitments || [];
@@ -1250,6 +1487,12 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         '</div>'+
         '<div class="two">'+field('s-fam','عدد أفراد البيت','number',s.familySize,'')+field('s-income','الدخل الشهري','number',s.income,'')+'</div>'+
         '<div class="two">'+field('s-budget','ميزانية البيت','number',s.budget,'')+field('s-savings','هدف الادخار','number',s.savingsTarget,'')+'</div>'+
+        '<div class="field"><label>بداية الشهر (دورة الميزانية)</label>'+
+          '<select class="input" id="s-cycle">'+dayOptions(s.cycleStart||1)+'</select>'+
+          '<div class="hint">لو مرتبك بييجي يوم 25، خليها 25 — كل الحسابات والأظرف والتقارير هتبدأ من اليوم ده.</div>'+
+          '<div class="hint">آخر اختيار 28 عشان كل دورة يبقى ليها نفس عدد الأيام مهما كان الشهر، ومفيش دورة تطلع ناقصة يوم.</div>'+
+          '<div class="hint" style="color:var(--emerald-d);font-weight:700">دورتك الحالية: '+cycleLabel(curCycle())+'</div>'+
+        '</div>'+
         '<button class="btn primary block" data-act="savesettings">'+icon('check','sm')+' حفظ البيانات</button>'+
       '</div>'+
 
@@ -1312,8 +1555,8 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   }
   function openExpense(id){
     var e = id ? S.expenses.filter(function(x){ return x.id===id; })[0] : null;
-    expDraft = e ? { id:e.id, amount:String(e.amount), env:e.env, note:e.note||'', date:e.date, status:e.status||'paid', kidId:e.kidId||'', created:e.created } :
-      { id:'', amount:'', env:'food', note:'', date: todayISO(), status:'paid', kidId:'', created:null };
+    expDraft = e ? { id:e.id, amount:String(e.amount), env:e.env, note:e.note||'', date:e.date, status:e.status||'paid', kidId:e.kidId||'', cat:e.cat||'', created:e.created } :
+      { id:'', amount:'', env:(route.params && route.params.env) || 'food', note:'', date: todayISO(), status:'paid', kidId:'', cat:(route.params && route.params.cat) || '', created:null };
 
     var body = ''+
       '<div class="amountbox"><div class="val num" id="amtval">'+amtDisplay(expDraft.amount)+'<span>ج.م</span></div>'+
@@ -1337,7 +1580,9 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       '</div>'+
       (S.kids.length ? '<div class="field"><label>لطفل معين؟ (اختياري)</label><select class="input" id="x-kid">'+
         '<option value="">— مصروف البيت —</option>'+S.kids.map(function(k){ return '<option value="'+k.id+'" '+(k.id===expDraft.kidId?'selected':'')+'>'+esc(k.name)+'</option>'; }).join('')+
-        '</select></div>' : '');
+        '</select></div>' : '')+
+      '<div class="field '+((expDraft.env==='mom'||expDraft.env==='dad')?'':'hide')+'" id="x-catwrap"><label>البند</label>'+
+        '<select class="input" id="x-cat">'+personalCatOptions(expDraft.env==='dad'?'dad':'mom', expDraft.cat||'')+'</select></div>';
 
     var foot = '<button class="btn primary block" data-act="saveexpense">'+icon('check','sm')+' '+(e?'حفظ التعديل':'تسجيل المصروف')+'</button>'+
       (e?'<button class="btn danger block" style="margin-top:8px" data-act="delexpense" data-val="'+e.id+'">'+icon('trash','sm')+' حذف المصروف</button>':'');
@@ -1358,6 +1603,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     var el = $('#amtval'); if (el) el.innerHTML = amtDisplay(a)+'<span>ج.م</span>';
   }
 
+  function recEnvIsPersonal(env){ return env === 'mom' || env === 'dad'; }
   function saveExpense(){
     if (!expDraft) return;
     var amt = num(expDraft.amount);
@@ -1371,6 +1617,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       date: (dateEl && dateEl.value) ? dateEl.value : todayISO(),
       status: expDraft.status,
       kidId: kidEl ? kidEl.value : '',
+      cat: (recEnvIsPersonal(expDraft.env) ? ((document.getElementById('x-cat')||{}).value || '') : ''),
       created: expDraft.created || Date.now()
     };
     if (expDraft.id){
@@ -1385,7 +1632,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 
   /* ---------- envelope ---------- */
   function openEnv(key){
-    var e = ENVMAP[key], mk = curMK();
+    var e = ENVMAP[key], mk = curCycle();
     var al = envAlloc(key), sp = envPaid(key, mk);
     var body = '<div class="row" style="margin-bottom:12px"><div class="eicon '+e.color+'">'+icon(e.icon)+'</div>'+
       '<div><div style="font-weight:800">'+e.name+'</div><div class="small muted">صرفتي '+EG(sp)+' الشهر ده</div></div></div>'+
@@ -1471,6 +1718,11 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       case 'envpick':
         expDraft.env = val;
         $$('#sheet .chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-val')===val); });
+        var cw = document.getElementById('x-catwrap'), cs = document.getElementById('x-cat');
+        if (cw && cs){
+          if (recEnvIsPersonal(val)){ cw.classList.remove('hide'); cs.innerHTML = personalCatOptions(val, expDraft.cat||''); }
+          else cw.classList.add('hide');
+        }
         break;
       case 'statuspick':
         expDraft.status = val;
@@ -1481,6 +1733,12 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         break;
 
       case 'openenv': openEnv(val); break;
+      case 'person': go('person', { who: val }); break;
+      case 'newpersonal':
+        var bits = String(val||'').split('|');
+        route.params = { env: bits[0] === 'dad' ? 'dad' : 'mom', cat: bits[1] || '' };
+        openExpense(null);
+        break;
       case 'saveenv':
         var v = num(($('#env-amt')||{}).value);
         S.env[val] = { alloc: Math.max(0, v) }; persist(); closeSheet(); render(); toast('اتحفظ');
@@ -1500,9 +1758,9 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         break;
 
       case 'expmonth':
-        expMonth = shiftMonth(expMonth||curMK(), +val); render(); break;
+        expMonth = (+val > 0) ? nextCycle(expMonth||curCycle()) : prevCycle(expMonth||curCycle()); render(); break;
       case 'repmonth':
-        repMonth = shiftMonth(repMonth||curMK(), +val); render(); break;
+        repMonth = (+val > 0) ? nextCycle(repMonth||curCycle()) : prevCycle(repMonth||curCycle()); render(); break;
 
       case 'newkid':
         var nk = { id:uid('k'), name:'', age:'', stage:'ابتدائي', allowanceDaily:'', schoolDays:'', transportDaily:'',
@@ -1562,7 +1820,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
           render(); toast('اتمسح كله');
         }
         break;
-      case 'exportcsv': exportCSV(repMonth||curMK()); break;
+      case 'exportcsv': exportCSV(repMonth||curCycle()); break;
       case 'print': window.print(); break;
 
       case 'wiznext': wizNext(); break;
@@ -1578,12 +1836,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     }
   });
 
-  function shiftMonth(mk, d){
-    var p = mkParts(mk), m = p.m + d, y = p.y;
-    while (m < 1){ m += 12; y -= 1; }
-    while (m > 12){ m -= 12; y += 1; }
-    return y+'-'+pad2(m);
-  }
+
 
   document.addEventListener('input', function(ev){
     var t = ev.target;
@@ -1665,6 +1918,15 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 
   function saveSettings(){
     var g = function(x){ var el = document.getElementById(x); return el ? el.value : ''; };
+    var newCycle = clamp(Math.round(num(g('s-cycle'))) || 1, 1, 28);
+    if (newCycle !== cycleStartDay()){
+      var keep = S.setup.cycleStart;
+      S.setup.cycleStart = newCycle;
+      var cs = cycleStartFor(todayISO()), ce = cycleEnd(cs);
+      var msg = 'الدورة الجديدة: ' + cycleLabel(cs) + '.\n\n' +
+                'المصاريف اللي سجلتيها هتفضل بتاريخها زي ما هي (' + S.expenses.length + ' مصروف)، والتقسيم والتقارير بس هيتحسبوا على الدورة دي. تحفظي؟';
+      if (!confirm(msg)){ S.setup.cycleStart = keep; render(); return; }
+    }
     S.setup.motherName = g('s-name').trim() || S.setup.motherName;
     S.setup.gov = g('s-gov'); S.setup.area = g('s-area').trim();
     S.setup.familySize = clamp(num(g('s-fam'))||1,1,30);
@@ -1688,7 +1950,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     toast('النسخة نزلت على جهازك');
   }
   function exportCSV(mk){
-    var rows = [['التاريخ','البند','التفاصيل','الطفل','المبلغ','الحالة']];
+    var rows = [['الدورة', cycleLabel(mk), '', '', '', ''], ['التاريخ','البند','التفاصيل','الطفل','المبلغ','الحالة']];
     expIn(mk).sort(function(a,b){ return a.date.localeCompare(b.date); }).forEach(function(e){
       var env = ENVMAP[e.env]||ENVMAP.home, k = e.kidId ? kidById(e.kidId) : null;
       rows.push([e.date, env.name, e.note||'', k?k.name:'', e.amount, e.status==='expected'?'متوقع':'مدفوع']);
@@ -1707,8 +1969,10 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   function boot(){
     appEl = $('#app'); navEl = $('#nav'); ovEl = $('#overlay'); sheetEl = $('#sheet');
     load();
+    loadNetCache();
     if (!S.setup){ renderWizard(); }
     else { render(); }
+    setTimeout(fetchNet, 400);
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
       navigator.serviceWorker.register('sw.js').catch(function(){});
     }
