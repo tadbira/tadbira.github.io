@@ -203,6 +203,23 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 .nav button.on .dot{opacity:1}
 .nav .dot{width:4px;height:4px;border-radius:99px;background:var(--emerald);opacity:0;margin-top:-1px}
 
+/* ---------- his file ---------- */
+.sendbig{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:#fff;
+  font-weight:800;font-size:16.5px;border-radius:18px;padding:16px;box-shadow:0 10px 22px rgba(224,134,60,.3)}
+.sendbig .ic{width:22px;height:22px;stroke-width:2.4}
+.filecard{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--emerald-mid);background:#F7FCF9;border-radius:16px;padding:13px}
+.filecard .fn{font-weight:800;font-size:13px;direction:ltr;text-align:right;word-break:break-all}
+.filecard .fs{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* ---------- mode switch: أنا / بابا ---------- */
+.modesw{position:sticky;top:0;z-index:24;padding:10px 0 8px;margin:0 -2px;
+  background:linear-gradient(180deg,var(--cream) 72%,rgba(250,245,234,0))}
+.modesw .in{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:4px;box-shadow:var(--shadow)}
+.modesw button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:12px;
+  font-weight:800;font-size:13.5px;color:var(--muted)}
+.modesw button.on{background:var(--emerald);color:#fff;box-shadow:0 4px 12px rgba(14,124,90,.22)}
+.modesw .ic{width:17px;height:17px;stroke-width:2.2}
+
 /* ---------- wizard ---------- */
 .wiz{padding-top:26px;min-height:100vh;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
@@ -295,6 +312,11 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 
   /* ---------------- constants ---------------- */
   var KEY = 'tadbira.v1';
+  /* sync backend: a free Supabase project of his own (tadbira). The anon key is
+     a public client key; the table itself is locked and only the two RPC
+     functions below are reachable with it. */
+  var SYNC_URL = 'https://awmzjuaoihqqjcgodnqu.supabase.co/rest/v1/rpc/';
+  var SYNC_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3bXpqdWFvaWhxcWpjZ29kbnF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMzI0MzIsImV4cCI6MjExMzgwODQzMn0.ljgMg4M5mx3DxDz-p8dqK2IfWRV5sLs7DO0QGTwc_jI';
   var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   var GOVS = ['القاهرة','الجيزة','القليوبية','الإسكندرية','الدقهلية','الشرقية','المنوفية','الغربية','كفر الشيخ','البحيرة','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
@@ -421,6 +443,9 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   }
   function normalize(s){
     s = s || blank();
+    s.gone = s.gone || {};
+    s.stamps = s.stamps || { setup: 0, env: 0 };
+    s.sync = s.sync || { code: '', rev: null, lastPull: 0, lastPush: 0, on: false };
     if (s.setup && !s.setup.cycleStart) s.setup.cycleStart = 1;
     s.kids = s.kids || []; s.expenses = s.expenses || []; s.lessons = s.lessons || [];
     s.prices = s.prices || []; s.env = s.env || {};
@@ -430,6 +455,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   function persist(){
     var ok = ADAPTER.write(S);
     if (!ok) toast('مش قادرين نحفظ على الجهاز. جرّبي تفتحي التطبيق من المتصفح تاني.');
+    if (ok && !syncing) queueSync();
   }
   function load(){
     S = normalize(ADAPTER.read());
@@ -533,6 +559,26 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     { key:'settings',label:'الإعدادات', icon:'gear' }
   ];
 
+  var DAD_TABS = [
+    { key:'dhome',     label:'الرئيسية',  icon:'home' },
+    { key:'dmine',     label:'مصاريفي',   icon:'wallet' },
+    { key:'dreports',  label:'التقارير',  icon:'chart' },
+    { key:'dsettings', label:'الإعدادات', icon:'gear' }
+  ];
+  function mode(){ return (S && S.meta && S.meta.mode === 'dad') ? 'dad' : 'mom'; }
+  function setMode(m){
+    if (!S.meta) S.meta = {};
+    S.meta.mode = (m === 'dad') ? 'dad' : 'mom';
+    persist(); go(m === 'dad' ? 'dhome' : 'home');
+  }
+  function modeBar(){
+    var m = mode();
+    return '<div class="modesw"><div class="in">'+
+      '<button data-act="mode" data-val="mom" class="'+(m==='mom'?'on':'')+'">'+icon('users')+' أنا</button>'+
+      '<button data-act="mode" data-val="dad" class="'+(m==='dad'?'on':'')+'">'+icon('wallet')+' بابا</button>'+
+    '</div></div>';
+  }
+
   function go(name, params){
     route = { name:name, params: params || {} };
     clearToast();
@@ -549,6 +595,12 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       case 'expenses':  html = screenExpenses(); break;
       case 'envelopes': html = screenEnvelopes(); break;
       case 'person':    html = screenPerson(route.params.who || 'mom'); break;
+      case 'import':    html = screenImport(); break;
+      case 'dhome':     html = screenDadHome(); break;
+      case 'dmine':     html = screenDadMine(); break;
+      case 'dreports':  html = screenDadReports(); break;
+      case 'dsettings': html = screenDadSettings(); break;
+      case 'dsend':     html = screenDadSend(); break;
       case 'kids':      html = screenKids(); break;
       case 'kid':       html = screenKid(route.params.id); break;
       case 'lessons':   html = screenLessons(); break;
@@ -558,15 +610,25 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       case 'settings':  html = screenSettings(); break;
       default:          html = screenHome();
     }
-    appEl.innerHTML = '<div class="screen">'+html+'</div>';
+    appEl.innerHTML = '<div class="screen">'+modeBar()+html+'</div>';
     renderNav();
   }
 
   function renderNav(){
+    if (mode() === 'dad'){
+      var don = route.name;
+      if (don === 'dsend') don = 'dmine';
+      navEl.innerHTML = '<div class="in">' + DAD_TABS.map(function(t){
+        return '<button data-act="tab" data-val="'+t.key+'" class="'+(don===t.key?'on':'')+'">'+icon(t.icon)+
+               '<span>'+t.label+'</span><i class="dot"></i></button>';
+      }).join('') + '</div>';
+      return;
+    }
     var on = route.name;
     if (on === 'expenses' || on === 'envelopes' || on === 'lesson') on = 'home';
     if (on === 'kid') on = 'kids';
     if (on === 'person') on = (route.params.who === 'dad') ? 'dad' : '';
+    if (on === 'import') on = 'dad';
     navEl.innerHTML = '<div class="in">' + TABS.map(function(t){
       return '<button data-act="tab" data-val="'+t.key+'" class="'+(on===t.key?'on':'')+'">'+icon(t.icon)+
              '<span>'+t.label+'</span><i class="dot"></i></button>';
@@ -882,7 +944,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     var env = ENVMAP[e.env] || ENVMAP.home;
     var kid = e.kidId ? kidById(e.kidId) : null;
     var d = parseISO(e.date);
-    var sub = (kid ? kid.name : (e.cat ? env.name + ' · ' + e.cat : env.name)) + ' · ' + DAYS[d.getDay()];
+    var sub = (kid ? kid.name : (e.cat ? env.name + ' · ' + e.cat : env.name)) + ' · ' + DAYS[d.getDay()] + (e.src === 'dad' ? ' · من ملف بابا' : '');
     return '<div class="item" data-act="editexpense" data-val="'+e.id+'">'+
       '<div class="eicon '+env.color+'" style="width:38px;height:38px;border-radius:13px">'+icon(env.icon,'sm')+'</div>'+
       '<div class="grow"><div class="t">'+esc(e.note || env.name)+'</div><div class="d">'+esc(sub)+'</div></div>'+
@@ -1525,15 +1587,350 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         '<input type="file" id="restorefile" accept="application/json,.json" class="hide">'+
       '</div>'+
 
+      '<div class="sec"><h2>المزامنة</h2></div>'+
+      syncCard()+
       '<div class="sec"><h2>عن البرنامج</h2></div>'+
       '<div class="card"><div class="row"><div class="logo" style="width:44px;height:44px;border-radius:14px">'+logoSVG()+'</div>'+
-        '<div><div style="font-weight:800">تدبيرة</div><div class="small muted">كل جنيه محسوب — نسخة 0.9</div></div></div>'+
+        '<div><div style="font-weight:800">تدبيرة</div><div class="small muted">كل جنيه محسوب — نسخة 1.0</div></div></div>'+
         '<div class="divider"></div>'+
         '<div class="small muted" style="line-height:1.8">بياناتك على جهازك، مفيش حساب ومفيش سيرفر. البرنامج شغال من غير إنترنت.</div>'+
       '</div>'+
 
       '<button class="btn danger block" style="margin-top:16px" data-act="resetall">'+icon('trash','sm')+' مسح كل البيانات والبدء من جديد</button>'+
       '<div style="height:20px"></div>';
+  }
+
+  /* ============================================================
+     DAD MODE — his own simple view, same app, one tap away
+     ============================================================ */
+  function dadAlloc(){ return envAlloc('dad'); }
+  function dadExp(startISO){
+    return expIn(startISO).filter(function(e){ return e.env === 'dad' && e.status !== 'expected'; });
+  }
+  function dadSpent(startISO){ return sum(dadExp(startISO), function(e){ return e.amount; }); }
+  function dadCats(list){
+    var o = {};
+    list.forEach(function(e){ var c = e.cat || 'من غير بند'; o[c] = (o[c]||0) + num(e.amount); });
+    return o;
+  }
+  function shortDay(isoStr){ var d = parseISO(isoStr); return d.getDate()+' '+MONTHS[d.getMonth()]; }
+  function dadRow(e){
+    return '<div class="item" data-act="editexpense" data-val="'+e.id+'">'+
+      '<div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('wallet','sm')+'</div>'+
+      '<div class="grow"><div class="t">'+esc(e.note || e.cat || 'مصروف')+'</div>'+
+        '<div class="d">'+esc(e.cat || 'من غير بند')+' · '+esc(shortDay(e.date))+'</div></div>'+
+      '<div class="a num">'+EG(e.amount)+'</div></div>';
+  }
+  function dadName(){ return (S.setup && S.setup.dadName) || 'بابا'; }
+
+  function screenDadHome(){
+    var mk = curCycle(), al = dadAlloc(), sp = dadSpent(mk), rest = al - sp;
+    var left = cycleDaysLeft(mk), perDay = left > 0 ? Math.round(Math.max(0, rest)/left) : 0;
+    var list = dadExp(mk).sort(function(a,b){ return a.date===b.date ? (b.created||0)-(a.created||0) : b.date.localeCompare(a.date); });
+    var cats = dadCats(list);
+    var todaySpent = sum(S.expenses.filter(function(e){ return e.env==='dad' && e.date===todayISO() && e.status!=='expected'; }), function(e){ return e.amount; });
+    var topCat = Object.keys(cats).sort(function(a,b){ return cats[b]-cats[a]; })[0];
+    var p = pct(sp, al);
+
+    return ''+
+      '<div class="top"><div class="grow"><div class="hello">أهلاً يا '+esc(dadName())+'</div>'+
+        '<h1>مصروفك انت بس</h1><div class="sub">مش داخل في ظرف ماما، ومش بيتحسب مرتين على البيت</div></div></div>'+
+      '<div class="hero"><div class="lbl">فاضل من مصروفك</div>'+
+        '<div class="big num">'+fmt(rest)+'<span>ج.م</span></div>'+
+        '<div class="split"><span>من <b class="num">'+EG(al)+'</b></span><span>اتصرف <b class="num">'+EG(sp)+'</b></span></div>'+
+        '<div class="mini" style="background:rgba(255,255,255,.28);margin-top:14px"><i style="width:'+clamp(p,0,100)+'%;background:#fff"></i></div>'+
+        '<div class="foot"><span>'+cycleLabel(mk)+'</span><span class="num">يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+'</span></div>'+
+      '</div>'+
+      (rest < 0 ? '<div class="note warn" style="margin-top:12px">صرفت أكتر من مصروفك بـ <b class="num">'+EG(-rest)+'</b>.</div>' : '')+
+      '<div class="two" style="margin-top:12px">'+
+        '<div class="stat orange"><div class="k">'+icon('coin','sm')+' مصروف النهاردة</div><div class="v num">'+fmt(todaySpent)+'</div><div class="h">ج.م</div></div>'+
+        '<div class="stat green"><div class="k">'+icon('cal','sm')+' متاح لك كل يوم</div><div class="v num">'+fmt(perDay)+'</div>'+
+          '<div class="h">'+fmt(Math.max(0,rest))+' ÷ '+left+' يوم فاضل</div></div>'+
+      '</div>'+
+      '<div class="two" style="margin-top:12px">'+
+        '<div class="stat"><div class="k">'+icon('tag','sm')+' عدد المصاريف</div><div class="v num">'+list.length+'</div><div class="h">'+cycleLabel(mk)+'</div></div>'+
+        '<div class="stat"><div class="k">'+icon('chart','sm')+' أكبر بند</div><div class="v num" style="font-size:16px">'+esc(topCat||'—')+'</div>'+
+          '<div class="h">'+(topCat ? EG(cats[topCat]) : 'لسه مفيش')+'</div></div>'+
+      '</div>'+
+      '<button class="btn primary block" style="margin-top:14px" data-act="newexpense">'+icon('plus','sm')+' سجل مصروف</button>'+
+      '<div class="sec"><h2>بنودك</h2><button class="link" data-act="tab" data-val="dmine">كل المصاريف</button></div>'+
+      '<div class="card">'+DAD_CATS.map(function(c){
+        var v = cats[c] || 0;
+        return '<div class="item" data-act="newpersonal" data-val="dad|'+esc(c)+'">'+
+          '<div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(c)+'</div>'+
+          '<div class="d">'+(v>0 ? EG(v)+' · '+Math.round(pct(v,sp))+'% من مصروفك' : 'لسه مفيش مصاريف')+'</div></div>'+
+          '<div class="a"><span class="pill">'+icon('plus','sm')+'</span></div></div>';
+      }).join('')+'</div>'+
+      '<div class="sec"><h2>آخر المصاريف</h2><span class="small muted num">'+EG(sp)+'</span></div>'+
+      (list.length ? '<div class="card">'+list.slice(0,3).map(dadRow).join('')+'</div>'
+        : '<div class="card"><div class="empty"><div class="em">🧾</div><p>لسه مفيش مصاريف الشهر ده.<br>سجل أول مصروف من الزرار اللي فوق.</p></div></div>')+
+      '<div class="note info" style="margin-top:14px">ظرف «مصروف بابا» جوه ميزانية البيت — ماما بتشوف إجماليه، ومصروفك انت اللي بتسجله.</div>'+
+      '<div style="height:16px"></div>';
+  }
+
+  function screenDadMine(){
+    var mk = curCycle(), al = dadAlloc(), sp = dadSpent(mk);
+    var list = dadExp(mk).sort(function(a,b){ return a.date===b.date ? (b.created||0)-(a.created||0) : b.date.localeCompare(a.date); });
+    return ''+
+      '<div class="top"><div class="grow"><h1>مصاريفي</h1><div class="sub">'+cycleLabel(mk)+'</div></div></div>'+
+      '<div class="card">'+
+        '<div class="between"><span class="small muted">اتصرف في الدورة</span><b class="num" style="font-size:19px">'+EG(sp)+'</b></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">من مصروف</span><span class="num">'+EG(al)+'</span></div>'+
+        '<div class="mini"><i class="'+(sp>al?'over':(pct(sp,al)>=80?'warn':''))+'" style="width:'+clamp(pct(sp,al),0,100)+'%"></i></div>'+
+      '</div>'+
+      '<button class="btn primary block" style="margin-top:12px" data-act="newexpense">'+icon('plus','sm')+' سجل مصروف</button>'+
+      '<div class="sec"><h2>كل المصاريف</h2><span class="small muted num">'+list.length+'</span></div>'+
+      (list.length ? '<div class="card">'+list.map(dadRow).join('')+'</div>'
+        : '<div class="card"><div class="empty"><div class="em">🧾</div><p>مفيش مصاريف في الدورة دي.</p></div></div>')+
+      '<div style="height:16px"></div>';
+  }
+
+  function screenDadReports(){
+    var mk = curCycle(), al = dadAlloc(), sp = dadSpent(mk), rest = al - sp;
+    var list = dadExp(mk), cats = dadCats(list);
+    var order = Object.keys(cats).sort(function(a,b){ return cats[b]-cats[a]; });
+    var past = [], c = mk;
+    for (var i=0;i<5;i++){ c = prevCycle(c); past.push({ mk:c, total: dadSpent(c) }); }
+    return ''+
+      '<div class="top"><div class="grow"><h1>التقارير</h1><div class="sub">'+cycleLabel(mk)+'</div></div></div>'+
+      '<div class="card">'+
+        '<div class="between"><span class="small muted">مصروفك في الدورة</span><b class="num" style="font-size:20px">'+EG(al)+'</b></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">اتصرف</span><span class="num">'+EG(sp)+'</span></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">فاضل</span><b class="num" style="'+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</b></div>'+
+        '<div class="mini"><i class="'+(sp>al?'over':(pct(sp,al)>=80?'warn':''))+'" style="width:'+clamp(pct(sp,al),0,100)+'%"></i></div>'+
+        '<div class="tiny muted" style="margin-top:8px">'+Math.round(pct(sp,al))+'% من مصروفك · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+'</div>'+
+      '</div>'+
+      '<div class="sec"><h2>صرفت في إيه</h2><span class="small muted num">'+order.length+' بند</span></div>'+
+      (order.length ? '<div class="card">'+order.map(function(k){
+        var v = cats[k];
+        return '<div class="barline"><div class="nm">'+esc(k)+'</div><div class="tr"><i style="width:'+clamp(pct(v,sp),0,100)+'%"></i></div>'+
+          '<div class="vl num">'+fmt(v)+'</div></div>';
+      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📊</div><p>مفيش مصاريف في الدورة دي.</p></div></div>')+
+      '<div class="sec"><h2>الدورات اللي فاتت</h2></div>'+
+      '<div class="card">'+past.map(function(x){
+        var over = x.total > al;
+        return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+cycleLabel(x.mk)+'</div>'+
+          '<div class="d">من '+EG(al)+'</div></div>'+
+          '<div class="a num" style="'+(over?'color:var(--danger)':'')+'">'+EG(x.total)+'</div></div>';
+      }).join('')+'</div>'+
+      '<div class="note info" style="margin-top:14px">كل دورة بتبدأ يوم '+cycleStartDay()+' في الشهر، زي إعداد البيت. المصاريف القديمة مش بتتغير لما تغيّر اليوم.</div>'+
+      '<div style="height:16px"></div>';
+  }
+
+  function screenDadSettings(){
+    return ''+
+      '<div class="top"><div class="grow"><h1>الإعدادات</h1><div class="sub">مصروفك انت بس</div></div></div>'+
+      '<div class="card">'+
+        '<div class="between"><span class="small muted">مصروفك الشهري</span><b class="num" style="font-size:19px">'+EG(dadAlloc())+'</b></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">الشهر بيبدأ يوم</span><b>'+cycleStartDay()+'</b></div>'+
+        '<div class="divider"></div>'+
+        '<div class="small muted" style="line-height:1.8">مصروفك هو ظرف «مصروف بابا» جوه ميزانية البيت، وبيتظبط من «الأظرف» في شاشة البيت.</div>'+
+        '<button class="btn ghost block" style="margin-top:10px" data-act="openenv" data-val="dad">'+icon('wallet','sm')+' تعديل مخصص ظرف بابا</button>'+
+      '</div>'+
+      '<div class="sec"><h2>المزامنة</h2></div>'+
+      syncCard()+
+      '<div class="sec"><h2>عن البرنامج</h2></div>'+
+      '<div class="card"><div class="row"><div class="logo" style="width:44px;height:44px;border-radius:14px">'+logoSVG()+'</div>'+
+        '<div><div style="font-weight:800">تدبيرة</div><div class="small muted">كل جنيه محسوب — نسخة 1.0</div></div></div>'+
+        '<div class="divider"></div>'+
+        '<div class="small muted" style="line-height:1.8">البيانات على جهاز واحد، من غير حساب ولا سيرفر، والبرنامج شغال من غير إنترنت.</div>'+
+      '</div>'+
+      '<button class="btn primary block" style="margin-top:16px" data-act="mode" data-val="mom">'+icon('users','sm')+' ارجع لشاشة البيت (أنا)</button>'+
+      '<div style="height:20px"></div>';
+  }
+
+  /* ---- his file: every expense of his, with its details ---- */
+  var dadSent = null;
+  function buildDadExport(){
+    var mk = curCycle();
+    var list = dadExp(mk).sort(function(a,b){ return a.date===b.date ? (a.created||0)-(b.created||0) : a.date.localeCompare(b.date); });
+    var total = sum(list, function(e){ return e.amount; });
+    var obj = {
+      app: 'tadbira-dad', version: 1,
+      fileId: 'f-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+      from: dadName(),
+      generated_at: new Date().toISOString(),
+      cycle: { start: mk, end: cycleEnd(mk), label: cycleLabel(mk) },
+      envelope: Math.round(dadAlloc()*100)/100,
+      total: Math.round(total*100)/100,
+      count: list.length,
+      expenses: list.map(function(e){
+        return { id:e.id, date:e.date, amount:Math.round(num(e.amount)*100)/100, cat:e.cat||'', note:e.note||'' };
+      })
+    };
+    var text = JSON.stringify(obj, null, 2);
+    return { name: 'tadbira-dad-'+todayISO()+'.json', text: text, obj: obj, size: text.length };
+  }
+  function dadSaveFile(){
+    if (!dadSent) return;
+    download(dadSent.name, dadSent.text, 'application/json');
+    toast('الملف اتحفظ على الجهاز');
+  }
+  function dadShareFile(){
+    if (!dadSent) return;
+    var file;
+    try { file = new File([dadSent.text], dadSent.name, { type: 'application/json' }); }
+    catch(e){ dadSaveFile(); return; }
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share){
+      navigator.share({ files: [file], title: 'مصاريفي — '+cycleLabel(curCycle()) }).catch(function(){});
+    } else {
+      dadSaveFile();
+    }
+  }
+  function screenDadSend(){
+    var mk = curCycle(), sp = dadSpent(mk), list = dadExp(mk);
+    var head = ''+
+      '<div class="top"><div class="grow"><h1>ابعت مصاريفي</h1>'+
+        '<div class="sub">ملف بيتعمل على جهازك — مفيش أي حاجة بتتبعت لوحدها</div></div></div>'+
+      '<div class="card">'+
+        '<div class="between"><span class="small muted">الدورة</span><b style="font-size:13.5px">'+cycleLabel(mk)+'</b></div>'+
+        '<div class="divider"></div>'+
+        '<div class="two">'+
+          '<div><div class="small muted">إجمالي مصاريفك</div><div class="num" style="font-size:22px;font-weight:800">'+EG(sp)+'</div></div>'+
+          '<div style="text-align:left"><div class="small muted">عدد المصاريف</div><div class="num" style="font-size:22px;font-weight:800">'+list.length+'</div></div>'+
+        '</div>'+
+      '</div>';
+
+    if (!list.length){
+      return head+'<div class="card" style="margin-top:12px"><div class="empty"><div class="em">📄</div>'+
+        '<p>مفيش مصاريف في الدورة دي، فمفيش حاجة تتبعت.<br>سجل مصروف الأول وبعدين ابعت.</p></div></div>'+
+        '<button class="btn ghost block" style="margin-top:12px" data-act="tab" data-val="dmine">رجوع لمصاريفي</button><div style="height:16px"></div>';
+    }
+    if (!dadSent){
+      return head+
+        '<button class="sendbig" style="margin-top:14px" data-act="dadmake">'+icon('up')+' ابعت مصاريفي</button>'+
+        '<div class="note" style="margin-top:12px">الملف فيه <b>تفاصيل كل مصروف</b> — اليوم والمبلغ والبند والملاحظة، مش الإجمالي بس.</div>'+
+        '<div class="note info" style="margin-top:10px"><b>مفيش سيرفر:</b> الملف بيتعمل على جهازك وانت اللي بتختار تبعته فين — واتساب أو أي حاجة تانية.</div>'+
+        '<div class="note warn" style="margin-top:10px">لو بعت نفس الملف مرتين، تطبيق البيت عندها هيعرف إنه نفس الملف وهيقول «مستورد بالفعل» — مش هيتحسب مرتين.</div>'+
+        '<div style="height:16px"></div>';
+    }
+    return head+
+      '<div class="sec"><h2>الملف جاهز</h2><span class="small muted">'+fmt(Math.round(dadSent.size/1024*10)/10)+' كيلوبايت</span></div>'+
+      '<div class="filecard"><div class="eicon savings" style="width:40px;height:40px;border-radius:13px">'+icon('down','sm')+'</div>'+
+        '<div class="grow"><div class="fn">'+esc(dadSent.name)+'</div>'+
+        '<div class="fs">'+dadSent.obj.count+' مصروف · '+cycleLabel(mk)+' · '+EG(dadSent.obj.total)+'</div></div></div>'+
+      '<div class="two" style="margin-top:12px">'+
+        '<button class="btn primary" data-act="dadshare">'+icon('up','sm')+' مشاركة على واتساب</button>'+
+        '<button class="btn ghost" data-act="dadsave">'+icon('down','sm')+' حفظ على الجهاز</button>'+
+      '</div>'+
+      '<div class="note info" style="margin-top:12px">لو «مشاركة» مش شغالة على المتصفح ده، اضغط «حفظ على الجهاز» وبعدين ابعت الملف من واتساب.</div>'+
+      '<button class="btn ghost block" style="margin-top:10px" data-act="dadremake">اعمل ملف جديد بعد ما أضيف مصاريف</button>'+
+      '<div style="height:16px"></div>';
+  }
+
+  /* ============================================================
+     IMPORT — her side of the husband's file
+     ============================================================ */
+  var impDraft = null;   // { obj, rows, fresh, dups, skipped, err }
+  var DAD_FILE_APP = 'tadbira-dad';
+
+  function dmy(s){ var d = parseISO(s); return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear(); }
+  function lastImport(){
+    var l = (S.meta && S.meta.imports) || [];
+    return l.length ? l[l.length-1] : null;
+  }
+  function importCard(){
+    var li = lastImport();
+    return '<div class="card" style="margin-top:12px;background:#F7FCF9;border:1.5px dashed var(--emerald-mid);box-shadow:none">'+
+      '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('down','sm')+'</div>'+
+        '<div class="grow"><div style="font-weight:800;font-size:14px">وصلك ملف مصاريف من بابا؟</div>'+
+        '<div class="small muted">'+(li ? ('آخر استيراد: '+dmy(new Date(li.at).toISOString().slice(0,10))+' — '+li.added+' مصروف') : 'افتحيه وشوفي اللي جواه قبل ما يتحسب أي حاجة')+'</div></div></div>'+
+      '<button class="btn primary block" style="margin-top:10px" data-act="go" data-val="import">'+icon('down','sm')+' استقبل مصاريف بابا</button>'+
+    '</div>';
+  }
+  function parseDadFile(text){
+    var obj;
+    try { obj = JSON.parse(String(text||'')); }
+    catch(e){ impDraft = { err:'الملف مش مقروء. اتأكدي إنك فتحتي الملف اللي بابا بعته زي ما هو.' }; render(); return; }
+    if (!obj || obj.app !== DAD_FILE_APP || !Array.isArray(obj.expenses)){
+      impDraft = { err:'الملف ده مش ملف مصاريف من تطبيق بابا.' }; render(); return;
+    }
+    var seen = {};
+    S.expenses.forEach(function(x){ if (x.srcId) seen[x.srcId] = 1; });
+    var dups = [], fresh = [], skipped = 0;
+    obj.expenses.forEach(function(ex){
+      var amt = num(ex && ex.amount), date = String((ex && ex.date) || '').slice(0,10);
+      if (!amt || !/^\d{4}-\d{2}-\d{2}$/.test(date)){ skipped++; return; }
+      var id = String((ex && ex.id) || '').trim() || ('x-'+date+'-'+amt+'-'+String((ex&&ex.note)||''));
+      if (seen[id]){ dups.push(ex); return; }
+      seen[id] = 1;
+      fresh.push({ id:id, date:date, amount:amt, cat:String((ex && ex.cat) || ''), note:String((ex && ex.note) || '') });
+    });
+    impDraft = { obj:obj, rows:obj.expenses, fresh:fresh, dups:dups, skipped:skipped, err:'' };
+    render();
+  }
+  function applyImport(){
+    var d = impDraft;
+    if (!d || !d.fresh || !d.fresh.length) return;
+    var now = Date.now(), tot = sum(d.fresh, function(x){ return x.amount; });
+    d.fresh.forEach(function(ex, i){
+      S.expenses.push({ id: uid('e'), amount: ex.amount, env:'dad', note: ex.note, date: ex.date,
+        status:'paid', kidId:'', cat: ex.cat || 'المصروف الشخصي', created: now+i, srcId: ex.id, src:'dad' });
+    });
+    if (!S.meta) S.meta = {};
+    S.meta.imports = (S.meta.imports || []).concat([{ fileId:(d.obj.fileId||''), from:(d.obj.from||'بابا'),
+      at: now, cycle:((d.obj.cycle && d.obj.cycle.start) || curCycle()), total: tot,
+      count: d.rows.length, added: d.fresh.length, skipped: d.dups.length }]);
+    var n = d.fresh.length;
+    impDraft = null; persist(); go('person', { who:'dad' });
+    toast('اتضاف '+n+' مصروف ('+EG(tot)+') لظرف بابا');
+  }
+  function screenImport(){
+    var d = impDraft;
+    var head = '<div class="top"><div class="grow"><h1>استقبل مصاريف بابا</h1>'+
+      '<div class="sub">هتشوفي اللي جواه قبل ما يتحسب أي حاجة</div></div></div>';
+
+    if (!d || d.err){
+      return head+
+        (d && d.err ? '<div class="note warn" style="margin-bottom:12px">'+esc(d.err)+'</div>' : '')+
+        '<div class="card">'+
+          '<div class="row"><div class="eicon dad">'+icon('down')+'</div>'+
+            '<div class="grow"><div style="font-weight:800">اختاري ملف بابا</div>'+
+            '<div class="small muted">الملف اللي وصلك على واتساب اسمه بيبدأ بـ tadbira-dad</div></div></div>'+
+          '<input type="file" id="imp-file" accept=".json,application/json" class="hide">'+
+          '<button class="btn primary block" style="margin-top:12px" data-act="impfile">'+icon('down','sm')+' افتحي الملف من الجهاز</button>'+
+        '</div>'+
+        '<div class="sec"><h2>أو الصقي محتوى الملف</h2></div>'+
+        '<div class="card">'+
+          '<textarea class="input" id="imp-text" rows="5" placeholder=\'{"app":"tadbira-dad", ...}\' style="direction:ltr;text-align:left;font-size:12px;font-family:ui-monospace,Menlo,monospace"></textarea>'+
+          '<div class="hint" style="margin-top:6px">لو الملف مش راضي يتفتح، افتحيه وانسخي اللي جواه كله والصقيه هنا.</div>'+
+          '<button class="btn ghost block" style="margin-top:10px" data-act="impparse">افحصي الملف</button>'+
+        '</div>'+
+        '<div style="height:16px"></div>';
+    }
+
+    var o = d.obj;
+    var total = sum(d.rows, function(x){ return num(x && x.amount); });
+    var period = (o.cycle && o.cycle.start && o.cycle.end) ? ('من '+dmy(o.cycle.start)+' لـ '+dmy(o.cycle.end)) : '';
+    var sample = d.rows.slice(0,3);
+
+    return head+
+      '<div class="card">'+
+        '<div class="between"><div><div class="small muted">إجمالي الملف</div>'+
+          '<div class="num" style="font-size:24px;font-weight:800">'+EG(total)+'</div></div>'+
+          '<div style="text-align:left"><div class="small muted">عدد المصاريف</div>'+
+          '<div class="num" style="font-size:24px;font-weight:800">'+d.rows.length+'</div></div></div>'+
+        '<div class="divider"></div>'+
+        '<div class="between"><span class="small muted">من عند</span><b>'+esc(o.from || 'بابا')+'</b></div>'+
+        (period ? '<div class="between" style="margin-top:6px"><span class="small muted">الدورة</span><span class="small">'+esc(period)+'</span></div>' : '')+
+        (o.generated_at ? '<div class="between" style="margin-top:6px"><span class="small muted">تاريخ الملف</span><span class="small">'+esc(dmy(String(o.generated_at).slice(0,10)))+'</span></div>' : '')+
+      '</div>'+
+      '<div class="note" style="margin-top:12px">هيتضاف على ظرف <b>«مصروف بابا»</b> — ميزانية البيت الكلية مش بتتغير، والفلوس بتتحط في ظرفه هو.</div>'+
+      '<div class="sec"><h2>اللي جواه</h2><span class="small muted">'+Math.min(3, sample.length)+' من '+d.rows.length+'</span></div>'+
+      '<div class="card">'+sample.map(function(ex){
+        return '<div class="item"><div class="eicon dad" style="width:34px;height:34px;border-radius:11px">'+icon('wallet','sm')+'</div>'+
+          '<div class="grow"><div class="t" style="font-size:13.5px">'+esc((ex && ex.note) || 'مصروف')+'</div>'+
+          '<div class="d">'+esc((ex && ex.cat) || 'من غير بند')+' · '+(ex && ex.date ? dmy(String(ex.date)) : '')+'</div></div>'+
+          '<div class="a num">'+EG(num(ex && ex.amount))+'</div></div>';
+      }).join('')+'</div>'+
+      '<div class="note info" style="margin-top:12px">فحص التكرار: <b>'+d.dups.length+'</b> مصروف مكرر'+
+        (d.dups.length ? ' هيتخطى' : ' — مفيش حاجة متحسبة قبل كده')+
+        (d.skipped ? ' · '+d.skipped+' سطر مش مفهوم هيتخطى' : '')+'</div>'+
+      (d.fresh.length
+        ? '<button class="btn primary block" style="margin-top:12px" data-act="impapply">'+icon('check','sm')+' ضيفي لميزانيتي ('+d.fresh.length+' مصروف · '+EG(sum(d.fresh, function(x){ return x.amount; }))+')</button>'
+        : '<div class="note warn" style="margin-top:12px">الملف ده اتستورد قبل كده — مفيش حاجة جديدة تضيفيها.</div>')+
+      '<button class="btn ghost block" style="margin-top:8px" data-act="impcancel">إلغاء</button>'+
+      '<div style="height:16px"></div>';
   }
 
   /* ============================================================
@@ -1567,15 +1964,16 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   }
   function openExpense(id){
     var e = id ? S.expenses.filter(function(x){ return x.id===id; })[0] : null;
-    expDraft = e ? { id:e.id, amount:String(e.amount), env:e.env, note:e.note||'', date:e.date, status:e.status||'paid', kidId:e.kidId||'', cat:e.cat||'', created:e.created } :
-      { id:'', amount:'', env:(route.params && route.params.env) || 'food', note:'', date: todayISO(), status:'paid', kidId:'', cat:(route.params && route.params.cat) || '', created:null };
+    var dadMode = (mode() === 'dad');
+    expDraft = e ? { id:e.id, amount:String(e.amount), env:e.env, note:e.note||'', date:e.date, status:e.status||'paid', kidId:e.kidId||'', cat:e.cat||'', created:e.created, dadMode: dadMode } :
+      { id:'', amount:'', env:(dadMode ? 'dad' : ((route.params && route.params.env) || 'food')), note:'', date: todayISO(), status:'paid', kidId:'', cat:(route.params && route.params.cat) || '', created:null, dadMode: dadMode };
 
     var body = ''+
       '<div class="amountbox"><div class="val num" id="amtval">'+amtDisplay(expDraft.amount)+'<span>ج.م</span></div>'+
         '<div class="cur">'+(e?'المبلغ المسجل':'المبلغ اللي صرفتيه')+'</div></div>'+
-      '<div class="chips" style="justify-content:center">'+ENV.map(function(en){
+      (expDraft.dadMode ? '' : '<div class="chips" style="justify-content:center">'+ENV.map(function(en){
         return '<button class="chip '+(expDraft.env===en.key?'on':'')+'" data-act="envpick" data-val="'+en.key+'">'+en.name+'</button>';
-      }).join('')+'</div>'+
+      }).join('')+'</div>')+
       '<div class="keypad" style="margin-top:14px">'+
         ['1','2','3','4','5','6','7','8','9','.','0','del'].map(function(k){
           if (k==='del') return '<button class="fn" data-act="keypad" data-val="del">'+icon('del','sm')+'</button>';
@@ -1630,7 +2028,8 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       status: expDraft.status,
       kidId: kidEl ? kidEl.value : '',
       cat: (recEnvIsPersonal(expDraft.env) ? ((document.getElementById('x-cat')||{}).value || '') : ''),
-      created: expDraft.created || Date.now()
+      created: expDraft.created || Date.now(),
+      upd: Date.now()
     };
     if (expDraft.id){
       S.expenses = S.expenses.map(function(x){ return x.id===rec.id ? rec : x; });
@@ -1638,7 +2037,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       S.expenses.push(rec);
     }
     var envName = (ENVMAP[rec.env]||{}).name || '';
-    persist(); closeSheet(); render();
+    persist(); closeSheet(); render(); queueSync();
     toast(expDraft.id ? ('اتعدل: '+EG(amt)+' في '+envName) : ('اتسجل '+EG(amt)+' في '+envName));
   }
 
@@ -1720,14 +2119,54 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         if (val === 'dad') go('person', { who: 'dad' });
         else go(val);
         break;
+      case 'mode': setMode(val); break;
+      case 'syncon':
+        S.sync = S.sync || {};
+        S.sync.code = newCode(); S.sync.on = true; S.sync.lastPull = 0;
+        persist(); render();
+        syncNow({}).then(function(){ render(); });
+        break;
+      case 'synclink':
+        var c = normCode(($('#sync-code')||{}).value);
+        if (c.length < 12){ toast('الكود لازم 12 حرف بالظبط'); break; }
+        S.sync = S.sync || {}; S.sync.code = c; S.sync.on = true;
+        persist(); render();
+        syncNow({}).then(function(ch){ render(); toast(ch ? 'اتزامنت البيانات' : 'الكود اتظبط'); });
+        break;
+      case 'synccopy':
+        try { navigator.clipboard.writeText(prettyCode(S.sync.code)); toast('الكود اتنسخ'); }
+        catch(e){ toast('الكود: '+prettyCode(S.sync.code)); }
+        break;
+      case 'syncnow':
+        toast('بيزامن…');
+        syncNow({}).then(function(){ render(); });
+        break;
+      case 'syncoff':
+        if (confirm('هتوقف المزامنة على الجهاز ده. بياناتك هتفضل زي ما هي، بس مش هتتزامن تاني.')){
+          S.sync = { code:'', rev:null, lastPull:0, lastPush:0, on:false };
+          persist(); render(); toast('المزامنة اتوقفت');
+        }
+        break;
+      case 'dadmake': dadSent = buildDadExport(); render(); toast('الملف جاهز'); break;
+      case 'dadremake': dadSent = null; render(); break;
+      case 'dadshare': dadShareFile(); break;
+      case 'dadsave': dadSaveFile(); break;
       case 'go': go(val); break;
+      case 'impfile': var fi = document.getElementById('imp-file'); if (fi) fi.click(); break;
+      case 'impparse': parseDadFile(($('#imp-text')||{}).value || ''); break;
+      case 'impapply': applyImport(); break;
+      case 'impcancel': impDraft = null; go('person', { who:'dad' }); break;
       case 'closesheet': closeSheet(); break;
 
       case 'newexpense': openExpense(null); break;
       case 'editexpense': openExpense(val); break;
       case 'saveexpense': saveExpense(); break;
       case 'delexpense':
-        if (confirm('تحذفي المصروف ده؟')){ S.expenses = S.expenses.filter(function(x){ return x.id!==val; }); persist(); closeSheet(); render(); toast('اتحذف'); }
+        if (confirm('تحذفي المصروف ده؟')){
+          S.gone = S.gone || {}; S.gone[val] = Date.now();
+          S.expenses = S.expenses.filter(function(x){ return x.id!==val; });
+          persist(); closeSheet(); render(); queueSync(); toast('اتحذف');
+        }
         break;
       case 'keypad': keypadPress(val); break;
       case 'envpick':
@@ -1756,7 +2195,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         break;
       case 'saveenv':
         var v = num(($('#env-amt')||{}).value);
-        S.env[val] = { alloc: Math.max(0, v) }; persist(); closeSheet(); render(); toast('اتحفظ');
+        S.env[val] = { alloc: Math.max(0, v) }; S.stamps.env = Date.now(); persist(); closeSheet(); render(); queueSync(); toast('اتحفظ');
         break;
       case 'transfer': openTransfer(); break;
       case 'savetransfer':
@@ -1766,10 +2205,11 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         if (amt > envAlloc(from)){ toast('المبلغ أكبر من اللي في '+ENVMAP[from].name); break; }
         S.env[from].alloc = envAlloc(from) - amt;
         S.env[to].alloc = envAlloc(to) + amt;
-        persist(); closeSheet(); render(); toast('اتنقل '+EG(amt)+' لظرف '+ENVMAP[to].name);
+        S.stamps.env = Date.now();
+        persist(); closeSheet(); render(); queueSync(); toast('اتنقل '+EG(amt)+' لظرف '+ENVMAP[to].name);
         break;
       case 'autosplit':
-        if (confirm('هنوزع ميزانية الشهر على الأظرف بالتوزيع المقترح. تحفظي؟')){ applySuggestedSplit(); persist(); render(); toast('اتوزعت'); }
+        if (confirm('هنوزع ميزانية الشهر على الأظرف بالتوزيع المقترح. تحفظي؟')){ applySuggestedSplit(); S.stamps.env = Date.now(); persist(); render(); queueSync(); toast('اتوزعت'); }
         break;
 
       case 'expmonth':
@@ -1932,6 +2372,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   }
 
   function saveSettings(){
+    S.stamps.setup = Date.now();
     var g = function(x){ var el = document.getElementById(x); return el ? el.value : ''; };
     var newCycle = clamp(Math.round(num(g('s-cycle'))) || 1, 1, 28);
     if (newCycle !== cycleStartDay()){
@@ -1978,6 +2419,198 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     toast('ملف Excel نزل');
   }
 
+  /* file picker for the husband's file */
+  document.addEventListener('change', function(ev){
+    var el = ev.target;
+    if (!el || el.id !== 'imp-file' || !el.files || !el.files[0]) return;
+    var rd = new FileReader();
+    rd.onload = function(){ parseDadFile(String(rd.result || '')); };
+    rd.onerror = function(){ impDraft = { err:'مش قادرين نقرا الملف ده' }; render(); };
+    rd.readAsText(el.files[0]);
+  });
+
+
+  /* ============================================================
+     SYNC — two phones, one household code, offline first
+     ============================================================ */
+  var SYNC_STATUS = { state:'off', at:0 };
+  var syncT = null, syncing = false;
+
+  function syncOn(){ return !!(S && S.sync && S.sync.code); }
+  function normCode(c){ return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+  function prettyCode(c){
+    var n = normCode(c);
+    return [n.slice(0,4), n.slice(4,8), n.slice(8,12)].filter(Boolean).join('-');
+  }
+  function newCode(){
+    var AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '', rnd = null;
+    try { rnd = crypto.getRandomValues(new Uint8Array(12)); } catch(e){}
+    for (var i=0;i<12;i++) out += AB.charAt((rnd ? rnd[i] : Math.floor(Math.random()*256)) & 31);
+    return out;
+  }
+  function rpc(name, body){
+    return fetch(SYNC_URL+name, {
+      method:'POST',
+      headers: { 'apikey': SYNC_KEY, 'Authorization': 'Bearer '+SYNC_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function(r){
+      if (!r.ok) throw new Error('http '+r.status);
+      return r.json();
+    });
+  }
+  function payload(){
+    return { v:1, setup:S.setup, env:S.env, expenses:S.expenses, kids:S.kids,
+             lessons:S.lessons, prices:S.prices, gone:S.gone, stamps:S.stamps };
+  }
+  function adoptPayload(p){
+    if (!p) return;
+    if (p.setup) S.setup = p.setup;
+    if (p.env) S.env = p.env;
+    S.expenses = p.expenses || [];
+    S.kids = p.kids || [];
+    S.lessons = p.lessons || [];
+    S.prices = p.prices || [];
+    S.gone = p.gone || {};
+    if (p.stamps) S.stamps = p.stamps;
+  }
+  function mergeList(a, b){
+    var A = {}, B = {}, ids = {}, out = [];
+    (a||[]).forEach(function(x){ if (x && x.id) A[x.id] = x; });
+    (b||[]).forEach(function(x){ if (x && x.id) B[x.id] = x; });
+    Object.keys(A).forEach(function(k){ ids[k]=1; });
+    Object.keys(B).forEach(function(k){ ids[k]=1; });
+    Object.keys(ids).forEach(function(id){
+      var l = A[id], r = B[id];
+      if (!l) out.push(r);
+      else if (!r) out.push(l);
+      else out.push(num(r.upd||0) > num(l.upd||0) ? r : l);
+    });
+    return out;
+  }
+  function mergeGone(a, b){
+    var o = {};
+    [a||{}, b||{}].forEach(function(m){
+      Object.keys(m).forEach(function(k){ o[k] = Math.max(num(o[k]), num(m[k])); });
+    });
+    return o;
+  }
+  function mergeState(local, remote){
+    var ls = num((local.stamps||{}).setup), rs = num((remote.stamps||{}).setup);
+    var le = num((local.stamps||{}).env), re = num((remote.stamps||{}).env);
+    return {
+      setup: (rs > ls && remote.setup) ? remote.setup : local.setup,
+      env: (re > le && remote.env) ? remote.env : local.env,
+      stamps: { setup: Math.max(ls,rs), env: Math.max(le,re) },
+      expenses: mergeList(local.expenses, remote.expenses),
+      kids: mergeList(local.kids, remote.kids),
+      lessons: mergeList(local.lessons, remote.lessons),
+      prices: mergeList(local.prices, remote.prices),
+      gone: mergeGone(local.gone, remote.gone)
+    };
+  }
+  function applyGone(){
+    var g = S.gone || {};
+    ['expenses','kids','lessons','prices'].forEach(function(k){
+      S[k] = (S[k]||[]).filter(function(x){ return !(x && g[x.id]); });
+    });
+  }
+  function syncNow(opts){
+    opts = opts || {};
+    if (!syncOn()) return Promise.resolve(false);
+    if (syncing) return Promise.resolve(false);
+    if (navigator.onLine === false){
+      SYNC_STATUS = { state:'offline', at: Date.now() };
+      if (!opts.quiet) render();
+      return Promise.resolve(false);
+    }
+    var code = normCode(S.sync.code);
+    var before = JSON.stringify(payload());
+    var changed = false;
+    syncing = true;
+    SYNC_STATUS = { state:'syncing', at: Date.now() };
+
+    function finish(){
+      syncing = false;
+      S.sync.lastPull = Date.now(); S.sync.lastPush = Date.now();
+      SYNC_STATUS = { state:'ok', at: Date.now() };
+      persist();
+      changed = (JSON.stringify(payload()) !== before);
+      if (!opts.quiet && !sheetOpen) render();
+      return changed;
+    }
+    function fail(e){
+      syncing = false;
+      SYNC_STATUS = { state:'error', at: Date.now(), msg: String((e && e.message) || e) };
+      if (!opts.quiet && !sheetOpen) render();
+      return false;
+    }
+    function put(expectRev, tries){
+      return rpc('tadbira_put', { k: code, d: payload(), expect_rev: expectRev }).then(function(r){
+        if (r && r.ok){ S.sync.rev = r.rev; return finish(); }
+        if (r && r.conflict && tries < 2){
+          adoptPayload(mergeState(payload(), r.data)); applyGone(); S.sync.rev = r.rev;
+          return put(r.rev, tries+1);
+        }
+        throw new Error('push refused');
+      });
+    }
+    return rpc('tadbira_get', { k: code }).then(function(res){
+      var remote = (res && res.data) ? res.data : null;
+      if (!remote) return put(null, 0);
+      adoptPayload(mergeState(payload(), remote)); applyGone();
+      S.sync.rev = (res && res.rev) || null;
+      if (JSON.stringify(payload()) === JSON.stringify(remote)) return finish();
+      return put(S.sync.rev, 0);
+    }).then(function(v){ return v; }, fail);
+  }
+  function queueSync(){
+    if (!syncOn()) return;
+    clearTimeout(syncT);
+    syncT = setTimeout(function(){
+      syncNow({ quiet:true }).then(function(changed){ if (changed && !sheetOpen) render(); });
+    }, 2500);
+  }
+  function hhmm(ts){
+    var d = new Date(num(ts));
+    var h = d.getHours(), m = d.getMinutes();
+    return (h%12||12)+':'+pad2(m)+' '+(h<12?'ص':'م');
+  }
+  function syncLine(){
+    if (!syncOn()) return 'مش مفعّلة — فعّليها عشان مصاريف بابا توصلك لوحدها.';
+    var st = SYNC_STATUS.state;
+    if (st === 'syncing') return 'بيزامن دلوقتي…';
+    if (st === 'offline') return 'مفيش نت دلوقتي — أول ما يرجع هيزامن لوحده.';
+    if (st === 'error') return 'مش قادر يوصل للسيرفر — هيحاول تاني لوحده.';
+    if (S.sync.lastPull) return 'متزامن — آخر مرة '+hhmm(S.sync.lastPull);
+    return 'متصل — مستني أول مزامنة';
+  }
+  function syncCard(){
+    var on = syncOn();
+    var body;
+    if (!on){
+      body = '<div class="note info">المزامنة بتخلي مصاريف بابا توصلك لوحدها، وإنتي كمان تشوفي اللي هو سجله. كل موبايل بيفضل شغال لو النت قطع.</div>'+
+        '<button class="btn primary block" style="margin-top:10px" data-act="syncon">'+icon('trend','sm')+' فعّلي المزامنة</button>'+
+        '<div class="divider"></div>'+
+        '<div class="field" style="margin-bottom:8px"><label>عندك كود من الموبايل التاني؟</label>'+
+        '<input class="input" id="sync-code" placeholder="XXXX-XXXX-XXXX" style="direction:ltr;text-align:left;letter-spacing:2px"></div>'+
+        '<button class="btn ghost block" data-act="synclink">'+icon('check','sm')+' اربط بالكود</button>';
+    } else {
+      body = '<div class="note"><b>الكود:</b> <span class="num" style="font-size:17px;letter-spacing:2px">'+esc(prettyCode(S.sync.code))+'</span>'+
+        '<div class="small" style="margin-top:6px">اكتبيه على الموبايل التاني مرة واحدة بس، وبعدها كل حاجة بتمشي لوحدها.</div></div>'+
+        '<div class="two" style="margin-top:10px">'+
+          '<button class="btn ghost" data-act="synccopy">'+icon('tag','sm')+' انسخي الكود</button>'+
+          '<button class="btn primary" data-act="syncnow">'+icon('trend','sm')+' زامني دلوقتي</button>'+
+        '</div>'+
+        '<button class="btn danger block" style="margin-top:10px" data-act="syncoff">إيقاف المزامنة على الجهاز ده</button>';
+    }
+    return '<div class="card" style="margin-top:12px">'+
+      '<div class="row"><div class="eicon transport" style="width:38px;height:38px;border-radius:12px">'+icon('trend','sm')+'</div>'+
+        '<div class="grow"><div style="font-weight:800;font-size:14px">المزامنة بين الموبايلين</div>'+
+        '<div class="small muted">'+esc(syncLine())+'</div></div></div>'+
+      '<div style="margin-top:10px">'+body+'</div>'+
+    '</div>';
+  }
+
   /* ============================================================
      BOOT
      ============================================================ */
@@ -1986,8 +2619,16 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     load();
     loadNetCache();
     if (!S.setup){ renderWizard(); }
-    else { render(); }
+    else { if (mode() === 'dad') route = { name:'dhome', params:{} }; render(); }
     setTimeout(fetchNet, 400);
+    if (syncOn()) setTimeout(function(){ syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); }); }, 1200);
+    window.addEventListener('online', function(){ if (syncOn()) syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); }); });
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState === 'visible' && syncOn()) syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); });
+    });
+    setInterval(function(){
+      if (syncOn() && document.visibilityState === 'visible') syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); });
+    }, 60000);
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
       navigator.serviceWorker.register('sw.js').catch(function(){});
     }
