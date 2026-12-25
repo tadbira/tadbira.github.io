@@ -444,6 +444,8 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   function normalize(s){
     s = s || blank();
     s.gone = s.gone || {};
+    s.recurring = s.recurring || [];
+    s.fixedInst = s.fixedInst || [];
     s.stamps = s.stamps || { setup: 0, env: 0 };
     s.sync = s.sync || { code: '', rev: null, lastPull: 0, lastPush: 0, on: false };
     if (s.setup && !s.setup.cycleStart) s.setup.cycleStart = 1;
@@ -1601,6 +1603,51 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   }
 
   /* ============================================================
+     FIXED MONTHLY ITEMS — dad's own, never inside mama's money
+     ============================================================ */
+  function fixedFor(cycleStart){
+    var out = [];
+    (S.recurring || []).forEach(function(r){
+      if (!r || r.del) return;
+      var id = 'fi-'+r.id+'-'+cycleStart;
+      var inst = (S.fixedInst||[]).filter(function(x){ return x.id === id; })[0];
+      if (!inst){
+        inst = { id:id, recId:r.id, cycle:cycleStart, name:r.name || 'بند ثابت', amount:num(r.amount),
+                 date: iso(new Date(parseISO(cycleStart).getTime() + (clamp(num(r.day)||1,1,28)-1)*86400000)), upd: Date.now() };
+        S.fixedInst.push(inst);
+      }
+      out.push(inst);
+    });
+    return out.sort(function(a,b){ return a.date.localeCompare(b.date); });
+  }
+  function fixedTotal(cycleStart){ return sum(fixedFor(cycleStart), function(x){ return x.amount; }); }
+  function openFixed(recId){
+    var r = recId ? (S.recurring||[]).filter(function(x){ return x.id===recId; })[0] : null;
+    var body = '<div class="field"><label>اسم البند</label><input class="input" id="f-name" placeholder="مثال: قسط العربية" value="'+esc(r?r.name:'')+'"></div>'+
+      '<div class="two"><div class="field"><label>المبلغ (ج.م)</label><input class="input num" id="f-amt" inputmode="decimal" value="'+esc(r?r.amount:'')+'"></div>'+
+      '<div class="field"><label>يوم الاستحقاق</label><input class="input num" id="f-day" inputmode="numeric" value="'+esc(r?(r.day||1):1)+'"></div></div>'+
+      '<div class="note info">البند بيتكرر لوحده كل شهر في نفس اليوم، وبيظهر في تقريرك انت — مش بيتخصم من مصروف ماما.</div>';
+    openSheet(r ? 'تعديل بند ثابت' : 'بند ثابت جديد', body,
+      '<button class="btn primary block" data-act="savefixed" data-val="'+(r?r.id:'')+'">'+icon('check','sm')+' حفظ</button>'+
+      (r ? '<button class="btn danger block" style="margin-top:8px" data-act="delfixed" data-val="'+r.id+'">'+icon('trash','sm')+' حذف البند</button>' : ''));
+  }
+  function saveFixed(id){
+    var name = (($('#f-name')||{}).value||'').trim() || 'بند ثابت';
+    var amt = num(($('#f-amt')||{}).value);
+    var day = clamp(Math.round(num(($('#f-day')||{}).value)||1), 1, 28);
+    if (amt <= 0){ toast('اكتب مبلغ صحيح'); return; }
+    if (id){
+      S.recurring = (S.recurring||[]).map(function(r){ return r.id===id ? { id:id, name:name, amount:amt, day:day, upd:Date.now() } : r; });
+      S.fixedInst = (S.fixedInst||[]).filter(function(x){ return x.recId !== id; });
+    } else {
+      S.recurring = (S.recurring||[]).concat([{ id: uid('rec'), name:name, amount:amt, day:day, upd:Date.now() }]);
+    }
+    persist(); closeSheet(); render();
+    fixedFor(curCycle()); persist(); queueSync();
+    toast('اتحفظ: '+name+' '+EG(amt)+' كل شهر');
+  }
+
+  /* ============================================================
      DAD MODE — his own simple view, same app, one tap away
      ============================================================ */
   function dadAlloc(){ return envAlloc('dad'); }
@@ -1633,6 +1680,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     var top = envSpend[0];
     var todaySpent = sum(S.expenses.filter(function(e){ return e.date === todayISO() && e.status !== 'expected'; }), function(e){ return e.amount; });
     var myRest = dadAlloc() - dadSpent(mk);
+    var fixed = fixedFor(mk), fixedTot = sum(fixed, function(x){ return x.amount; });
     var p = pct(sp, b);
 
     return ''+
@@ -1658,6 +1706,17 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
           '<div class="d">من '+EG(x.alloc)+' · '+Math.round(pct(x.spent, x.alloc || x.spent))+'%'+(x.spent > x.alloc && x.alloc > 0 ? ' · اتعدى' : '')+'</div></div>'+
           '<div class="a num">'+EG(x.spent)+'</div></div>';
       }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📊</div><p>لسه مفيش صرف متسجل في الدورة دي.</p></div></div>')+
+      '<div class="sec"><h2>بنود ثابتة كل شهر</h2><button class="link" data-act="openfixed" data-val="">'+icon('plus','sm')+' ضيف بند</button></div>'+
+      (fixed.length
+        ? '<div class="card">'+fixed.map(function(x){
+            return '<div class="item" data-act="openfixed" data-val="'+x.recId+'">'+
+              '<div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(x.name)+'</div>'+
+              '<div class="d">يوم '+parseISO(x.date).getDate()+' من الشهر · بيتكرر لوحده</div></div>'+
+              '<div class="a num">'+EG(x.amount)+'</div></div>';
+          }).join('')+
+          '<div class="between" style="padding-top:10px"><span class="small muted">إجمالي الثابت في الشهر</span><b class="num">'+EG(fixedTot)+'</b></div></div>'
+        : '<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة. ضيف القسط والبنزين والنت مرة واحدة وهيتكرروا لوحدهم كل شهر.</p></div></div>')+
+      '<div class="note info" style="margin-top:10px">الثابت بيتحسب عليك انت لوحدك — مش بيتخصم من مصروف ماما.</div>'+
       '<div class="card" style="margin-top:12px;background:#F7FCF9;border:1.5px dashed var(--emerald-mid);box-shadow:none">'+
         '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('wallet','sm')+'</div>'+
           '<div class="grow"><div style="font-weight:800;font-size:14px">مصروفك الشخصي</div>'+
@@ -1712,6 +1771,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     var perEnv = ENV.map(function(en){ return { name:en.name, spent: envPaid(en.key, mk), alloc: envAlloc(en.key) }; })
       .filter(function(x){ return x.spent > 0 || x.alloc > 0; })
       .sort(function(a,b2){ return b2.spent - a.spent; });
+    var fixed = fixedFor(mk), fixedTot = sum(fixed, function(x){ return x.amount; });
     var past = [], c = mk;
     for (var i=0;i<5;i++){ c = prevCycle(c); past.push({ mk:c, total: paidIn(c) }); }
     return ''+
@@ -1728,6 +1788,12 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         return '<div class="barline"><div class="nm">'+esc(x.name)+'</div><div class="tr"><i style="width:'+clamp(pct(x.spent, sp || 1),0,100)+'%"></i></div>'+
           '<div class="vl num">'+fmt(x.spent)+'</div></div>';
       }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📊</div><p>مفيش صرف في الدورة دي.</p></div></div>')+
+      '<div class="sec"><h2>الثابت الشهري</h2><span class="small muted num">'+EG(fixedTot)+'</span></div>'+
+      (fixed.length ? '<div class="card">'+fixed.map(function(x){
+        return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+esc(x.name)+'</div>'+
+          '<div class="d">يوم '+parseISO(x.date).getDate()+'</div></div>'+
+          '<div class="a num">'+EG(x.amount)+'</div></div>';
+      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة متسجلة.</p></div></div>')+
       '<div class="sec"><h2>الدورات اللي فاتت</h2></div>'+
       '<div class="card">'+past.map(function(x){
         var over = x.total > al;
@@ -2143,6 +2209,15 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         break;
       case 'mode': setMode(val); break;
       case 'openbudget': openBudget(); break;
+      case 'openfixed': openFixed(val); break;
+      case 'savefixed': saveFixed(val); break;
+      case 'delfixed':
+        if (confirm('تحذف البند الثابت ده؟')){
+          S.recurring = (S.recurring||[]).filter(function(r){ return r.id!==val; });
+          S.fixedInst = (S.fixedInst||[]).filter(function(x){ return x.recId!==val; });
+          persist(); closeSheet(); render(); queueSync(); toast('اتحذف');
+        }
+        break;
       case 'savebudget': saveBudget(); break;
       case 'bauto':
         var bt = num(($('#b-total')||{}).value);
@@ -2492,7 +2567,8 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   }
   function payload(){
     return { v:1, setup:S.setup, env:S.env, expenses:S.expenses, kids:S.kids,
-             lessons:S.lessons, prices:S.prices, gone:S.gone, stamps:S.stamps };
+             lessons:S.lessons, prices:S.prices, gone:S.gone, stamps:S.stamps,
+             recurring:S.recurring, fixedInst:S.fixedInst };
   }
   function adoptPayload(p){
     if (!p) return;
@@ -2503,6 +2579,8 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     S.lessons = p.lessons || [];
     S.prices = p.prices || [];
     S.gone = p.gone || {};
+    S.recurring = p.recurring || S.recurring || [];
+    S.fixedInst = p.fixedInst || S.fixedInst || [];
     if (p.stamps) S.stamps = p.stamps;
   }
   function mergeList(a, b){
@@ -2537,12 +2615,14 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       kids: mergeList(local.kids, remote.kids),
       lessons: mergeList(local.lessons, remote.lessons),
       prices: mergeList(local.prices, remote.prices),
+      recurring: mergeList(local.recurring, remote.recurring),
+      fixedInst: mergeList(local.fixedInst, remote.fixedInst),
       gone: mergeGone(local.gone, remote.gone)
     };
   }
   function applyGone(){
     var g = S.gone || {};
-    ['expenses','kids','lessons','prices'].forEach(function(k){
+    ['expenses','kids','lessons','prices','recurring','fixedInst'].forEach(function(k){
       S[k] = (S[k]||[]).filter(function(x){ return !(x && g[x.id]); });
     });
   }
