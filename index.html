@@ -494,6 +494,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 
   function go(name, params){
     route = { name:name, params: params || {} };
+    clearToast();
     closeSheet(true);
     render();
     window.scrollTo(0, 0);
@@ -531,6 +532,11 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 
   /* ---------------- toasts ---------------- */
   var toastT = null;
+  function clearToast(){
+    clearTimeout(toastT);
+    var tb = document.getElementById('toastbox');
+    if (tb) tb.innerHTML = '';
+  }
   function toast(msg){
     var el = document.getElementById('toastbox');
     if (!el){
@@ -741,7 +747,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     var rem = b - spent;
     var dim = daysInMonth(mk), today = new Date().getDate();
     var daysLeft = Math.max(1, dim - today + 1);
-    var avg = today > 0 ? spent/today : 0;
+    var avg = today > 0 ? spent/today : 0;  // المصروف ÷ أيام الشهر اللي عدّت (بما فيهم النهاردة)
     var perDay = rem/daysLeft;
     var used = pct(spent, b);
     var todaySpent = sum(expIn(mk), function(e){ return (e.date===todayISO() && e.status!=='expected') ? e.amount : 0; });
@@ -779,7 +785,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         '<div class="big num">'+fmt(rem)+'<span>ج.م</span></div>'+
         '<div class="split"><span>الميزانية: <b class="num">'+fmt(b)+'</b></span><span>المصروف: <b class="num">'+fmt(spent)+'</b></span></div>'+
         '<div class="track"><i style="width:'+clamp(used,0,100)+'%"></i></div>'+
-        '<div class="foot"><span>استهلكتي '+Math.round(used)+'%</span><span>فاضل '+daysLeft+' يوم في الشهر</span></div>'+
+        '<div class="foot"><span>استهلكتي '+Math.round(used)+'% ('+fmt(spent)+' من '+fmt(b)+')</span><span>فاضل '+daysLeft+' يوم</span></div>'+
       '</div>'+
 
       '<button class="addbtn" data-act="newexpense">'+icon('plus')+' سجلي مصروف</button>'+
@@ -794,10 +800,12 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         }).join('')+'</div>' : '')+
 
       '<div class="grid2" style="margin-top:14px">'+
-        statCard('مصروف النهاردة', EG(todaySpent), 'كل اللي سجلتيه النهاردة', 'orange')+
-        statCard('متاح لك كل يوم', EG(Math.max(0,perDay)), 'لحد آخر الشهر', 'green')+
-        statCard('مصاريف الأولاد', EG(kidsSpent), 'أولاد + دروس الشهر ده', '')+
-        statCard('الأكل والشرب', EG(foodSpent), 'من أول الشهر', '')+
+        statCard('مصروف النهاردة', EG(todaySpent), 'مجموع مصاريف '+fmtDay(todayISO())+'', 'orange')+
+        statCard('متوسط الإنفاق اليومي', EG(avg), 'المصروف ÷ '+today+' يوم عدّوا من الشهر', '')+
+        statCard('متاح لك كل يوم', EG(Math.max(0,perDay)), fmt(rem)+' ÷ '+daysLeft+' يوم (من النهاردة لآخر الشهر)', 'green')+
+        statCard('مصاريف الأولاد', EG(kidsSpent), 'مصروفهم + الدروس من أول الشهر', '')+
+        statCard('الأكل والشرب', EG(foodSpent), 'ظرف الأكل من أول الشهر', '')+
+        statCard('متوقع لسه', EG(expd), 'مصاريف مسجلها «متوقع» ولسه ما اتدفعتش', '')+
       '</div>'+
 
       '<div class="sec"><h2>أظرف الشهر</h2><button class="link" data-act="go" data-val="envelopes">كل الأظرف '+icon('back','sm')+'</button></div>'+
@@ -1278,6 +1286,7 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
      ============================================================ */
   var sheetOpen = false;
   function openSheet(title, body, foot){
+    clearToast();
     sheetEl.innerHTML = '<div class="grab"></div>'+
       '<div class="sh"><h3>'+title+'</h3><button class="iconbtn" data-act="closesheet">'+icon('x','sm')+'</button></div>'+
       '<div class="sb">'+body+'</div>'+
@@ -1369,8 +1378,9 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     } else {
       S.expenses.push(rec);
     }
+    var envName = (ENVMAP[rec.env]||{}).name || '';
     persist(); closeSheet(); render();
-    toast(expDraft.id ? 'اتعدل' : 'اتسجل: '+EG(amt));
+    toast(expDraft.id ? ('اتعدل: '+EG(amt)+' في '+envName) : ('اتسجل '+EG(amt)+' في '+envName));
   }
 
   /* ---------- envelope ---------- */
