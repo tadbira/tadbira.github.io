@@ -385,7 +385,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     { key:'transport', name:'المواصلات',            icon:'bus',       share:.07, color:'transport' },
     { key:'bills',     name:'الفواتير والالتزامات',  icon:'wallet',    share:.15, color:'bills' },
     { key:'mom',       name:'مصروف ماما',           icon:'coin',      share:.04, color:'mom' },
-    { key:'dad',       name:'مصروف بابا',           icon:'wallet',    share:.04, color:'dad' },
+    { key:'dad',       name:'مصاريف بابا',          icon:'wallet',    share:.04, color:'dad' },
     { key:'emergency', name:'ظرف الطوارئ',          icon:'bell',      share:.03, color:'emergency' },
     { key:'savings',   name:'ظرف الادخار',          icon:'trend',     share:.03, color:'savings' }
   ];
@@ -523,7 +523,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   /* الثابتة تتخصم من إجمالي الدخل (الافتراضي) أو من ظرف ماما */
   function fixedFromMom(){ return !!(S.setup && S.setup.fixedFrom === 'mom'); }
   function fixedTotNow(){ return sum(fixedFor(curCycle()), function(x){ return x.amount; }); }
-  function momAvail(){ var b = budget(); var v = b - envAlloc('dad'); if (fixedFromMom()) v -= fixedTotNow(); return Math.max(0, v); }
+  function momAvail(){ var b = budget(); var v = b; if (fixedFromMom()) v -= fixedTotNow(); return Math.max(0, v); }
   function income(){ return num(S.setup && S.setup.income); }
   function savingsTarget(){ return num(S.setup && S.setup.savingsTarget); }
 
@@ -1123,12 +1123,13 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div class="lbl">فاضل من مصروفك اللي حدده بابا</div>'+
         '<div class="big num">'+fmt(rem)+'<span>ج.م</span></div>'+
         '<div class="split"><span>حدده بابا: <b class="num">'+fmt(fullBudget)+'</b></span><span>اتصرف: <b class="num">'+fmt(spent)+'</b></span></div>'+
-        ((fixedIn>0 || dadIn>0) ? '<div class="tiny" style="margin-top:6px;opacity:.9">'+(fixedIn>0 ? ('الثابتة <b class="num">'+fmt(fixedIn)+'</b> محسوبة جوه المبلغ ده') : '')+((fixedIn>0 && dadIn>0) ? ' · ' : '')+(dadIn>0 ? ('وظرف بابا <b class="num">'+fmt(dadIn)+'</b> برا المتاح') : '')+' — المتاح للصرف <b class="num">'+fmt(b)+'</b></div>' : '')+
+        (fixedIn>0 ? '<div class="tiny" style="margin-top:6px;opacity:.9">الثابتة <b class="num">'+fmt(fixedIn)+'</b> محسوبة جوه المبلغ ده — المتاح للصرف <b class="num">'+fmt(b)+'</b></div>' : '')+
         '<div class="track"><i style="width:'+clamp(used,0,100)+'%"></i></div>'+
         '<div class="foot"><span>استهلكتي '+Math.round(used)+'% ('+fmt(spent)+' من '+fmt(b)+')</span><span>فاضل '+daysLeft+' يوم في الدورة</span></div>'+
       '</div>'+
 
       '<button class="addbtn" data-act="newexpense">'+icon('plus')+' سجلي مصروف</button>'+
+      '<button class="btn ghost block" style="margin-top:8px" data-act="newinvoice">'+icon('cart','sm')+' صوّر فاتورة السوبر ماركت</button>'+
 
       (al.length ? '<div class="card" style="margin-top:14px;background:#fff">'+
         '<div class="row" style="margin-bottom:4px">'+icon('bell','sm')+'<b style="font-size:14px">تنبيهات</b></div>'+
@@ -1958,6 +1959,13 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
      DAD MODE — his own simple view, same app, one tap away
      ============================================================ */
   function dadAlloc(){ return envAlloc('dad'); }
+  function dadRestNow(){
+    var mk = curCycle();
+    var fixedTot = sum(fixedFor(mk), function(x){ return x.amount; });
+    var due = sum(upcoming(), function(x){ return x.amount; });
+    var oblig = fixedFromMom() ? budget() : (budget() + fixedTot);
+    return income() - oblig - due - dadSpent(mk);
+  }
   function dadExp(startISO){
     return expIn(startISO).filter(function(e){ return e.env === 'dad' && e.status !== 'expected'; });
   }
@@ -1981,15 +1989,15 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var mk = curCycle();
     var inc = income(), b = budget(), fixed = fixedFor(mk), fixedTot = sum(fixed, function(x){ return x.amount; });
     var ffMom = fixedFromMom(), avail = momAvail();
-    var myEnv = dadAlloc(), free = inc - b - fixedTot - myEnv;
-    var spMom = momPaid(mk), mySpent = dadSpent(mk), myRest = myEnv - mySpent;
+    var spMom = momPaid(mk), mySpent = dadSpent(mk);
     var soonAll = [];
     fixed.forEach(function(x){ soonAll.push({ name:x.name, amount:x.amount, date:x.date, kind:'ثابت', src:'fixed' }); });
     upcoming().forEach(function(u){ soonAll.push({ name:u.name, amount:u.amount, date:u.date, kind:u.kind==='commit'?'التزام':(u.kind==='lesson'?'درس':'حضانة'), src:'due' }); });
     var dueExtra = sum(soonAll.filter(function(x){ return x.src === 'due'; }), function(x){ return x.amount; });
     var oblig = ffMom ? (b + dueExtra) : (b + fixedTot + dueExtra);
-    /* ظرف بابا جوه الـ12,000 بتوع البيت، فمش بيتخصم تاني من المتبقي */
-    free = inc - oblig;
+    /* المتبقي مع بابا = الدخل − ماما − الثابتة − المستحق − مصاريفه الشخصية */
+    var free = inc - oblig - mySpent;
+    var myRest = free;
     var goal = savingsTarget(), saved = envPaid('savings', mk);
 
     var soon = [];
@@ -2017,7 +2025,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
       '<div class="dadnums">'+
         numCard('المتبقي من دخلك', free, 'hero-n', inc > 0
-            ? (ffMom ? 'بعد ماما والمستحق (الثابتة وظرفك جوه ماما)' : 'بعد ماما والثابتة والمستحق (ظرفك جوه ماما)')
+            ? ('الدخل '+fmt(inc)+' − ماما '+fmt(b)+(ffMom ? ' (الثابتة جوه ماما)' : ' − ثابتة '+fmt(fixedTot))+' − مستحق '+fmt(dueExtra)+' − مصاريفك '+fmt(mySpent))
             : 'حدّد دخلك الأول')+
         numCard('إجمالي الدخل', inc, '', 'الشهر ده')+
         numCard('إجمالي الالتزامات', oblig, 'gold', ffMom
@@ -2049,14 +2057,14 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div class="mini"><i style="width:'+clamp(pct(saved, goal||1),0,100)+'%"></i></div>'+
         '<div class="tiny muted" style="margin-top:6px">'+(goal>0 ? Math.round(pct(saved, goal))+'% من الهدف' : 'مفيش هدف محدد — تحدده من الإعدادات')+'</div></div>'+
 
-      '<div class="sec"><h2>التوزيع</h2><span class="small muted">'+(ffMom ? 'الدخل − ماما − المستحق (الثابتة وظرفك جوه ماما)' : 'الدخل − ماما − الثابتة − المستحق (ظرفك جوه ماما)')+'</span></div>'+
+      '<div class="sec"><h2>التوزيع</h2><span class="small muted">'+(ffMom ? 'الدخل − ماما − المستحق − مصاريفك (الثابتة جوه ماما)' : 'الدخل − ماما − الثابتة − المستحق − مصاريفك')+'</span></div>'+
       '<div class="card">'+
         '<div class="item" data-act="openbudget"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مصروف ماما</div><div class="d">دوس تعدّل</div></div><div class="a num">'+EG(b)+'</div></div>'+
         '<div class="item" data-act="openfixed" data-val=""><div class="grow"><div class="t" style="font-weight:600;font-size:14px">بنود ثابتة</div>'+
           '<div class="d">'+(ffMom ? 'محسوبة جوه ظرف ماما — مش على الدخل' : 'دوس تعدّل')+'</div></div><div class="a num">'+EG(fixedTot)+'</div></div>'+
         '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مستحق قبل نهاية الشهر</div>'+
           '<div class="d">إيجار ودروس وفواتير جاية</div></div><div class="a num">'+EG(dueExtra)+'</div></div>'+
-        '<div class="item" data-act="openenv" data-val="dad"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">ظرفك الشخصي</div><div class="d">جوه الـ'+EG(b)+' · دوس تعدّل</div></div><div class="a num">'+EG(myEnv)+'</div></div>'+
+        '<div class="item" data-act="tab" data-val="dmine"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مصاريفك الشخصية</div><div class="d">دوس تشوف وتعدّل</div></div><div class="a num">'+EG(mySpent)+'</div></div>'+
         '<div class="between" style="padding-top:10px"><span class="small muted">الفاضي من دخلك</span>'+
           '<b class="num" style="'+(free < 0 ? 'color:var(--danger)' : 'color:var(--emerald-d)')+'">'+EG(free)+'</b></div>'+
       '</div>'+
@@ -2096,8 +2104,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '<div class="sec"><h2>صرفك انت</h2></div>'+
       '<div class="card" style="background:#fff">'+
         '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('wallet','sm')+'</div>'+
-          '<div class="grow"><div style="font-weight:800;font-size:14px">ظرفك الشخصي</div>'+
-          '<div class="small muted">فاضل '+EG(myRest)+' من '+EG(myEnv)+' · صرفت '+EG(mySpent)+'</div></div></div>'+
+          '<div class="grow"><div style="font-weight:800;font-size:14px">مصاريفك الشخصية</div>'+
+          '<div class="small muted">صرفت '+EG(mySpent)+' في الدورة · فاضل من متبقيك '+EG(myRest)+'</div></div></div>'+
         '<div class="two" style="margin-top:10px">'+
           '<button class="btn ghost" data-act="tab" data-val="dmine">'+icon('wallet','sm')+' مصاريفي</button>'+
           '<button class="btn ghost" data-act="tab" data-val="dreports">'+icon('chart','sm')+' تقاريري</button>'+
@@ -2110,7 +2118,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var body = '<div class="field"><label>دخلك الشهري</label>'+
         '<input class="input num" id="inc-amt" inputmode="decimal" value="'+esc(income())+'">'+
         '<div class="hint">كل اللي بيدخل البيت في الشهر: مرتبك، أي دخل تاني.</div></div>'+
-      '<div class="note info">من الرقم ده بتخصص: مصروف ماما + البنود الثابتة + ظرفك الشخصي، والفاضي بيظهرلك في التوزيع.</div>';
+      '<div class="note info">من الرقم ده بتخصص: مصروف ماما + البنود الثابتة + المستحق، والباقي بيبقى معاك انت ومصاريفك الشخصية بتتخصم منه.</div>';
     openSheet('الدخل الشهري', body, '<button class="btn primary block" data-act="saveincome">'+icon('check','sm')+' حفظ</button>');
   }
   function saveIncome(){
@@ -2146,14 +2154,13 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   }
 
   function screenDadMine(){
-    var mk = curCycle(), al = dadAlloc(), sp = dadSpent(mk);
+    var mk = curCycle(), al = dadRestNow(), sp = dadSpent(mk);
     var list = dadExp(mk).sort(function(a,b){ return a.date===b.date ? (b.created||0)-(a.created||0) : b.date.localeCompare(a.date); });
     return ''+
       '<div class="top"><div class="grow"><h1>مصاريفي</h1><div class="sub">'+cycleLabel(mk)+'</div></div></div>'+
       '<div class="card">'+
         '<div class="between"><span class="small muted">اتصرف في الدورة</span><b class="num" style="font-size:19px">'+EG(sp)+'</b></div>'+
-        '<div class="between" style="margin-top:6px"><span class="small muted">من مصروف</span><span class="num">'+EG(al)+'</span></div>'+
-        '<div class="mini"><i class="'+(sp>al?'over':(pct(sp,al)>=80?'warn':''))+'" style="width:'+clamp(pct(sp,al),0,100)+'%"></i></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">المتبقي معاك بعد المصاريف</span><span class="num">'+EG(al)+'</span></div>'+
       '</div>'+
       '<button class="btn primary block" style="margin-top:12px" data-act="newexpense">'+icon('plus','sm')+' سجل مصروف</button>'+
       '<div class="sec"><h2>كل المصاريف</h2><span class="small muted num">'+list.length+'</span></div>'+
@@ -2169,6 +2176,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       .sort(function(a,b2){ return b2.spent - a.spent; });
     var fixed = fixedFor(mk), fixedTot = sum(fixed, function(x){ return x.amount; });
     var myList = dadExp(mk), myCats = dadCats(myList), mySpent = sum(myList, function(x){ return x.amount; });
+    var myRest = dadRestNow();
     var myOrder = Object.keys(myCats).sort(function(a,b2){ return myCats[b2]-myCats[a]; });
     var myPast = [{ mk: mk, total: mySpent, cur: true }], mc = mk;
     for (var k=0;k<4;k++){ mc = prevCycle(mc); myPast.push({ mk:mc, total: dadSpent(mc) }); }
@@ -2194,19 +2202,19 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           '<div class="d">يوم '+parseISO(x.date).getDate()+'</div></div>'+
           '<div class="a num">'+EG(x.amount)+'</div></div>';
       }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة متسجلة.</p></div></div>')+
-      '<div class="sec"><h2>صرفك الشخصي</h2><span class="small muted num">'+EG(mySpent)+' من '+EG(dadAlloc())+'</span></div>'+
-      '<div class="card"><div class="between"><span class="small muted">فاضل في ظرفك</span>'+
-        '<b class="num" style="'+(dadAlloc()-mySpent<0?'color:var(--danger)':'color:var(--emerald-d)')+'">'+EG(dadAlloc()-mySpent)+'</b></div>'+
+      '<div class="sec"><h2>مصاريفك الشخصية</h2><span class="small muted num">'+EG(mySpent)+'</span></div>'+
+      '<div class="card"><div class="between"><span class="small muted">المتبقي معاك في الدورة</span>'+
+        '<b class="num" style="'+(myRest<0?'color:var(--danger)':'color:var(--emerald-d)')+'">'+EG(myRest)+'</b></div>'+
         '<div class="between" style="margin-top:6px"><span class="small muted">عدد المصاريف</span><span class="num">'+myList.length+'</span></div></div>'+
       (myOrder.length ? '<div class="card">'+myOrder.map(function(k){
         return '<div class="barline"><div class="nm">'+esc(k)+'</div><div class="tr"><i style="width:'+clamp(pct(myCats[k], mySpent || 1),0,100)+'%"></i></div>'+
           '<div class="vl num">'+fmt(myCats[k])+'</div></div>';
       }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">💼</div><p>مفيش صرف شخصي متسجل في الدورة دي.</p></div></div>')+
-      '<div class="sec" style="margin:14px 0 8px"><h2 style="font-size:15px">ظرفك في الدورات</h2><span class="small muted">الأحدث الأول</span></div>'+
+      '<div class="sec" style="margin:14px 0 8px"><h2 style="font-size:15px">مصاريفك في الدورات</h2><span class="small muted">الأحدث أولاً</span></div>'+
       '<div class="card">'+myPast.map(function(x){
-        var over = x.total > dadAlloc();
+        var over = false;
         return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+(x.cur?'الدورة الحالية — ':'')+cycleLabel(x.mk)+'</div>'+
-          '<div class="d">من '+EG(dadAlloc())+' · '+(x.total>0?'صرفت '+EG(x.total):'مفيش صرف')+'</div></div>'+
+          '<div class="d">'+(x.total>0?'صرفت '+EG(x.total):'مفيش صرف')+'</div></div>'+
           '<div class="a num" style="'+(over?'color:var(--danger)':'')+'">'+EG(x.total)+'</div></div>';
       }).join('')+'</div>'+
       '<div class="sec"><h2>الدورات اللي فاتت</h2></div>'+
@@ -2224,11 +2232,10 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     return ''+
       '<div class="top"><div class="grow"><h1>الإعدادات</h1><div class="sub">مصروفك انت بس</div></div></div>'+
       '<div class="card">'+
-        '<div class="between"><span class="small muted">مصروفك الشهري</span><b class="num" style="font-size:19px">'+EG(dadAlloc())+'</b></div>'+
+        '<div class="between"><span class="small muted">المتبقي معاك في الدورة</span><b class="num" style="font-size:19px">'+EG(dadRestNow())+'</b></div>'+
         '<div class="between" style="margin-top:6px"><span class="small muted">الشهر بيبدأ يوم</span><b>'+cycleStartDay()+'</b></div>'+
         '<div class="divider"></div>'+
-        '<div class="small muted" style="line-height:1.8">مصروفك هو ظرف «مصروف بابا» جوه ميزانية البيت، وبيتظبط من «الأظرف» في شاشة البيت.</div>'+
-        '<button class="btn ghost block" style="margin-top:10px" data-act="openenv" data-val="dad">'+icon('wallet','sm')+' تعديل مخصص ظرف بابا</button>'+
+        '<div class="small muted" style="line-height:1.8">مفيش ظرف ليك: الدخل بتاع البيت، وماما ليها تخصيصها، والثابتة والمستحق بيتخصموا، والباقي بيبقى معاك — ومصاريفك الشخصية بتتخصم من الباقي ده.</div>'+
       '</div>'+
       codesCard()+
       fixedFromCard()+
@@ -2380,7 +2387,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       count: d.rows.length, added: d.fresh.length, skipped: d.dups.length }]);
     var n = d.fresh.length;
     impDraft = null; persist(); go('person', { who:'dad' });
-    toast('اتضاف '+n+' مصروف ('+EG(tot)+') لظرف بابا');
+    toast('اتضاف '+n+' مصروف ('+EG(tot)+') لمصاريفك');
   }
   function screenImport(){
     var d = impDraft;
@@ -2422,7 +2429,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         (period ? '<div class="between" style="margin-top:6px"><span class="small muted">الدورة</span><span class="small">'+esc(period)+'</span></div>' : '')+
         (o.generated_at ? '<div class="between" style="margin-top:6px"><span class="small muted">تاريخ الملف</span><span class="small">'+esc(dmy(String(o.generated_at).slice(0,10)))+'</span></div>' : '')+
       '</div>'+
-      '<div class="note" style="margin-top:12px">هيتضاف على ظرف <b>«مصروف بابا»</b> — ميزانية البيت الكلية مش بتتغير، والفلوس بتتحط في ظرفه هو.</div>'+
+      '<div class="note" style="margin-top:12px">هيتضاف على <b>«مصاريف بابا»</b> — بتتخصم من متبقيه هو، وميزانية ماما مش بتتأثر.</div>'+
       '<div class="sec"><h2>اللي جواه</h2><span class="small muted">'+Math.min(3, sample.length)+' من '+d.rows.length+'</span></div>'+
       '<div class="card">'+sample.map(function(ex){
         return '<div class="item"><div class="eicon dad" style="width:34px;height:34px;border-radius:11px">'+icon('wallet','sm')+'</div>'+
@@ -2438,6 +2445,155 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         : '<div class="note warn" style="margin-top:12px">الملف ده اتستورد قبل كده — مفيش حاجة جديدة تضيفيها.</div>')+
       '<button class="btn ghost block" style="margin-top:8px" data-act="impcancel">إلغاء</button>'+
       '<div style="height:16px"></div>';
+  }
+
+  /* ============================================================
+     فاتورة السوبر ماركت — قراءة الإجمالي على الجهاز
+     ============================================================ */
+  var ocrBusy = false, ocrProgress = 0;
+  var pendingPhoto = '', pendingAmount = '';
+
+  function photosAll(){ try { return JSON.parse(localStorage.getItem('tadbira.photos') || '{}'); } catch(e){ return {}; } }
+  function photoSave(id, url){
+    if (!id || !url) return;
+    var m = photosAll(); m[id] = url;
+    try { localStorage.setItem('tadbira.photos', JSON.stringify(m)); } catch(e){}
+  }
+  function photoGet(id){ return photosAll()[id] || ''; }
+  function photoDrop(id){
+    var m = photosAll();
+    if (m[id]){ delete m[id]; try { localStorage.setItem('tadbira.photos', JSON.stringify(m)); } catch(e){} }
+  }
+
+  function openExpenseWithPhoto(id, dataUrl, amount){
+    pendingPhoto = dataUrl || '';
+    pendingAmount = amount || '';
+    openExpense(id || null);
+    pendingPhoto = ''; pendingAmount = '';
+  }
+
+  function loadTesseract(){
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (window.__tessP) return window.__tessP;
+    window.__tessP = new Promise(function(res, rej){
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      s.onload = function(){ window.Tesseract ? res(window.Tesseract) : rej(new Error('load')); };
+      s.onerror = function(){ rej(new Error('net')); };
+      document.head.appendChild(s);
+    });
+    return window.__tessP;
+  }
+
+  function shrinkImage(file){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){
+        var img = new Image();
+        img.onload = function(){
+          var max = 1100, w = img.width, h = img.height;
+          if (w > max || h > max){ var k = Math.min(max/w, max/h); w = Math.round(w*k); h = Math.round(h*k); }
+          var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          res(cv.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = function(){ rej(new Error('img')); };
+        img.src = String(fr.result);
+      };
+      fr.onerror = function(){ rej(new Error('read')); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function lineAround(text, at){
+    var start = text.lastIndexOf('\n', at) + 1;
+    var end = text.indexOf('\n', at);
+    return text.slice(start, end === -1 ? text.length : end);
+  }
+
+  function parseMoney(raw){
+    var t = raw.replace(/\s/g, '').replace(/[٠-٩]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); });
+    if (/,\d{3}(\D|$)/.test(t) || /\.\d{3}(\D|$)/.test(t)) t = t.replace(/[.,](?=\d{3}(\D|$))/g, '');
+    t = t.replace(',', '.');
+    var v = parseFloat(t);
+    return isNaN(v) ? 0 : v;
+  }
+
+  function amountsIn(text){
+    var out = [], re = /[0-9٠-٩][0-9٠-٩.,\s]*/g, m;
+    while ((m = re.exec(text))){
+      var raw = m[0].trim();
+      if (!/\d/.test(raw)) continue;
+      var v = parseMoney(raw);
+      if (v >= 3 && v <= 2000000) out.push({ v:v, line: lineAround(text, m.index) });
+    }
+    return out;
+  }
+
+  function guessTotal(text){
+    var list = amountsIn(text);
+    if (!list.length) return 0;
+    var key = /(إجمالي|اجمالي|الإجمالي|المجموع|مجموع|total|grand|amount due|الدفع)/i;
+    var keyed = list.filter(function(x){ return key.test(x.line); });
+    var pool = keyed.length ? keyed : list;
+    var best = pool.slice().sort(function(a,b){ return b.v - a.v; })[0];
+    return best ? best.v : 0;
+  }
+
+  function openInvoice(){
+    openSheet('فاتورة السوبر ماركت',
+      '<div class="note info">صوّر الفاتورة والبرنامج يقرا الإجمالي. القراءة بتحصل على جهازك — مفيش صور بتطلع من الموبايل.</div>'+
+      '<input type="file" id="inv-file" accept="image/*" capture="environment" style="display:none">'+
+      '<button class="btn primary block" style="margin-top:12px" data-act="invpick">صوّر الفاتورة</button>'+
+      '<div id="inv-state" class="tiny muted center" style="margin-top:10px">لو أول مرة، هننزّل قارئ الفواتير مرة واحدة (حوالي ٥ ميجا).</div>'+
+      '<div id="inv-shot" style="margin-top:12px"></div>', '');
+    var fi = document.getElementById('inv-file');
+    if (fi) fi.addEventListener('change', onInvoiceFile);
+  }
+
+  function onInvoiceFile(ev){
+    var f = ev.target && ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var state = document.getElementById('inv-state');
+    if (state) state.textContent = 'بنجهّز الصورة…';
+    shrinkImage(f).then(function(dataUrl){
+      var shot = document.getElementById('inv-shot');
+      if (shot) shot.innerHTML = '<img src="'+dataUrl+'" alt="الفاتورة" style="width:100%;border-radius:14px;border:1px solid var(--line)">';
+      if (state) state.textContent = 'بنقرا الفاتورة… (ممكن تاخد شوية ثواني)';
+      return readInvoice(dataUrl).then(function(text){
+        var total = guessTotal(text);
+        closeSheet(true);
+        if (!total){
+          toast('مقدرناش نقرا الإجمالي — اكتبه بنفسك');
+          openExpenseWithPhoto(null, dataUrl, '');
+          return;
+        }
+        openExpenseWithPhoto(null, dataUrl, String(total));
+        toast('اتقرا: '+fmt(total)+' ج.م — راجعه');
+      });
+    }).catch(function(err){
+      if (state) state.textContent = '';
+      var msg = (err && err.message === 'net') ? 'مش قادرين ننزّل قارئ الفواتير — لازم نت مرة واحدة.' : 'حصلت مشكلة في قراءة الصورة. جرّب تاني أو اكتب الرقم بنفسك.';
+      toast(msg);
+    });
+  }
+
+  function readInvoice(dataUrl){
+    return loadTesseract().then(function(T){
+      return T.createWorker(['ara','eng'], 1, {
+        logger: function(m){
+          if (m && m.status === 'recognizing text'){
+            ocrProgress = Math.round((m.progress || 0) * 100);
+            var st = document.getElementById('inv-state');
+            if (st) st.textContent = 'بنقرا الفاتورة… '+ocrProgress+'%';
+          }
+        }
+      }).then(function(worker){
+        return worker.recognize(dataUrl).then(function(r){
+          return worker.terminate().then(function(){ return (r && r.data && r.data.text) || ''; });
+        });
+      });
+    });
   }
 
   /* ============================================================
@@ -2474,9 +2630,13 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var e = id ? S.expenses.filter(function(x){ return x.id===id; })[0] : null;
     var dadMode = (mode() === 'dad');
     expDraft = e ? { id:e.id, amount:String(e.amount), env:e.env, note:e.note||'', date:e.date, status:e.status||'paid', kidId:e.kidId||'', cat:e.cat||'', created:e.created, dadMode: dadMode } :
-      { id:'', amount:'', env:(dadMode ? 'dad' : ((route.params && route.params.env) || 'food')), note:'', date: todayISO(), status:'paid', kidId:'', cat:(route.params && route.params.cat) || '', created:null, dadMode: dadMode };
+      { id:'', amount:(pendingAmount || ''), env:(dadMode ? 'dad' : ((route.params && route.params.env) || 'food')), note:'', date: todayISO(), status:'paid', kidId:'', cat:(route.params && route.params.cat) || '', created:null, dadMode: dadMode };
+    if (pendingPhoto) expDraft.photo = pendingPhoto;
+    if (pendingAmount) expDraft.fromInvoice = true;
+    if (e && !expDraft.photo) expDraft.photo = photoGet(e.id);
 
     var body = ''+
+      (expDraft.fromInvoice ? '<div class="note warn" style="margin-bottom:10px">الرقم ده اتقرا من الفاتورة — راجعه قبل الحفظ.</div>' : '')+
       '<div class="amountbox"><div class="val num" id="amtval">'+amtDisplay(expDraft.amount)+'<span>ج.م</span></div>'+
         '<div class="cur">'+(e?'المبلغ المسجل':'المبلغ اللي صرفتيه')+'</div></div>'+
       (expDraft.dadMode ? '' : '<div class="chips" style="justify-content:center">'+ENV.map(function(en){
@@ -2500,7 +2660,11 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<option value="">— مصروف البيت —</option>'+S.kids.map(function(k){ return '<option value="'+k.id+'" '+(k.id===expDraft.kidId?'selected':'')+'>'+esc(k.name)+'</option>'; }).join('')+
         '</select></div>' : '')+
       '<div class="field '+((expDraft.env==='mom'||expDraft.env==='dad')?'':'hide')+'" id="x-catwrap"><label>البند</label>'+
-        '<select class="input" id="x-cat">'+personalCatOptions(expDraft.env==='dad'?'dad':'mom', expDraft.cat||'')+'</select></div>';
+        '<select class="input" id="x-cat">'+personalCatOptions(expDraft.env==='dad'?'dad':'mom', expDraft.cat||'')+'</select></div>'+
+      (expDraft.photo ? '<div class="field"><label>صورة الفاتورة</label>'+
+        '<img src="'+expDraft.photo+'" alt="الفاتورة" style="width:100%;border-radius:14px;border:1px solid var(--line)">'+
+        '<div class="tiny muted" style="margin-top:6px">محفوظة على الجهاز بس — مش بتتزامن.</div></div>' : '')+
+      (e ? '' : '<button class="btn ghost block" style="margin-top:10px" data-act="newinvoice">'+icon('cart','sm')+' صوّر فاتورة بدل ما تكتب</button>');
 
     var foot = '<button class="btn primary block" data-act="saveexpense">'+icon('check','sm')+' '+(e?'حفظ التعديل':'تسجيل المصروف')+'</button>'+
       (e?'<button class="btn danger block" style="margin-top:8px" data-act="delexpense" data-val="'+e.id+'">'+icon('trash','sm')+' حذف المصروف</button>':'');
@@ -2539,11 +2703,13 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       created: expDraft.created || Date.now(),
       upd: Date.now()
     };
+    var shot = expDraft.photo || '';
     if (expDraft.id){
       S.expenses = S.expenses.map(function(x){ return x.id===rec.id ? rec : x; });
     } else {
       S.expenses.push(rec);
     }
+    if (shot) photoSave(rec.id, shot);
     var envName = (ENVMAP[rec.env]||{}).name || '';
     persist(); closeSheet(); render(); queueSync();
     toast(expDraft.id ? ('اتعدل: '+EG(amt)+' في '+envName) : ('اتسجل '+EG(amt)+' في '+envName));
@@ -2706,12 +2872,15 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         break;
 
       case 'newexpense': openExpense(null); break;
+      case 'newinvoice': closeSheet(true); setTimeout(openInvoice, 260); break;
+      case 'invpick': var f0 = document.getElementById('inv-file'); if (f0) f0.click(); break;
       case 'editexpense': openExpense(val); break;
       case 'saveexpense': saveExpense(); break;
       case 'delexpense':
         if (confirm('تحذفي المصروف ده؟')){
           S.gone = S.gone || {}; S.gone[val] = Date.now();
           S.expenses = S.expenses.filter(function(x){ return x.id!==val; });
+          photoDrop(val);
           persist(); closeSheet(); render(); queueSync(); toast('اتحذف');
         }
         break;
@@ -2962,8 +3131,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '<div class="field"><label>تاني مرة</label>'+
         '<input class="input num" id="c-rep" inputmode="numeric" maxlength="6" placeholder="٦ أرقام" style="direction:ltr;text-align:center;letter-spacing:8px"></div>'+
       '<div class="note info">'+(w==='dad'
-        ? 'الكود ده بيفتح صفحتك انت: ظرفك وتقاريرك ومصروف البيت. ماما مش هتشوفهم.'
-        : 'الكود ده بيفتح واجهة ماما بس — مش هتشوف دخلك ولا ظرفك.')+
+        ? 'الكود ده بيفتح صفحتك انت: دخلك وتقاريرك ومصروف البيت. ماما مش هتشوفهم.'
+        : 'الكود ده بيفتح واجهة ماما بس — مش هتشوف دخلك ولا تقاريرك.')+
       '</div>';
     openSheet(has ? ('تغيير كود '+(w==='dad'?'بابا':'ماما')) : ('كود '+(w==='dad'?'بابا':'ماما')), body,
       '<button class="btn primary block" data-act="savecode" data-val="'+w+'">'+icon('check','sm')+' حفظ الكود</button>'+
