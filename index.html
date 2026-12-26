@@ -658,6 +658,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var t = node.nodeValue;
     if (!t || !/[0-9\u0660-\u0669]/.test(t)) return;
     if (node.__origText != null) return;
+    var pel = node.parentElement;
+    if (pel && pel.closest && pel.closest('button, .nomask, .btn')) return;
     node.__origText = t;
     node.nodeValue = t.replace(/[0-9\u0660-\u0669][0-9\u0660-\u0669,\u066B.:\/]*/g, '••••');
   }
