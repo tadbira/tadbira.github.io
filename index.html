@@ -139,6 +139,38 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
 .rate .chg.down{background:#E3F0EA;color:#0E7C5A}
 .rate .chg.flat{background:var(--cream-2);color:var(--muted)}
 
+
+/* ---------- الدولار والذهب: بطاقة أفقية صغيرة (Minimal Fintech) ---------- */
+.ratescard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:none}
+.ratescard .rc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ratescard .rc-top h3{margin:0;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:0}
+.ratescard .rbtn{width:28px;height:28px;border-radius:9px;background:var(--cream-2);color:var(--emerald);display:grid;place-items:center}
+.ratescard .rbtn .ic{width:15px;height:15px}
+.ratescard .rc-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ratescard .rc-item{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.ratescard .rc-ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.ratescard .rc-ic .ic{width:17px;height:17px}
+.ratescard .rc-ic.gold{background:#FBF1DC;color:#A9791F}
+.ratescard .rc-ic.usd{background:#E3F0EA;color:#0E7C5A}
+.ratescard .rc-txt{min-width:0}
+.ratescard .rc-l{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.ratescard .rc-v{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.3px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.ratescard .rc-v i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted)}
+.ratescard .rc-v.muted2{font-size:12px;font-weight:600;color:var(--muted)}
+.ratescard .rc-chg{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px}
+.ratescard .rc-chg.up{background:#E3F0EA;color:#0E7C5A}
+.ratescard .rc-chg.down{background:#FAEBE8;color:#B23A2C}
+.ratescard .rc-div{width:1px;height:30px;background:var(--line);flex:none}
+.ratescard .rc-foot{display:block;width:100%;text-align:start;margin-top:9px;padding:0;background:none;border:0;font:inherit;font-size:10.5px;color:var(--muted);cursor:pointer}
+.ratescard .rc-err{margin-top:5px;font-size:10.5px;color:#B23A2C;line-height:1.5}
+
+
+/* PIN dots: fixed size so the screen never jumps while typing */
+.lockdots i{display:block;width:11px;height:11px;border-radius:50%;background:#D8D2C4;transition:background .12s ease}
+.lockdots i.on{background:#0E7C5A}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keypad button{height:52px;font-size:20px;font-weight:700}
+
 /* ---------- cards ---------- */
 .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid rgba(237,228,212,.7)}
 .card+.card{margin-top:12px}
@@ -732,7 +764,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     if (!t || !/[0-9\u0660-\u0669]/.test(t)) return;
     if (node.__origText != null) return;
     var pel = node.parentElement;
-    if (pel && pel.closest && pel.closest('button, .nomask, .btn')) return;
+    if (pel && pel.closest && pel.closest('.nomask')) return;
     node.__origText = t;
     node.nodeValue = t.replace(/[0-9\u0660-\u0669][0-9\u0660-\u0669,\u066B.:\/]*/g, '••••');
   }
@@ -856,7 +888,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     appEl.innerHTML = '<div class="screen">'+modeBar()+html+'</div>';
     renderNav();
     applyMask();
-    if (html.indexOf('rateswrap') >= 0) setTimeout(ratesAuto, 60);
+    if (html.indexOf('ratescard') >= 0) setTimeout(ratesAuto, 60);
   }
 
   function renderLock(){
@@ -864,9 +896,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     navEl.innerHTML = '';
     var who = lockWho === 'dad' ? 'dad' : 'mom';
     var blocked = lockUntil > Date.now();
-    var dots = '';
-    for (var i=0;i<6;i++) dots += '<i style="width:11px;height:11px;border-radius:50%;background:'+(i<lockPin.length?'#0E7C5A':'#D8D2C4')+'"></i>';
-    var pins = '<div class="row" style="justify-content:center;gap:9px;margin:14px 0 4px">'+dots+'</div>';
+    var pins = '<div class="row lockdots" id="lockdots" style="justify-content:center;gap:9px;margin:14px 0 4px">'+
+      '<i></i><i></i><i></i><i></i><i></i><i></i></div>';
     var msg = blocked
       ? '<div class="note warn">جرّبتي كتير. استنى '+Math.ceil((lockUntil-Date.now())/1000)+' ثانية وجرّب تاني.</div>'
       : '<div class="tiny muted center" style="margin-top:2px">اكتب ٦ أرقام</div>';
@@ -879,7 +910,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           '<button data-act="lockwho" data-val="mom" class="'+(who==='mom'?'on':'')+'">'+icon('users')+' أنا</button>'+
           '<button data-act="lockwho" data-val="dad" class="'+(who==='dad'?'on':'')+'">'+icon('wallet')+' بابا</button>'+
         '</div></div>'+
-        pins + msg +
+        pins + '<div id="lockmsg">'+msg+'</div>' +
         '<div class="keypad" style="margin-top:12px">'+
           ['1','2','3','4','5','6','7','8','9','','0','del'].map(function(k){
             if (k === '') return '<span></span>';
@@ -892,13 +923,19 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     appEl.innerHTML = '<div class="screen">'+body+'</div>';
   }
 
+  function paintLockDots(){
+    var box = document.getElementById('lockdots');
+    if (!box) return;
+    var its = box.children;
+    for (var i=0;i<its.length;i++) its[i].className = (i < lockPin.length) ? 'on' : '';
+  }
   function lockPad(k){
     if (lockUntil > Date.now()) return;
-    if (k === 'del'){ lockPin = lockPin.slice(0, -1); renderLock(); return; }
+    if (k === 'del'){ lockPin = lockPin.slice(0, -1); paintLockDots(); return; }
     if (lockPin.length >= 6) return;
     lockPin += k;
+    paintLockDots();
     if (lockPin.length === 6){ tryUnlock(); return; }
-    renderLock();
   }
 
   function tryUnlock(){
@@ -2432,40 +2469,31 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
   function ratesCard(){
     var c = ratesCache();
-    var tile = function(cls, ic, label, cur, prev){
-      if (!cur) return '<div class="rate '+cls+'"><div class="ic2">'+icon(ic)+'</div><div class="rl">'+label+'</div>'+
-        '<div class="rv muted" style="font-size:14px;font-weight:600">لسه مفيش قراءة</div></div>';
+    var er = ratesErr();
+    var item = function(cls, ic, label, cur, prev){
+      if (!cur) return '<div class="rc-item"><span class="rc-ic '+cls+'">'+icon(ic,'sm')+'</span>'+
+        '<div class="rc-txt"><div class="rc-l">'+label+'</div><div class="rc-v muted2">لسه مفيش قراءة</div></div></div>';
       var diff = (prev != null && cur.v != null) ? (cur.v - prev) : null;
-      var cls2 = diff == null ? 'flat' : (diff > 0 ? 'up' : (diff < 0 ? 'down' : 'flat'));
-      var chg = diff == null ? 'أول قراءة' : (diff > 0 ? '▲ '+fmt(Math.abs(diff)) : (diff < 0 ? '▼ '+fmt(Math.abs(diff)) : 'ثابت'));
-      return '<div class="rate '+cls+'">'+
-        '<div class="ic2">'+icon(ic)+'</div>'+
-        '<div class="rl">'+label+'</div>'+
-        '<div class="rv num">'+fmt(cur.v)+'</div>'+
-        '<div class="rd">ج.م</div>'+
-        '<div class="chg '+cls2+'">'+chg+'</div>'+
-        '<div class="rd">'+esc(cur.src)+'<br>'+esc(ratesDay(cur.at))+'</div>'+
-      '</div>';
+      var dcls = diff == null ? '' : (diff > 0 ? 'up' : (diff < 0 ? 'down' : ''));
+      var chg = diff == null ? '' : '<span class="rc-chg '+dcls+'">'+(diff>0?'▲':(diff<0?'▼':'•'))+' '+fmt(Math.abs(diff))+'</span>';
+      return '<div class="rc-item"><span class="rc-ic '+cls+'">'+icon(ic,'sm')+'</span>'+
+        '<div class="rc-txt"><div class="rc-l">'+label+'</div>'+
+        '<div class="rc-v">'+fmt(cur.v)+'<i>ج.م</i>'+chg+'</div></div></div>';
     };
-    return '<div class="rateswrap">'+
-        '<div class="deco">'+icon('gold')+'</div>'+
-        '<div class="deco2">'+icon('dollar')+'</div>'+
-        '<div class="rh"><h3>الدولار والذهب</h3>'+
+    return '<div class="ratescard">'+
+        '<div class="rc-top"><h3>الدولار والذهب</h3>'+
           '<button class="rbtn" data-act="rates" aria-label="تحديث الأسعار">'+icon('trend','sm')+'</button></div>'+
-        '<div class="rate2">'+
-          tile('gold','gold','الذهب عيار ٢١', c && c.gold, c && c.prev ? c.prev.gold : null)+
-          tile('usd','dollar','سعر الدولار', c && c.usd, c && c.prev ? c.prev.usd : null)+
+        '<div class="rc-row">'+
+          item('gold','gold','الذهب عيار ٢١', c && c.gold, c && c.prev ? c.prev.gold : null)+
+          '<span class="rc-div"></span>'+
+          item('usd','dollar','الدولار', c && c.usd, c && c.prev ? c.prev.usd : null)+
         '</div>'+
-        '<div class="rf">'+
-          (c && c.savedAt ? 'آخر تحديث: '+esc(ratesDay(c.savedAt))+' — '+esc(ratesClock(c.savedAt))+' · ' : (ratesBusy ? 'بنحدّث دلوقتي… · ' : 'لسه مفيش قراءة — دوس تحديث · '))+
-          'الذهب تقديري من السعر العالمي × الدولار'+
-        '</div>'+
-        (function(){
-          var er = ratesErr();
-          if (!er) return '';
-          return '<div class="rf" style="color:#FFB4A2;margin-top:2px">مش قادرين نجيب الجديد: '+esc(ratesErrText(er.m))+
-            (c && c.savedAt ? ' — المعروض آخر قراءة محفوظة بتاريخ '+esc(ratesDay(c.savedAt)) : '')+'</div>';
-        })()+
+        '<button class="rc-foot" data-act="rates">'+
+          (c && c.savedAt ? 'آخر تحديث '+esc(ratesDay(c.savedAt))+' — '+esc(ratesClock(c.savedAt)) : (ratesBusy ? 'بنحدّث دلوقتي…' : 'لسه مفيش قراءة — دوس تحديث'))+
+          ' · تفاصيل المصادر'+
+        '</button>'+
+        (er ? '<div class="rc-err">مش قادرين نجيب الجديد: '+esc(ratesErrText(er.m))+
+          (c && c.savedAt ? ' — المعروض آخر قراءة محفوظة بتاريخ '+esc(ratesDay(c.savedAt)) : '')+'</div>' : '')+
       '</div>';
   }
 
