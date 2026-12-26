@@ -1812,8 +1812,8 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
     var fixed = fixedFor(mk), fixedTot = sum(fixed, function(x){ return x.amount; });
     var myList = dadExp(mk), myCats = dadCats(myList), mySpent = sum(myList, function(x){ return x.amount; });
     var myOrder = Object.keys(myCats).sort(function(a,b2){ return myCats[b2]-myCats[a]; });
-    var myPast = [], mc = mk;
-    for (var k=0;k<5;k++){ mc = prevCycle(mc); myPast.push({ mk:mc, total: dadSpent(mc) }); }
+    var myPast = [{ mk: mk, total: mySpent, cur: true }], mc = mk;
+    for (var k=0;k<4;k++){ mc = prevCycle(mc); myPast.push({ mk:mc, total: dadSpent(mc) }); }
     var past = [], c = mk;
     for (var i=0;i<5;i++){ c = prevCycle(c); past.push({ mk:c, total: paidIn(c) }); }
     return ''+
@@ -1837,14 +1837,18 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
           '<div class="a num">'+EG(x.amount)+'</div></div>';
       }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة متسجلة.</p></div></div>')+
       '<div class="sec"><h2>صرفك الشخصي</h2><span class="small muted num">'+EG(mySpent)+' من '+EG(dadAlloc())+'</span></div>'+
+      '<div class="card"><div class="between"><span class="small muted">فاضل في ظرفك</span>'+
+        '<b class="num" style="'+(dadAlloc()-mySpent<0?'color:var(--danger)':'color:var(--emerald-d)')+'">'+EG(dadAlloc()-mySpent)+'</b></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">عدد المصاريف</span><span class="num">'+myList.length+'</span></div></div>'+
       (myOrder.length ? '<div class="card">'+myOrder.map(function(k){
         return '<div class="barline"><div class="nm">'+esc(k)+'</div><div class="tr"><i style="width:'+clamp(pct(myCats[k], mySpent || 1),0,100)+'%"></i></div>'+
           '<div class="vl num">'+fmt(myCats[k])+'</div></div>';
       }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">💼</div><p>مفيش صرف شخصي متسجل في الدورة دي.</p></div></div>')+
+      '<div class="sec" style="margin:14px 0 8px"><h2 style="font-size:15px">ظرفك في الدورات</h2><span class="small muted">الأحدث الأول</span></div>'+
       '<div class="card">'+myPast.map(function(x){
         var over = x.total > dadAlloc();
-        return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+cycleLabel(x.mk)+'</div>'+
-          '<div class="d">من '+EG(dadAlloc())+'</div></div>'+
+        return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+(x.cur?'الدورة الحالية — ':'')+cycleLabel(x.mk)+'</div>'+
+          '<div class="d">من '+EG(dadAlloc())+' · '+(x.total>0?'صرفت '+EG(x.total):'مفيش صرف')+'</div></div>'+
           '<div class="a num" style="'+(over?'color:var(--danger)':'')+'">'+EG(x.total)+'</div></div>';
       }).join('')+'</div>'+
       '<div class="sec"><h2>الدورات اللي فاتت</h2></div>'+
