@@ -514,7 +514,14 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function $(s, r){ return (r||document).querySelector(s); }
   function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function num(v){ var n = parseFloat(String(v==null?'':v).replace(/[^\d.-]/g,'')); return isFinite(n)? n : 0; }
+  function num(v){
+    var t = String(v==null?'':v)
+      .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0)-0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0)-0x06F0); })
+      .replace(/[\u066B\u060C]/g, '.').replace(/\u066C/g, '').replace(/\u066A/g, '');
+    var n = parseFloat(t.replace(/[^\d.-]/g,''));
+    return isFinite(n)? n : 0;
+  }
   function pad2(n){ return (n<10?'0':'')+n; }
   function iso(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
   function todayISO(){ return iso(new Date()); }
@@ -640,12 +647,12 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       return true;
     });
   }
-  function paidIn(mk){ return sum(expIn(mk), function(e){ return e.status === 'expected' ? 0 : e.amount; }); }
+  function paidIn(mk){ return momPaid(mk); }
   /* مصروف البيت من غير ظرف بابا الشخصي — ده اللي ماما بتشوفه وبيتحسب في ميزانية البيت */
-  function momExp(mk){ return expIn(mk).filter(function(e){ return e.env !== 'dad'; }); }
+  function momExp(mk){ return expIn(mk).filter(function(e){ return e.env !== 'dad' && e.by !== 'dad'; }); }
   function momPaid(mk){ return sum(momExp(mk), function(e){ return e.status === 'expected' ? 0 : e.amount; }); }
   function expectedIn(mk){ return sum(expIn(mk), function(e){ return e.status === 'expected' ? e.amount : 0; }); }
-  function envPaid(key, mk){ return sum(expIn(mk), function(e){ return (e.status!=='expected' && e.env===key) ? e.amount : 0; }); }
+  function envPaid(key, mk){ return sum(expIn(mk), function(e){ return (e.status!=='expected' && e.env===key && e.by!=='dad') ? e.amount : 0; }); }
   function envAlloc(key){ return num((S.env[key]||{}).alloc); }
   function envTotalAlloc(){ return sum(ENV, function(e){ return envAlloc(e.key); }); }
 
@@ -1741,9 +1748,23 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     'عدس':'عدس', 'عدس اصفر':'عدس',
     'طماطم':'طماطم', 'بطاطس':'بطاطس', 'بصل':'بصل'
   };
+  var NET_ALIAS_N = null;
+  function aliasMap(){
+    if (NET_ALIAS_N) return NET_ALIAS_N;
+    NET_ALIAS_N = {};
+    Object.keys(NET_ALIAS).forEach(function(k){ NET_ALIAS_N[normAr(k)] = NET_ALIAS[k]; });
+    return NET_ALIAS_N;
+  }
+  function bareAr(n){
+    return String(n||'').split(' ').map(function(w){ return w.replace(/^ال/, ''); }).join(' ').replace(/\s+/g,' ').trim();
+  }
   function catalogNameFor(name){
-    var n = normAr(name);
-    return NET_ALIAS[n] || null;
+    var m = aliasMap(), n = normAr(name);
+    if (m[n]) return m[n];
+    var b = bareAr(n);
+    if (m[b]) return m[b];
+    if (m[bareAr(name)]) return m[bareAr(name)];
+    return null;
   }
   function matchesCatalog(name){
     if (catalogNameFor(name)) return true;
@@ -1765,9 +1786,15 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       if (normAr(list[i].name) === want || normAr(list[i].id) === want) return list[i];
       if (alias && catalogNameFor(list[i].name) === alias) return list[i];
     }
+    var wantB = bareAr(want);
     for (i = 0; i < list.length; i++){
       n = normAr(list[i].name);
-      if (n && want.length >= 4 && n.length >= 4 && (n.indexOf(want) === 0 || want.indexOf(n) === 0)) return list[i];
+      var nb = bareAr(n);
+      if (!n) continue;
+      if (n.indexOf(want) === 0 || want.indexOf(n) === 0) return list[i];
+      /* "الأرز المعبأ" should answer a search for "أرز" */
+      if (wantB.length >= 3 && (nb === wantB || nb.indexOf(wantB) === 0 || nb.split(' ').indexOf(wantB) >= 0)) return list[i];
+      if (nb.length >= 4 && wantB.length >= 4 && wantB.indexOf(nb) === 0) return list[i];
     }
     return null;
   }
@@ -2090,7 +2117,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           '<div class="field"><label>المحافظة</label><select class="input" id="s-gov">'+GOVS.map(function(g){ return '<option '+(g===s.gov?'selected':'')+'>'+g+'</option>'; }).join('')+'</select></div>'+
           field('s-area','المنطقة','text',s.area,'')+
         '</div>'+
-        '<div class="two">'+field('s-fam','عدد أفراد البيت','number',s.familySize,'')+field('s-income','الدخل الشهري','number',s.income,'')+'</div>'+
+        '<div class="two">'+field('s-fam','عدد أفراد البيت','number',s.familySize,'')+
+          (mode()==='dad' ? field('s-income','الدخل الشهري','number',s.income,'') : '')+'</div>'+
         '<div class="two">'+field('s-budget','ميزانية البيت','number',s.budget,'')+field('s-savings','هدف التحويش الشهري','number',s.savingsTarget,'')+'</div>'+
         '<div class="field"><label>بداية الشهر (دورة الميزانية)</label>'+
           '<select class="input" id="s-cycle">'+dayOptions(s.cycleStart||1)+'</select>'+
@@ -2127,7 +2155,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div><div style="font-weight:800">تدبيرة</div><div class="small muted">كل جنيه محسوب — نسخة '+APP_VER+'</div></div></div>'+
         '<button class="btn ghost block" style="margin-top:10px" data-act="forceupdate">'+icon('down','sm')+' حدّث التطبيق</button>'+
         '<div class="divider"></div>'+
-        '<div class="small muted" style="line-height:1.8">بياناتك على جهازك، مفيش حساب ومفيش سيرفر. البرنامج شغال من غير إنترنت.</div>'+
+        '<div class="small muted" style="line-height:1.8">بياناتك محفوظة على جهازك، والبرنامج شغال من غير إنترنت. لو فعّلتي المزامنة، نسخة مشفّرة بتروح لسيرفر Supabase عشان الموبايل التاني يشوفها — تقدر تقفلها في أي وقت.</div>'+
       '</div>'+
 
       '<button class="btn danger block" style="margin-top:16px" data-act="resetall">'+icon('trash','sm')+' مسح كل البيانات والبدء من جديد</button>'+
@@ -2572,7 +2600,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var a = num((document.getElementById('ba-amt')||{}).value);
     if (a <= 0){ toast('اكتب المبلغ الأول'); return; }
     S.bigSaved = num(S.bigSaved) + a;
-    S.expenses.push({ id: uid('e'), amount:a, env:'savings', note:'تحويشة العمر', date: todayISO(), status:'paid', kidId:'', cat:'', created: Date.now(), upd: Date.now() });
+    S.expenses.push({ id: uid('e'), amount:a, env:'savings', by:'dad', note:'تحويشة العمر', date: todayISO(), status:'paid', kidId:'', cat:'', created: Date.now(), upd: Date.now() });
     persist(); closeSheet(); render(); queueSync();
     toast('اتحوّش '+EG(a)+' لتحويشة العمر');
   }
@@ -2740,7 +2768,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       return head+
         '<button class="sendbig" style="margin-top:14px" data-act="dadmake">'+icon('up')+' ابعت مصاريفي</button>'+
         '<div class="note" style="margin-top:12px">الملف فيه <b>تفاصيل كل مصروف</b> — اليوم والمبلغ والبند والملاحظة، مش الإجمالي بس.</div>'+
-        '<div class="note info" style="margin-top:10px"><b>مفيش سيرفر:</b> الملف بيتعمل على جهازك وانت اللي بتختار تبعته فين — واتساب أو أي حاجة تانية.</div>'+
+        '<div class="note info" style="margin-top:10px"><b>الملف ده بيتعمل على جهازك:</b> انت اللي بتختار تبعته فين — واتساب أو أي حاجة تانية. (المزامنة بين الموبايلين حاجة تانية، بتشتغل من إعدادات المزامنة.)</div>'+
         '<div class="note warn" style="margin-top:10px">لو بعت نفس الملف مرتين، تطبيق البيت عندها هيعرف إنه نفس الملف وهيقول «مستورد بالفعل» — مش هيتحسب مرتين.</div>'+
         '<div style="height:16px"></div>';
     }
@@ -3227,6 +3255,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       case 'savefixed': saveFixed(val); break;
       case 'delfixed':
         if (confirm('تحذف البند الثابت ده؟')){
+          S.gone = S.gone || {}; S.gone[val] = Date.now();
+          (S.fixedInst||[]).forEach(function(x){ if (x.recId===val) S.gone[x.id] = Date.now(); });
           S.recurring = (S.recurring||[]).filter(function(r){ return r.id!==val; });
           S.fixedInst = (S.fixedInst||[]).filter(function(x){ return x.recId!==val; });
           persist(); closeSheet(); render(); queueSync(); toast('اتحذف');
@@ -3252,7 +3282,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         if (c.length < 12){ toast('الكود لازم 12 حرف بالظبط'); break; }
         S.sync = S.sync || {}; S.sync.code = c; S.sync.on = true;
         persist(); render();
-        syncNow({}).then(function(ch){ render(); toast(ch ? 'اتزامنت البيانات' : 'الكود اتظبط'); });
+        syncNow({ join:true }).then(function(ch){ render(); toast(ch ? 'اتزامنت البيانات' : 'الكود اتظبط'); });
         break;
       case 'synccopy':
         try { navigator.clipboard.writeText(prettyCode(S.sync.code)); toast('الكود اتنسخ'); }
@@ -3375,9 +3405,11 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       case 'delkid':
         var kk = kidById(val);
         if (kk && confirm('تحذفي '+kk.name+' وكل دروسه؟')){
+          S.gone = S.gone || {}; S.gone[val] = Date.now();
+          S.lessons.forEach(function(l){ if (l.kidId===val) S.gone[l.id] = Date.now(); });
           S.kids = S.kids.filter(function(k){ return k.id!==val; });
           S.lessons = S.lessons.filter(function(l){ return l.kidId!==val; });
-          persist(); go('kids'); toast('اتحذف');
+          persist(); go('kids'); toast('اتحذف'); queueSync();
         }
         break;
       case 'nurtoggle':
@@ -3394,7 +3426,11 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         break;
       case 'savelesson': saveLesson(val); break;
       case 'dellesson':
-        if (confirm('تحذفي الدرس ده؟')){ S.lessons = S.lessons.filter(function(l){ return l.id!==val; }); persist(); go('lessons'); toast('اتحذف'); }
+        if (confirm('تحذفي الدرس ده؟')){
+          S.gone = S.gone || {}; S.gone[val] = Date.now();
+          S.lessons = S.lessons.filter(function(l){ return l.id!==val; });
+          persist(); go('lessons'); toast('اتحذف'); queueSync();
+        }
         break;
 
       case 'newprice': closeSheet(true); setTimeout(function(){ openPrice(val||''); }, 60); break;
@@ -3514,6 +3550,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       notes: ''
     };
     if (!rec.subject){ toast('اكتبي اسم المادة'); return; }
+    var old = id ? S.lessons.filter(function(l){ return l.id===id; })[0] : null;
+    rec.upd = Date.now(); rec.created = old ? num(old.created) : Date.now();
     if (id) S.lessons = S.lessons.map(function(l){ return l.id===id ? rec : l; });
     else S.lessons.push(rec);
     persist(); go('lessons'); toast('اتحفظ الدرس');
@@ -3546,7 +3584,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     S.setup.motherName = g('s-name').trim() || S.setup.motherName;
     S.setup.gov = g('s-gov'); S.setup.area = g('s-area').trim();
     S.setup.familySize = clamp(num(g('s-fam'))||1,1,30);
-    S.setup.income = num(g('s-income'));
+    var incEl = document.getElementById('s-income');
+    if (mode()==='dad' && incEl) S.setup.income = num(incEl.value);
     S.setup.budget = num(g('s-budget')) || S.setup.budget;
     S.setup.savingsTarget = num(g('s-savings'));
     var ff = g('s-fixedfrom'); if (ff) S.setup.fixedFrom = (ff === 'mom') ? 'mom' : 'income';
@@ -3653,7 +3692,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function payload(){
     return { v:1, setup:S.setup, env:S.env, expenses:S.expenses, kids:S.kids,
              lessons:S.lessons, prices:S.prices, gone:S.gone, stamps:S.stamps,
-             recurring:S.recurring, fixedInst:S.fixedInst };
+             recurring:S.recurring, fixedInst:S.fixedInst,
+             codes:S.codes || {}, bigSaved:num(S.bigSaved) };
   }
   function adoptPayload(p){
     if (!p) return;
@@ -3667,6 +3707,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     S.recurring = p.recurring || S.recurring || [];
     S.fixedInst = p.fixedInst || S.fixedInst || [];
     if (p.stamps) S.stamps = p.stamps;
+    if (p.codes) S.codes = p.codes;
+    if (p.bigSaved != null) S.bigSaved = num(p.bigSaved);
   }
   function mergeList(a, b){
     var A = {}, B = {}, ids = {}, out = [];
@@ -3702,8 +3744,21 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       prices: mergeList(local.prices, remote.prices),
       recurring: mergeList(local.recurring, remote.recurring),
       fixedInst: mergeList(local.fixedInst, remote.fixedInst),
-      gone: mergeGone(local.gone, remote.gone)
+      gone: mergeGone(local.gone, remote.gone),
+      codes: mergeCodes(local.codes, remote.codes),
+      bigSaved: Math.max(num(local.bigSaved), num(remote.bigSaved))
     };
+  }
+  function mergeCodes(a, b){
+    var o = {};
+    ['mom','dad'].forEach(function(w){
+      var l = (a||{})[w], r = (b||{})[w];
+      if (!l && !r) return;
+      if (!l) { o[w] = r; return; }
+      if (!r) { o[w] = l; return; }
+      o[w] = (num(r.upd) > num(l.upd)) ? r : l;
+    });
+    return o;
   }
   function applyGone(){
     var g = S.gone || {};
@@ -3754,6 +3809,13 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     return rpc('tadbira_get', { k: code }).then(function(res){
       var remote = (res && res.data) ? res.data : null;
       if (!remote) return put(null, 0);
+      /* joining an existing household: the server copy wins outright, so a fresh
+         setup on the second phone can never overwrite the real budget */
+      if (opts.join && remote.setup){
+        adoptPayload(remote); applyGone();
+        S.sync.rev = (res && res.rev) || null;
+        return finish();
+      }
       adoptPayload(mergeState(payload(), remote)); applyGone();
       S.sync.rev = (res && res.rev) || null;
       if (JSON.stringify(payload()) === JSON.stringify(remote)) return finish();
