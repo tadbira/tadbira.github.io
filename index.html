@@ -2243,7 +2243,6 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div class="mini"><i style="width:'+clamp(pct(saved, goal||1),0,100)+'%"></i></div>'+
         '<div class="tiny muted" style="margin-top:6px">'+(goal>0 ? Math.round(pct(saved, goal))+'% من الهدف' : 'مفيش هدف محدد — تحدده من الإعدادات')+'</div></div>'+
       bigGoalCard()+
-      ratesCard()+
 
       '<div class="sec"><h2>التوزيع</h2><span class="small muted">'+(ffMom ? 'الدخل − ماما − المستحق − مصاريفك (الثابتة جوه ماما)' : 'الدخل − ماما − الثابتة − المستحق − مصاريفك')+'</span></div>'+
       '<div class="card">'+
@@ -2513,6 +2512,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div class="tiny muted" style="margin-top:8px">'+Math.round(pct(sp,al))+'% من اللي خصصته · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+'</div>'+
       '</div>'+
       adviceCard(mk)+
+      ratesCard()+
       '<div class="sec"><h2>رايح فين</h2><span class="small muted num">'+perEnv.length+' باب</span></div>'+
       (perEnv.length ? '<div class="card">'+perEnv.map(function(x){
         return '<div class="barline"><div class="nm">'+esc(x.name)+'</div><div class="tr"><i style="width:'+clamp(pct(x.spent, sp || 1),0,100)+'%"></i></div>'+
