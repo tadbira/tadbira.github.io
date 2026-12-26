@@ -856,6 +856,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     appEl.innerHTML = '<div class="screen">'+modeBar()+html+'</div>';
     renderNav();
     applyMask();
+    if (html.indexOf('rateswrap') >= 0) setTimeout(ratesAuto, 60);
   }
 
   function renderLock(){
@@ -2342,13 +2343,51 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
   /* ---------- الدولار والذهب (أسعار أونلاين بمصدر وتاريخ) ---------- */
   var RATES_KEY = 'tadbira.rates';
+  var RATES_ERR_KEY = 'tadbira.rates.err';
+  var RATES_TTL = 6*3600*1000;      /* auto-refresh if older than 6 hours */
+  var ratesBusy = false, ratesLastTry = 0;
   function ratesCache(){ try { return JSON.parse(localStorage.getItem(RATES_KEY) || 'null'); } catch(e){ return null; } }
   function ratesSave(o){ try { localStorage.setItem(RATES_KEY, JSON.stringify(o)); } catch(e){} }
+  function ratesErr(){ try { return JSON.parse(localStorage.getItem(RATES_ERR_KEY) || 'null'); } catch(e){ return null; } }
+  function ratesErrSave(e){ try { localStorage.setItem(RATES_ERR_KEY, JSON.stringify({ m:e, at:new Date().toISOString() })); } catch(err){} }
+  function ratesErrClear(){ try { localStorage.removeItem(RATES_ERR_KEY); } catch(e){} }
+  function ratesErrText(code){
+    if (!navigator.onLine) return 'مفيش إنترنت على الموبايل';
+    if (code === 'timeout') return 'المصدر ماردّش في ١٥ ثانية';
+    if (code === 'bad') return 'المصدر رجّع بيانات ناقصة';
+    if (code === 'http') return 'المصدر رجّع خطأ في الرد';
+    return 'الاتصال بالمصدر اتقفل';
+  }
+
+  /* show API timestamps in the phone's local time, never raw UTC */
+  function ratesDay(iso){
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();
+  }
+  function ratesClock(iso){
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var h = d.getHours(), m = d.getMinutes();
+    return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+  }
 
   function fetchRates(){
-    var fx = fetch('https://open.er-api.com/v6/latest/USD', { cache:'no-store' }).then(function(r){ return r.json(); });
-    var au = fetch('https://api.gold-api.com/price/XAU', { cache:'no-store' }).then(function(r){ return r.json(); });
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var to = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 15000) : null;
+    var opts = { cache:'no-store', signal: ctrl ? ctrl.signal : undefined };
+    var get = function(u){
+      return fetch(u, opts).then(function(r){
+        if (!r.ok) throw new Error('http');
+        return r.json();
+      });
+    };
+    var fx = get('https://open.er-api.com/v6/latest/USD');
+    var au = get('https://api.gold-api.com/price/XAU');
     return Promise.all([fx, au]).then(function(res){
+      if (to) clearTimeout(to);
       var f = res[0], g = res[1];
       var usd = f && f.rates && f.rates.EGP ? Number(f.rates.EGP) : 0;
       var oz = g && g.price ? Number(g.price) : 0;
@@ -2363,8 +2402,31 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         prev: prev ? { usd: prev.usd && prev.usd.v, gold: prev.gold && prev.gold.v } : null,
         savedAt: now
       };
-      ratesSave(out);
+      ratesSave(out); ratesErrClear();
       return out;
+    }).catch(function(e){
+      if (to) clearTimeout(to);
+      var code = (e && e.name === 'AbortError') ? 'timeout' : ((e && /bad|http/.test(e.message)) ? e.message : 'net');
+      ratesErrSave(code);
+      throw new Error(code);
+    });
+  }
+
+  /* silently refresh when the card is on screen and the saved reading is old */
+  function ratesAuto(){
+    var c = ratesCache();
+    if (ratesBusy) return;
+    if (c && c.savedAt && (Date.now() - new Date(c.savedAt).getTime()) < RATES_TTL) return;
+    if (Date.now() - ratesLastTry < 60000) return;
+    ratesLastTry = Date.now();
+    if (!navigator.onLine) { render(); return; }
+    ratesBusy = true;
+    fetchRates().then(function(){
+      ratesBusy = false;
+      if (route.name === 'dreports' || route.name === 'dhome') render();
+    }).catch(function(){
+      ratesBusy = false;
+      if (route.name === 'dreports' || route.name === 'dhome') render();
     });
   }
 
@@ -2382,7 +2444,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div class="rv num">'+fmt(cur.v)+'</div>'+
         '<div class="rd">ج.م</div>'+
         '<div class="chg '+cls2+'">'+chg+'</div>'+
-        '<div class="rd">'+esc(cur.src)+'<br>'+esc(dmy(cur.at.slice(0,10)))+'</div>'+
+        '<div class="rd">'+esc(cur.src)+'<br>'+esc(ratesDay(cur.at))+'</div>'+
       '</div>';
     };
     return '<div class="rateswrap">'+
@@ -2395,24 +2457,38 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           tile('usd','dollar','سعر الدولار', c && c.usd, c && c.prev ? c.prev.usd : null)+
         '</div>'+
         '<div class="rf">'+
-          (c && c.savedAt ? 'آخر تحديث: '+esc(dmy((c.savedAt||'').slice(0,10)))+' — '+esc(((c.savedAt||'').slice(11,16)))+' · ' : 'لسه مفيش قراءة — دوس التحديث · ')+
+          (c && c.savedAt ? 'آخر تحديث: '+esc(ratesDay(c.savedAt))+' — '+esc(ratesClock(c.savedAt))+' · ' : (ratesBusy ? 'بنحدّث دلوقتي… · ' : 'لسه مفيش قراءة — دوس تحديث · '))+
           'الذهب تقديري من السعر العالمي × الدولار'+
         '</div>'+
+        (function(){
+          var er = ratesErr();
+          if (!er) return '';
+          return '<div class="rf" style="color:#FFB4A2;margin-top:2px">مش قادرين نجيب الجديد: '+esc(ratesErrText(er.m))+
+            (c && c.savedAt ? ' — المعروض آخر قراءة محفوظة بتاريخ '+esc(ratesDay(c.savedAt)) : '')+'</div>';
+        })()+
       '</div>';
   }
 
   function openRates(){
     var c = ratesCache();
     openSheet('الدولار والذهب', 
-      (c ? '<div class="note info">آخر قراءة محفوظة: '+esc(dmy((c.savedAt||'').slice(0,10)))+' — هنجيب الجديد دلوقتي.</div>' : '<div class="note info">هنجيب سعر الدولار وسعر جرام الذهب من مصدرين أونلاين.</div>')+
+      (c ? '<div class="note info">آخر قراءة محفوظة: '+esc(ratesDay(c.savedAt))+' — '+esc(ratesClock(c.savedAt))+' — هنجيب الجديد دلوقتي.</div>' : '<div class="note info">هنجيب سعر الدولار وسعر جرام الذهب من مصدرين أونلاين.</div>')+
       '<div id="rates-state" class="small center" style="margin-top:12px">بنحدّث…</div>',
       '<button class="btn primary block" data-act="rates">تحديث دلوقتي</button>');
+    if (ratesBusy) return;
+    ratesBusy = true; ratesLastTry = Date.now();
     fetchRates().then(function(){
+      ratesBusy = false;
       closeSheet(); render();
       toast('الأسعار اتحدّثت');
-    }).catch(function(){
+    }).catch(function(err){
+      ratesBusy = false;
       var st = document.getElementById('rates-state');
-      if (st) st.textContent = 'مش قادرين نجيب الأسعار دلوقتي — لو فيه قراءة قديمة محفوظة هتفضل معروضة بتاريخها.';
+      if (st) st.innerHTML = '<div class="note warn" style="margin-top:6px">مش قادرين نجيب الأسعار: '+
+        esc(ratesErrText(err && err.message))+'<br><span class="tiny">'+
+        (ratesCache() ? 'المعروض في الكارت آخر قراءة محفوظة بتاريخ '+esc(ratesDay(ratesCache().savedAt)) : 'مفيش قراءة محفوظة على الموبايل')+
+        ' — جرّب تاني لما النت يرجع.</span></div>';
+      render();
     });
   }
 
@@ -3735,7 +3811,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       if (syncOn() && document.visibilityState === 'visible') syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); });
     }, 60000);
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
-      navigator.serviceWorker.register('sw.js', { updateViaCache:'none' }).then(function(reg){
+      navigator.serviceWorker.register('sw.js', { updateViaCache:'none' }).then(function(reg){ try{ reg.update(); }catch(e){}
         try { reg.update(); } catch(e){}
       }).catch(function(){});
     }

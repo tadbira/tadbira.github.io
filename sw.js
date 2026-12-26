@@ -1,4 +1,4 @@
-var C = 'tadbira-v15';
+var C = 'tadbira-v16';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
@@ -11,6 +11,8 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
+  /* never touch cross-origin API calls: prices must always come from the network */
+  if (req.url.indexOf(self.location.origin) !== 0) return;
   if (req.mode === 'navigate') {
     var isDad = req.url.indexOf('dad.html') !== -1;
     var shell = isDad ? './dad.html' : './index.html';
