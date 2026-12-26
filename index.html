@@ -265,6 +265,14 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
   font-weight:800;font-size:13.5px;color:var(--muted)}
 .modesw button.on{background:var(--emerald);color:#fff;box-shadow:0 4px 12px rgba(14,124,90,.22)}
 .modesw .ic{width:17px;height:17px;stroke-width:2.2}
+.modesw .row{display:flex;align-items:stretch;gap:8px}
+.modesw .row .in{flex:1;min-width:0}
+.eyebtn{flex:0 0 auto;width:50px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:15px;box-shadow:var(--shadow);color:var(--muted)}
+.eyebtn.on{background:var(--emerald-l);color:var(--emerald-d);border-color:var(--emerald-mid)}
+.eyebtn .ic{width:20px;height:20px}
+body.dad-mode .eyebtn.on{background:#E3EAE7;color:#153C33}
+.masked{letter-spacing:1px}
 
 /* ---------- wizard ---------- */
 .wiz{padding-top:26px;min-height:100vh;display:flex;flex-direction:column}
@@ -634,6 +642,50 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
   var lockOpen = false, lockWho = 'mom', lockPin = '', lockFails = 0, lockUntil = 0;
   var idleTimer = null;
 
+  /* ---------------- إخفاء المبالغ (إعداد لكل جهاز لوحده) ---------------- */
+  var APP_VER = '1.1 (26 ديسمبر 2026)';
+  var HIDE_KEY = 'tadbira.hide';
+  var hideOn = (function(){ try { return localStorage.getItem(HIDE_KEY) === '1'; } catch(e){ return false; } })();
+  var peekUntil = 0;
+  var peekTimer = null;
+
+  function setHide(v){
+    hideOn = !!v;
+    try { localStorage.setItem(HIDE_KEY, hideOn ? '1' : '0'); } catch(e){}
+  }
+  function hiding(){ return hideOn && peekUntil < Date.now(); }
+  function maskNodeText(node){
+    var t = node.nodeValue;
+    if (!t || !/[0-9\u0660-\u0669]/.test(t)) return;
+    if (node.__origText != null) return;
+    node.__origText = t;
+    node.nodeValue = t.replace(/[0-9\u0660-\u0669][0-9\u0660-\u0669,\u066B.:\/]*/g, '••••');
+  }
+  function unmaskNodeText(node){
+    if (node.__origText != null){ node.nodeValue = node.__origText; node.__origText = null; }
+  }
+  function applyMask(){
+    if (!appEl) return;
+    var nodes = [], w = document.createTreeWalker(appEl, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) nodes.push(n);
+    if (hiding()){
+      nodes.forEach(maskNodeText);
+      appEl.classList.add('masked');
+    } else {
+      nodes.forEach(unmaskNodeText);
+      appEl.classList.remove('masked');
+    }
+  }
+  function peek(){
+    if (!hideOn){ setHide(true); peekUntil = 0; }
+    else { peekUntil = Date.now() + 10000; }
+    clearTimeout(peekTimer);
+    if (hideOn && peekUntil > Date.now()){
+      peekTimer = setTimeout(function(){ applyMask(); }, 10100);
+    }
+    render();
+  }
+
   function codeOf(who){ return (S && S.codes && S.codes[who]) ? S.codes[who] : null; }
   function hasCode(who){ var c = codeOf(who); return !!(c && c.h); }
   function codesExist(){ return hasCode('mom') || hasCode('dad'); }
@@ -678,14 +730,21 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
 
   function modeBar(){
     var m = mode();
-    return '<div class="modesw"><div class="in">'+
-      '<button data-act="mode" data-val="mom" class="'+(m==='mom'?'on':'')+'">'+icon('users')+' أنا</button>'+
-      '<button data-act="mode" data-val="dad" class="'+(m==='dad'?'on':'')+'">'+icon('wallet')+' بابا</button>'+
+    var showEye = !lockOpen && !!S.setup;
+    return '<div class="modesw"><div class="row">'+
+      '<div class="in">'+
+        '<button data-act="mode" data-val="mom" class="'+(m==='mom'?'on':'')+'">'+icon('users')+' أنا</button>'+
+        '<button data-act="mode" data-val="dad" class="'+(m==='dad'?'on':'')+'">'+icon('wallet')+' بابا</button>'+
+      '</div>'+
+      (showEye ? '<button class="eyebtn '+(hiding()?'on':'')+'" data-act="peek" aria-label="'+(hiding()?'إظهار المبالغ':'إخفاء المبالغ')+'">'+
+        '<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>'+
+        (hiding() ? '<path d="M4 20 20 4"/>' : '')+'</svg></button>' : '')+
     '</div></div>';
   }
 
   function go(name, params){
     route = { name:name, params: params || {} };
+    peekUntil = 0;
     clearToast();
     closeSheet(true);
     render();
@@ -721,6 +780,7 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
     document.body.classList.toggle('dad-mode', mode() === 'dad');
     appEl.innerHTML = '<div class="screen">'+modeBar()+html+'</div>';
     renderNav();
+    applyMask();
   }
 
   function renderLock(){
@@ -1160,6 +1220,27 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
         '<div><div class="small muted">متوقع (لسه)</div><div style="font-weight:800;font-size:19px;color:var(--orange-d)" class="num">'+EG(expd)+'</div></div>'+
       '</div></div>'+
       body;
+  }
+
+  function codesCard(){
+    return '<div class="sec"><h2>الأكواد (PIN)</h2></div>'+
+      '<div class="card">'+
+        '<div class="between"><span class="small muted">كود بابا (صفحتك انت)</span><b class="small">'+(hasCode('dad')?'مفعّل':'مش متظبط')+'</b></div>'+
+        '<button class="btn primary block" style="margin-top:8px" data-act="codesheet" data-val="dad">'+(hasCode('dad')?'تغيير كود بابا':'حط كود بابا (٦ أرقام)')+'</button>'+
+        '<div class="between" style="margin-top:12px"><span class="small muted">كود ماما (واجهتها هي)</span><b class="small">'+(hasCode('mom')?'مفعّل':'مش متظبط')+'</b></div>'+
+        '<button class="btn ghost block" style="margin-top:8px" data-act="codesheet" data-val="mom">'+(hasCode('mom')?'تغيير كود ماما':'حط كود ماما (٦ أرقام)')+'</button>'+
+        '<div class="tiny muted" style="margin-top:10px;line-height:1.8">انت اللي بتحدد الأكواد وتغيّرها. الكود بيتحفظ بصمة مشفّرة، ومحدش يقدر يقراه من الملف.</div>'+
+      '</div>';
+  }
+
+  function hideCard(){
+    return '<div class="sec"><h2>إخفاء المبالغ</h2></div>'+
+      '<div class="card">'+
+        '<div class="between"><div><div style="font-weight:700;font-size:14px">إخفاء الأرقام بالنجوم</div>'+
+          '<div class="tiny muted">ده إعداد على الجهاز ده بس — مش بيتزامن.</div></div>'+
+          '<button class="chip '+(hideOn?'on':'')+'" data-act="hideToggle">'+(hideOn?'مفعّل':'مقفول')+'</button></div>'+
+        '<div class="tiny muted" style="margin-top:8px;line-height:1.8">زر العين في أول كل شاشة بيوريك المبالغ ١٠ ثواني وبعدها بترجع تتخبى لوحدها.</div>'+
+      '</div>';
   }
 
   function fixedFromCard(){
@@ -1793,6 +1874,7 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
         '<button class="btn primary block" data-act="savesettings">'+icon('check','sm')+' حفظ البيانات</button>'+
       '</div>'+
       fixedFromCard()+
+      hideCard()+
 
       '<div class="sec"><h2>الالتزامات الشهرية</h2><button class="link" data-act="newcommit">'+icon('plus','sm')+' ضيفي</button></div>'+
       '<div class="card">'+(commitments.length ? commitments.map(function(c){
@@ -1815,7 +1897,8 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
       syncCard()+
       '<div class="sec"><h2>عن البرنامج</h2></div>'+
       '<div class="card"><div class="row"><div class="logo" style="width:44px;height:44px;border-radius:14px">'+logoSVG()+'</div>'+
-        '<div><div style="font-weight:800">تدبيرة</div><div class="small muted">كل جنيه محسوب — نسخة 1.0</div></div></div>'+
+        '<div><div style="font-weight:800">تدبيرة</div><div class="small muted">كل جنيه محسوب — نسخة '+APP_VER+'</div></div></div>'+
+        '<button class="btn ghost block" style="margin-top:10px" data-act="forceupdate">'+icon('down','sm')+' حدّث التطبيق</button>'+
         '<div class="divider"></div>'+
         '<div class="small muted" style="line-height:1.8">بياناتك على جهازك، مفيش حساب ومفيش سيرفر. البرنامج شغال من غير إنترنت.</div>'+
       '</div>'+
@@ -2145,20 +2228,15 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
         '<div class="small muted" style="line-height:1.8">مصروفك هو ظرف «مصروف بابا» جوه ميزانية البيت، وبيتظبط من «الأظرف» في شاشة البيت.</div>'+
         '<button class="btn ghost block" style="margin-top:10px" data-act="openenv" data-val="dad">'+icon('wallet','sm')+' تعديل مخصص ظرف بابا</button>'+
       '</div>'+
+      codesCard()+
       fixedFromCard()+
-      '<div class="sec"><h2>الأكواد</h2></div>'+
-      '<div class="card">'+
-        '<div class="between"><span class="small muted">كود بابا (صفحتك انت)</span><b class="small">'+(hasCode('dad')?'مفعّل':'مش متظبط')+'</b></div>'+
-        '<button class="btn ghost block" style="margin-top:8px" data-act="codesheet" data-val="dad">'+(hasCode('dad')?'تغيير كود بابا':'حط كود بابا')+'</button>'+
-        '<div class="between" style="margin-top:12px"><span class="small muted">كود ماما (واجهتها هي)</span><b class="small">'+(hasCode('mom')?'مفعّل':'مش متظبط')+'</b></div>'+
-        '<button class="btn ghost block" style="margin-top:8px" data-act="codesheet" data-val="mom">'+(hasCode('mom')?'تغيير كود ماما':'حط كود ماما')+'</button>'+
-        '<div class="tiny muted" style="margin-top:10px;line-height:1.8">انت اللي بتحدد الأكواد وتغيّرها. الكود بيتحفظ بصمة مشفّرة، ومحدش يقدر يقراه من الملف.</div>'+
-      '</div>'+
+      hideCard()+
       '<div class="sec"><h2>المزامنة</h2></div>'+
       syncCard()+
       '<div class="sec"><h2>عن البرنامج</h2></div>'+
       '<div class="card"><div class="row"><div class="logo" style="width:44px;height:44px;border-radius:14px">'+logoSVG()+'</div>'+
-        '<div><div style="font-weight:800">شيّال الحمول</div><div class="small muted">عشان كل مسؤولية تبقى محسوبة — نسخة 1.0</div></div></div>'+
+        '<div><div style="font-weight:800">شيّال الحمول</div><div class="small muted">عشان كل مسؤولية تبقى محسوبة — نسخة '+APP_VER+'</div></div></div>'+
+        '<button class="btn ghost block" style="margin-top:10px" data-act="forceupdate">'+icon('down','sm')+' حدّث التطبيق</button>'+
         '<div class="divider"></div>'+
         '<div class="small muted" style="line-height:1.8">البيانات على جهاز واحد، من غير حساب ولا سيرفر، والبرنامج شغال من غير إنترنت.</div>'+
       '</div>'+
@@ -2608,6 +2686,17 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
       case 'closesheet': closeSheet(); break;
       case 'lockwho': lockWho = (val === 'dad') ? 'dad' : 'mom'; lockPin = ''; renderLock(); break;
       case 'lockpad': lockPad(val); break;
+      case 'peek': peek(); break;
+      case 'hideToggle': setHide(!hideOn); peekUntil = 0; render(); toast(hideOn ? 'المبالغ بتتخبى' : 'المبالغ ظاهرة'); break;
+      case 'forceupdate':
+        toast('بنحدّث…');
+        (function(){
+          var jobs = [];
+          if (window.caches && caches.keys) jobs.push(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }));
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); }));
+          Promise.all(jobs).then(function(){ location.reload(true); }).catch(function(){ location.reload(); });
+        })();
+        break;
       case 'codesheet': openCodes(val || 'dad'); break;
       case 'savecode': saveCode(val || 'dad'); break;
       case 'clearMomCode':
@@ -3135,7 +3224,10 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
     ['pointerdown','keydown','touchstart'].forEach(function(evt){
       document.addEventListener(evt, function(){ if (codesExist()) armIdle(); }, true);
     });
-    document.addEventListener('visibilitychange', function(){ if (codesExist()) armIdle(); });
+    document.addEventListener('visibilitychange', function(){
+      if (codesExist()) armIdle();
+      if (document.visibilityState !== 'visible'){ peekUntil = 0; applyMask(); }
+    });
     if (syncOn()) setTimeout(function(){ syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); }); }, 1200);
     window.addEventListener('online', function(){ if (syncOn()) syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); }); });
     document.addEventListener('visibilitychange', function(){
@@ -3145,7 +3237,9 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
       if (syncOn() && document.visibilityState === 'visible') syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); });
     }, 60000);
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
-      navigator.serviceWorker.register('sw.js').catch(function(){});
+      navigator.serviceWorker.register('sw.js', { updateViaCache:'none' }).then(function(reg){
+        try { reg.update(); } catch(e){}
+      }).catch(function(){});
     }
   }
 
