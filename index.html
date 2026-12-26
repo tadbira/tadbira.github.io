@@ -36,13 +36,14 @@ body.locked{overflow:hidden}
   .nav{left:0;right:0}
   .nav .in{max-width:1080px;margin:0 auto;border-radius:20px 20px 0 0}
   .modesw{max-width:1080px}
-  .screen:not(.wiz){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-items:start}
-  .screen:not(.wiz)>.top,.screen:not(.wiz)>.hero,.screen:not(.wiz)>.sec,.screen:not(.wiz)>.note,
-  .screen:not(.wiz)>button,.screen:not(.wiz)>.btn,.screen:not(.wiz)>.sendbig,.screen:not(.wiz)>.filecard,
-  .screen:not(.wiz)>.modesw,.screen:not(.wiz)>.two,.screen:not(.wiz)>.barline{grid-column:1/-1}
-  .screen:not(.wiz)>.card{margin-top:0}
-  .card+.card{margin-top:0}
-  .screen:not(.wiz)>.card:first-of-type{grid-column:1/-1}
+  .screen:not(.wiz){display:block}
+  .screen:not(.wiz) .two:has(.stat){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{padding:18px 20px}
+  .item{padding:13px 0}
+  .hero{padding:26px}
+  .hero .big{font-size:46px}
+  .top h1{font-size:26px}
+  .sec h2{font-size:19px}
 }
 h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.2px}
 p{margin:0}
@@ -1753,7 +1754,12 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
     var inc = income(), b = budget(), fixed = fixedFor(mk), fixedTot = sum(fixed, function(x){ return x.amount; });
     var myEnv = dadAlloc(), free = inc - b - fixedTot - myEnv;
     var spMom = paidIn(mk), mySpent = dadSpent(mk), myRest = myEnv - mySpent;
-    var oblig = b + fixedTot;
+    var soonAll = [];
+    fixed.forEach(function(x){ soonAll.push({ name:x.name, amount:x.amount, date:x.date, kind:'ثابت', src:'fixed' }); });
+    upcoming().forEach(function(u){ soonAll.push({ name:u.name, amount:u.amount, date:u.date, kind:u.kind==='commit'?'التزام':(u.kind==='lesson'?'درس':'حضانة'), src:'due' }); });
+    var dueExtra = sum(soonAll.filter(function(x){ return x.src === 'due'; }), function(x){ return x.amount; });
+    var oblig = b + fixedTot + dueExtra;
+    free = inc - oblig - myEnv;
     var goal = savingsTarget(), saved = envPaid('savings', mk);
 
     var soon = [];
@@ -1765,6 +1771,10 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
     var envSpend = ENV.map(function(en){ return { key:en.key, name:en.name, alloc:envAlloc(en.key), spent:envPaid(en.key, mk) }; })
       .filter(function(x){ return x.key !== 'dad' && (x.alloc > 0 || x.spent > 0); })
       .sort(function(a,b2){ return b2.spent - a.spent; });
+    var homeLast = expIn(mk).filter(function(e){ return e.env !== 'dad' && e.status !== 'expected'; })
+      .sort(function(a,b2){ return a.date === b2.date ? (b2.created||0)-(a.created||0) : b2.date.localeCompare(a.date); })
+      .slice(0,6);
+    var momRest = b - spMom;
 
     var numCard = function(label, val, cls, hint){
       return '<div class="n '+(cls||'')+'"><div class="k">'+esc(label)+'</div>'+
@@ -1776,9 +1786,9 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
         '<div><div class="nm">شيّال الحمول</div><div class="sl">عشان كل مسؤولية تبقى محسوبة</div></div></div>'+
 
       '<div class="dadnums">'+
-        numCard('المتبقي من دخلك', free, 'hero-n', inc > 0 ? 'بعد ماما والثابتة وظرفك' : 'حدّد دخلك الأول')+
+        numCard('المتبقي من دخلك', free, 'hero-n', inc > 0 ? 'بعد ماما والثابتة والمستحق وظرفك' : 'حدّد دخلك الأول')+
         numCard('إجمالي الدخل', inc, '', 'الشهر ده')+
-        numCard('إجمالي الالتزامات', oblig, 'gold', 'ماما '+fmt(b)+' + ثابتة '+fmt(fixedTot))+
+        numCard('إجمالي الالتزامات', oblig, 'gold', 'ماما '+fmt(b)+' + ثابتة '+fmt(fixedTot)+' + مستحق '+fmt(dueExtra))+
         numCard('ميزانية البيت', b, '', 'اللي بتصرفه ماما')+
       '</div>'+
 
@@ -1805,10 +1815,12 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
         '<div class="mini"><i style="width:'+clamp(pct(saved, goal||1),0,100)+'%"></i></div>'+
         '<div class="tiny muted" style="margin-top:6px">'+(goal>0 ? Math.round(pct(saved, goal))+'% من الهدف' : 'مفيش هدف محدد — تحدده من الإعدادات')+'</div></div>'+
 
-      '<div class="sec"><h2>التوزيع</h2><span class="small muted">الدخل − ماما − الثابتة − ظرفك</span></div>'+
+      '<div class="sec"><h2>التوزيع</h2><span class="small muted">الدخل − ماما − الثابتة − المستحق − ظرفك</span></div>'+
       '<div class="card">'+
         '<div class="item" data-act="openbudget"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مصروف ماما</div><div class="d">دوس تعدّل</div></div><div class="a num">'+EG(b)+'</div></div>'+
         '<div class="item" data-act="openfixed" data-val=""><div class="grow"><div class="t" style="font-weight:600;font-size:14px">بنود ثابتة</div><div class="d">دوس تعدّل</div></div><div class="a num">'+EG(fixedTot)+'</div></div>'+
+        '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مستحق قبل نهاية الشهر</div>'+
+          '<div class="d">إيجار ودروس وفواتير جاية</div></div><div class="a num">'+EG(dueExtra)+'</div></div>'+
         '<div class="item" data-act="openenv" data-val="dad"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">ظرفك الشخصي</div><div class="d">دوس تعدّل</div></div><div class="a num">'+EG(myEnv)+'</div></div>'+
         '<div class="between" style="padding-top:10px"><span class="small muted">الفاضي من دخلك</span>'+
           '<b class="num" style="'+(free < 0 ? 'color:var(--danger)' : 'color:var(--emerald-d)')+'">'+EG(free)+'</b></div>'+
@@ -1824,12 +1836,26 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
           }).join('')+'</div>'
         : '<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة. ضيف القسط والبنزين والنت مرة واحدة.</p></div></div>')+
 
-      '<div class="sec"><h2>رايح فين (مصروف ماما)</h2><span class="small muted num">'+EG(spMom)+'</span></div>'+
+      '<div class="sec"><h2>مصروف البيت</h2><span class="small muted num">'+cycleLabel(mk)+'</span></div>'+
+      '<div class="card">'+
+        '<div class="between"><span class="small muted">اتصرف على البيت</span><b class="num" style="font-size:20px">'+EG(spMom)+'</b></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">فاضل من ظرف ماما ('+EG(b)+')</span>'+
+          '<b class="num" style="'+(momRest<0?'color:var(--danger)':'color:var(--emerald-d)')+'">'+EG(momRest)+'</b></div>'+
+        '<div class="mini"><i class="'+(spMom>b?'over':(pct(spMom,b)>=80?'warn':''))+'" style="width:'+clamp(pct(spMom,b),0,100)+'%"></i></div>'+
+        '<div class="tiny muted" style="margin-top:8px">'+Math.round(pct(spMom,b))+'% من ميزانية البيت · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+'</div>'+
+      '</div>'+
+      '<div class="sec"><h2>مقسّم على البنود</h2><span class="small muted num">'+envSpend.length+' باب</span></div>'+
       (envSpend.length ? '<div class="card">'+envSpend.map(function(x){
-        return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(x.name)+'</div>'+
-          '<div class="d">من '+EG(x.alloc)+' · '+Math.round(pct(x.spent, x.alloc || x.spent))+'%'+(x.spent > x.alloc && x.alloc > 0 ? ' · اتعدى' : '')+'</div></div>'+
-          '<div class="a num">'+EG(x.spent)+'</div></div>';
+        return '<div class="barline"><div class="nm">'+esc(x.name)+'</div><div class="tr"><i style="width:'+clamp(pct(x.spent, spMom || 1),0,100)+'%"></i></div>'+
+          '<div class="vl num">'+fmt(x.spent)+'</div></div>';
       }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📊</div><p>لسه مفيش صرف متسجل في الدورة دي.</p></div></div>')+
+      '<div class="sec"><h2>آخر اللي اتصرف</h2><span class="small muted">للقراءة بس</span></div>'+
+      (homeLast.length ? '<div class="card">'+homeLast.map(function(e){
+        var d = parseISO(e.date);
+        return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(e.note || (ENVMAP[e.env]||{}).name || 'مصروف')+'</div>'+
+          '<div class="d">'+esc((ENVMAP[e.env]||{}).name || e.env)+' · '+d.getDate()+' '+MONTHS[d.getMonth()]+'</div></div>'+
+          '<div class="a num">'+EG(e.amount)+'</div></div>';
+      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">🧾</div><p>مفيش مصروف بيت متسجل في الدورة دي.</p></div></div>')+
 
       '<div class="sec"><h2>صرفك انت</h2></div>'+
       '<div class="card" style="background:#fff">'+
