@@ -269,9 +269,9 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
 .modesw .row .in{flex:1;min-width:0}
 .eyebtn{flex:0 0 auto;width:50px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);
   border-radius:15px;box-shadow:var(--shadow);color:var(--muted)}
-.eyebtn.on{background:var(--emerald-l);color:var(--emerald-d);border-color:var(--emerald-mid)}
+.modesw .eyebtn.eyeo{background:var(--emerald-l);color:var(--emerald-d);border-color:var(--emerald-mid);flex:0 0 auto}
 .eyebtn .ic{width:20px;height:20px}
-body.dad-mode .eyebtn.on{background:#E3EAE7;color:#153C33}
+body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 .masked{letter-spacing:1px}
 
 /* ---------- wizard ---------- */
@@ -736,7 +736,7 @@ body.dad-mode .eyebtn.on{background:#E3EAE7;color:#153C33}
         '<button data-act="mode" data-val="mom" class="'+(m==='mom'?'on':'')+'">'+icon('users')+' أنا</button>'+
         '<button data-act="mode" data-val="dad" class="'+(m==='dad'?'on':'')+'">'+icon('wallet')+' بابا</button>'+
       '</div>'+
-      (showEye ? '<button class="eyebtn '+(hiding()?'on':'')+'" data-act="peek" aria-label="'+(hiding()?'إظهار المبالغ':'إخفاء المبالغ')+'">'+
+      (showEye ? '<button class="eyebtn '+(hiding()?'eyeo':'')+'" data-act="peek" aria-label="'+(hiding()?'إظهار المبالغ':'إخفاء المبالغ')+'">'+
         '<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>'+
         (hiding() ? '<path d="M4 20 20 4"/>' : '')+'</svg></button>' : '')+
     '</div></div>';
