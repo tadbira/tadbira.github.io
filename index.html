@@ -2907,16 +2907,60 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   var ocrBusy = false, ocrProgress = 0;
   var pendingPhoto = '', pendingAmount = '';
 
-  function photosAll(){ try { return JSON.parse(localStorage.getItem('tadbira.photos') || '{}'); } catch(e){ return {}; } }
+  /* صور الفواتير في IndexedDB مش في localStorage: الصور كبيرة، وlocalStorage
+     مساحته صغيرة (٥ ميجا) وبتقف عن الحفظ لما تتملي — وده كان هيوقف حفظ المصاريف. */
+  var PHOTO_DB = 'tadbira-photos', PHOTO_STORE = 'photos';
+  var photoMem = {}, photoDb = null, photosReady = false;
+  function photoOpen(){
+    return new Promise(function(res){
+      try {
+        var rq = indexedDB.open(PHOTO_DB, 1);
+        rq.onupgradeneeded = function(){ try { rq.result.createObjectStore(PHOTO_STORE); } catch(e){} };
+        rq.onsuccess = function(){ photoDb = rq.result; res(photoDb); };
+        rq.onerror = function(){ res(null); };
+      } catch(e){ res(null); }
+    });
+  }
+  function photosAll(){ return photoMem; }
+  function photosLoad(){
+    var legacy = {};
+    try { legacy = JSON.parse(localStorage.getItem('tadbira.photos') || '{}') || {}; } catch(e){ legacy = {}; }
+    return photoOpen().then(function(db){
+      if (!db) { photoMem = legacy; photosReady = true; return; }
+      return new Promise(function(res){
+        try {
+          var tx = db.transaction(PHOTO_STORE, 'readwrite'), st = tx.objectStore(PHOTO_STORE), out = {};
+          st.openCursor().onsuccess = function(ev){
+            var c = ev.target.result;
+            if (c){ out[c.key] = c.value; c.continue(); return; }
+            /* migrate any photos still sitting in localStorage, then free that space */
+            Object.keys(legacy).forEach(function(k){ if (!out[k]){ out[k] = legacy[k]; st.put(legacy[k], k); } });
+            photoMem = out; photosReady = true;
+            if (Object.keys(legacy).length){
+              try { localStorage.removeItem('tadbira.photos'); } catch(e){}
+              try { localStorage.setItem('tadbira.photos.moved', String(Date.now())); } catch(e){}
+            }
+            res();
+          };
+          tx.onerror = function(){ photoMem = legacy; photosReady = true; res(); };
+        } catch(e){ photoMem = legacy; photosReady = true; res(); }
+      });
+    });
+  }
+  function photoPut(id, url){
+    photoMem[id] = url;
+    if (!photoDb) return;
+    try { photoDb.transaction(PHOTO_STORE, 'readwrite').objectStore(PHOTO_STORE).put(url, id); } catch(e){}
+  }
   function photoSave(id, url){
     if (!id || !url) return;
-    var m = photosAll(); m[id] = url;
-    try { localStorage.setItem('tadbira.photos', JSON.stringify(m)); } catch(e){}
+    photoPut(id, url);
   }
-  function photoGet(id){ return photosAll()[id] || ''; }
+  function photoGet(id){ return photoMem[id] || ''; }
   function photoDrop(id){
-    var m = photosAll();
-    if (m[id]){ delete m[id]; try { localStorage.setItem('tadbira.photos', JSON.stringify(m)); } catch(e){} }
+    if (photoMem[id]) delete photoMem[id];
+    if (!photoDb) return;
+    try { photoDb.transaction(PHOTO_STORE, 'readwrite').objectStore(PHOTO_STORE).delete(id); } catch(e){}
   }
 
   function openExpenseWithPhoto(id, dataUrl, amount){
@@ -3877,6 +3921,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     appEl = $('#app'); navEl = $('#nav'); ovEl = $('#overlay'); sheetEl = $('#sheet');
     load();
     loadNetCache();
+    photosLoad().then(function(){ if (route.name === 'expenses' || sheetOpen) render(); });
     if (!S.setup){ renderWizard(); }
     else {
       if (mode() === 'dad') route = { name:'dhome', params:{} };
