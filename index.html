@@ -512,6 +512,10 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
 
   /* ---------------- calculations ---------------- */
   function budget(){ return num(S.setup && S.setup.budget); }
+  /* الثابتة تتخصم من إجمالي الدخل (الافتراضي) أو من ظرف ماما */
+  function fixedFromMom(){ return !!(S.setup && S.setup.fixedFrom === 'mom'); }
+  function fixedTotNow(){ return sum(fixedFor(curCycle()), function(x){ return x.amount; }); }
+  function momAvail(){ var b = budget(); return fixedFromMom() ? Math.max(0, b - fixedTotNow()) : b; }
   function income(){ return num(S.setup && S.setup.income); }
   function savingsTarget(){ return num(S.setup && S.setup.savingsTarget); }
 
@@ -576,7 +580,7 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
   }
 
   function alerts(){
-    var a = [], mk = curCycle(), b = budget(), spent = paidIn(mk);
+    var a = [], mk = curCycle(), b = momAvail(), spent = paidIn(mk);
     if (b > 0){
       var used = pct(spent, b);
       if (used >= 100) a.push({ t:'الميزانية خلصت', d:'صرفتي '+EG(spent)+' من '+EG(b)+' في الدورة دي.', c:'bad' });
@@ -896,7 +900,8 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
      HOME
      ============================================================ */
   function screenHome(){
-    var mk = curCycle(), b = budget(), spent = paidIn(mk), expd = expectedIn(mk);
+    var mk = curCycle(), b = momAvail(), spent = paidIn(mk), expd = expectedIn(mk);
+    var fullBudget = budget(), fixedIn = fixedFromMom() ? fixedTotNow() : 0;
     var rem = b - spent;
     var today = cycleDayIndex(mk);
     var daysLeft = Math.max(1, cycleDaysLeft(mk));
@@ -937,7 +942,8 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
       '<div class="hero">'+
         '<div class="lbl">فاضل من مصروفك اللي حدده بابا</div>'+
         '<div class="big num">'+fmt(rem)+'<span>ج.م</span></div>'+
-        '<div class="split"><span>حدده بابا: <b class="num">'+fmt(b)+'</b></span><span>اتصرف: <b class="num">'+fmt(spent)+'</b></span></div>'+
+        '<div class="split"><span>حدده بابا: <b class="num">'+fmt(fullBudget)+'</b></span><span>اتصرف: <b class="num">'+fmt(spent)+'</b></span></div>'+
+        (fixedIn>0 ? '<div class="tiny" style="margin-top:6px;opacity:.9">الثابتة <b class="num">'+fmt(fixedIn)+'</b> محسوبة جوه المبلغ ده — المتاح للصرف <b class="num">'+fmt(b)+'</b></div>' : '')+
         '<div class="track"><i style="width:'+clamp(used,0,100)+'%"></i></div>'+
         '<div class="foot"><span>استهلكتي '+Math.round(used)+'% ('+fmt(spent)+' من '+fmt(b)+')</span><span>فاضل '+daysLeft+' يوم في الدورة</span></div>'+
       '</div>'+
@@ -1038,15 +1044,33 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
       body;
   }
 
+  function fixedFromCard(){
+    var m = fixedFromMom(), tot = fixedTotNow(), b = budget();
+    return '<div class="sec"><h2>المصاريف الثابتة</h2></div>'+
+      '<div class="card">'+
+        '<div class="field"><label for="s-fixedfrom">الثابتة تتخصم من فين؟</label>'+
+        '<select class="input" id="s-fixedfrom">'+
+          '<option value="income"'+(m?'':' selected')+'>من إجمالي الدخل (الافتراضي)</option>'+
+          '<option value="mom"'+(m?' selected':'')+'>من ظرف ماما (جوه الـ'+fmt(b)+')</option>'+
+        '</select>'+
+        '<div class="hint">'+(m
+          ? 'دلوقتي الثابتة ('+fmt(tot)+') محسوبة جوه الـ'+fmt(b)+' بتوع ماما: المتاح لها '+fmt(Math.max(0,b-tot))+'، وطلعوا بره إجمالي الالتزامات فالمتبقي من دخلك زاد.'
+          : 'دلوقتي الثابتة ('+fmt(tot)+') بتتخصم من إجمالي الدخل وبتظهر جوه الالتزامات، وظرف ماما بيفضل '+fmt(b)+' كامل.')+
+        '</div></div>'+
+      '</div>';
+  }
+
   /* ============================================================
      ENVELOPES
      ============================================================ */
   function screenEnvelopes(){
-    var mk = curCycle(), b = budget(), alloc = envTotalAlloc();
+    var mk = curCycle(), b = momAvail(), alloc = envTotalAlloc();
     var diff = b - alloc;
+    var fixedInside = fixedFromMom() ? fixedTotNow() : 0;
     return ''+
       '<div class="top"><button class="iconbtn" data-act="go" data-val="home" style="margin-top:6px">'+icon('back')+'</button>'+
         '<div class="grow"><h1 style="font-size:20px">أظرف الشهر</h1><div class="sub">كل جنيه له مكان قبل ما يتصرف</div></div></div>'+
+        (fixedInside>0 ? '<div class="note info">الثابتة <b class="num">'+EG(fixedInside)+'</b> محسوبة جوه الـ'+EG(budget())+' بتوع ماما، فالمتاح للتوزيع على الأظرف <b class="num">'+EG(b)+'</b>.</div>' : '')+
 
       '<div class="card"><div class="between"><div><div class="small muted">ميزانية الشهر</div>'+
         '<div style="font-size:22px;font-weight:800" class="num">'+EG(b)+'</div></div>'+
@@ -1546,7 +1570,7 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
   var repMonth = null;
   function screenReports(){
     var mk = repMonth || curCycle();
-    var b = budget(), spent = paidIn(mk), expd = expectedIn(mk);
+    var b = momAvail(), spent = paidIn(mk), expd = expectedIn(mk);
     var list = expIn(mk);
     var elapsed = (mk === curCycle()) ? cycleDayIndex(mk) : cycleDayCount(mk);
     var avg = spent / Math.max(1, elapsed);
@@ -1650,6 +1674,7 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
         '</div>'+
         '<button class="btn primary block" data-act="savesettings">'+icon('check','sm')+' حفظ البيانات</button>'+
       '</div>'+
+      fixedFromCard()+
 
       '<div class="sec"><h2>الالتزامات الشهرية</h2><button class="link" data-act="newcommit">'+icon('plus','sm')+' ضيفي</button></div>'+
       '<div class="card">'+(commitments.length ? commitments.map(function(c){
@@ -1752,13 +1777,14 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
   function screenDadHome(){
     var mk = curCycle();
     var inc = income(), b = budget(), fixed = fixedFor(mk), fixedTot = sum(fixed, function(x){ return x.amount; });
+    var ffMom = fixedFromMom(), avail = ffMom ? Math.max(0, b - fixedTot) : b;
     var myEnv = dadAlloc(), free = inc - b - fixedTot - myEnv;
     var spMom = paidIn(mk), mySpent = dadSpent(mk), myRest = myEnv - mySpent;
     var soonAll = [];
     fixed.forEach(function(x){ soonAll.push({ name:x.name, amount:x.amount, date:x.date, kind:'ثابت', src:'fixed' }); });
     upcoming().forEach(function(u){ soonAll.push({ name:u.name, amount:u.amount, date:u.date, kind:u.kind==='commit'?'التزام':(u.kind==='lesson'?'درس':'حضانة'), src:'due' }); });
     var dueExtra = sum(soonAll.filter(function(x){ return x.src === 'due'; }), function(x){ return x.amount; });
-    var oblig = b + fixedTot + dueExtra;
+    var oblig = ffMom ? (b + dueExtra) : (b + fixedTot + dueExtra);
     free = inc - oblig - myEnv;
     var goal = savingsTarget(), saved = envPaid('savings', mk);
 
@@ -1774,7 +1800,7 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
     var homeLast = expIn(mk).filter(function(e){ return e.env !== 'dad' && e.status !== 'expected'; })
       .sort(function(a,b2){ return a.date === b2.date ? (b2.created||0)-(a.created||0) : b2.date.localeCompare(a.date); })
       .slice(0,6);
-    var momRest = b - spMom;
+    var momRest = avail - spMom;
 
     var numCard = function(label, val, cls, hint){
       return '<div class="n '+(cls||'')+'"><div class="k">'+esc(label)+'</div>'+
@@ -1786,10 +1812,14 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
         '<div><div class="nm">شيّال الحمول</div><div class="sl">عشان كل مسؤولية تبقى محسوبة</div></div></div>'+
 
       '<div class="dadnums">'+
-        numCard('المتبقي من دخلك', free, 'hero-n', inc > 0 ? 'بعد ماما والثابتة والمستحق وظرفك' : 'حدّد دخلك الأول')+
+        numCard('المتبقي من دخلك', free, 'hero-n', inc > 0
+            ? (ffMom ? 'بعد ماما والمستحق وظرفك (الثابتة جوه ماما)' : 'بعد ماما والثابتة والمستحق وظرفك')
+            : 'حدّد دخلك الأول')+
         numCard('إجمالي الدخل', inc, '', 'الشهر ده')+
-        numCard('إجمالي الالتزامات', oblig, 'gold', 'ماما '+fmt(b)+' + ثابتة '+fmt(fixedTot)+' + مستحق '+fmt(dueExtra))+
-        numCard('ميزانية البيت', b, '', 'اللي بتصرفه ماما')+
+        numCard('إجمالي الالتزامات', oblig, 'gold', ffMom
+            ? ('ماما '+fmt(b)+' + مستحق '+fmt(dueExtra)+' · الثابتة جوه ظرف ماما')
+            : ('ماما '+fmt(b)+' + ثابتة '+fmt(fixedTot)+' + مستحق '+fmt(dueExtra)))+
+        numCard('ميزانية البيت', avail, '', ffMom ? ('من '+fmt(b)+' بعد الثابتة '+fmt(fixedTot)) : 'اللي بتصرفه ماما')+
       '</div>'+
 
       (inc <= 0 ? '<div class="note warn" style="margin-top:12px">لسه مدخلتش دخلك الشهري.</div>' : '')+
@@ -1815,10 +1845,11 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
         '<div class="mini"><i style="width:'+clamp(pct(saved, goal||1),0,100)+'%"></i></div>'+
         '<div class="tiny muted" style="margin-top:6px">'+(goal>0 ? Math.round(pct(saved, goal))+'% من الهدف' : 'مفيش هدف محدد — تحدده من الإعدادات')+'</div></div>'+
 
-      '<div class="sec"><h2>التوزيع</h2><span class="small muted">الدخل − ماما − الثابتة − المستحق − ظرفك</span></div>'+
+      '<div class="sec"><h2>التوزيع</h2><span class="small muted">'+(ffMom ? 'الدخل − ماما − المستحق − ظرفك (الثابتة جوه ماما)' : 'الدخل − ماما − الثابتة − المستحق − ظرفك')+'</span></div>'+
       '<div class="card">'+
         '<div class="item" data-act="openbudget"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مصروف ماما</div><div class="d">دوس تعدّل</div></div><div class="a num">'+EG(b)+'</div></div>'+
-        '<div class="item" data-act="openfixed" data-val=""><div class="grow"><div class="t" style="font-weight:600;font-size:14px">بنود ثابتة</div><div class="d">دوس تعدّل</div></div><div class="a num">'+EG(fixedTot)+'</div></div>'+
+        '<div class="item" data-act="openfixed" data-val=""><div class="grow"><div class="t" style="font-weight:600;font-size:14px">بنود ثابتة</div>'+
+          '<div class="d">'+(ffMom ? 'محسوبة جوه ظرف ماما — مش على الدخل' : 'دوس تعدّل')+'</div></div><div class="a num">'+EG(fixedTot)+'</div></div>'+
         '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مستحق قبل نهاية الشهر</div>'+
           '<div class="d">إيجار ودروس وفواتير جاية</div></div><div class="a num">'+EG(dueExtra)+'</div></div>'+
         '<div class="item" data-act="openenv" data-val="dad"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">ظرفك الشخصي</div><div class="d">دوس تعدّل</div></div><div class="a num">'+EG(myEnv)+'</div></div>'+
@@ -1839,10 +1870,11 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
       '<div class="sec"><h2>مصروف البيت</h2><span class="small muted num">'+cycleLabel(mk)+'</span></div>'+
       '<div class="card">'+
         '<div class="between"><span class="small muted">اتصرف على البيت</span><b class="num" style="font-size:20px">'+EG(spMom)+'</b></div>'+
-        '<div class="between" style="margin-top:6px"><span class="small muted">فاضل من ظرف ماما ('+EG(b)+')</span>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">فاضل من ظرف ماما ('+EG(avail)+')</span>'+
           '<b class="num" style="'+(momRest<0?'color:var(--danger)':'color:var(--emerald-d)')+'">'+EG(momRest)+'</b></div>'+
-        '<div class="mini"><i class="'+(spMom>b?'over':(pct(spMom,b)>=80?'warn':''))+'" style="width:'+clamp(pct(spMom,b),0,100)+'%"></i></div>'+
-        '<div class="tiny muted" style="margin-top:8px">'+Math.round(pct(spMom,b))+'% من ميزانية البيت · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+'</div>'+
+        '<div class="mini"><i class="'+(spMom>avail?'over':(pct(spMom,avail)>=80?'warn':''))+'" style="width:'+clamp(pct(spMom,avail),0,100)+'%"></i></div>'+
+        '<div class="tiny muted" style="margin-top:8px">'+Math.round(pct(spMom,avail))+'% من ميزانية البيت · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+
+          (ffMom ? ' · الثابتة '+EG(fixedTot)+' محسوبة جوه الـ'+EG(b) : '')+'</div>'+
       '</div>'+
       '<div class="sec"><h2>مقسّم على البنود</h2><span class="small muted num">'+envSpend.length+' باب</span></div>'+
       (envSpend.length ? '<div class="card">'+envSpend.map(function(x){
@@ -1927,7 +1959,7 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
   }
 
   function screenDadReports(){
-    var mk = curCycle(), al = budget(), sp = paidIn(mk), rest = al - sp;
+    var mk = curCycle(), al = momAvail(), sp = paidIn(mk), rest = al - sp;
     var perEnv = ENV.map(function(en){ return { key:en.key, name:en.name, spent: envPaid(en.key, mk), alloc: envAlloc(en.key) }; })
       .filter(function(x){ return x.key !== 'dad' && (x.spent > 0 || x.alloc > 0); })
       .sort(function(a,b2){ return b2.spent - a.spent; });
@@ -1941,7 +1973,7 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
     return ''+
       '<div class="top"><div class="grow"><h1>التقارير</h1><div class="sub">'+cycleLabel(mk)+'</div></div></div>'+
       '<div class="card">'+
-        '<div class="between"><span class="small muted">اللي خصصته لماما في الدورة</span><b class="num" style="font-size:20px">'+EG(al)+'</b></div>'+
+        '<div class="between"><span class="small muted">'+(fixedFromMom() ? 'المتاح لماما في الدورة (بعد الثابتة)' : 'اللي خصصته لماما في الدورة')+'</span><b class="num" style="font-size:20px">'+EG(al)+'</b></div>'+
         '<div class="between" style="margin-top:6px"><span class="small muted">اتصرف</span><span class="num">'+EG(sp)+'</span></div>'+
         '<div class="between" style="margin-top:6px"><span class="small muted">فاضل</span><b class="num" style="'+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</b></div>'+
         '<div class="mini"><i class="'+(sp>al?'over':(pct(sp,al)>=80?'warn':''))+'" style="width:'+clamp(pct(sp,al),0,100)+'%"></i></div>'+
@@ -1994,6 +2026,7 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
         '<div class="small muted" style="line-height:1.8">مصروفك هو ظرف «مصروف بابا» جوه ميزانية البيت، وبيتظبط من «الأظرف» في شاشة البيت.</div>'+
         '<button class="btn ghost block" style="margin-top:10px" data-act="openenv" data-val="dad">'+icon('wallet','sm')+' تعديل مخصص ظرف بابا</button>'+
       '</div>'+
+      fixedFromCard()+
       '<div class="sec"><h2>المزامنة</h2></div>'+
       syncCard()+
       '<div class="sec"><h2>عن البرنامج</h2></div>'+
@@ -2597,6 +2630,14 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
     var t = ev.target;
     if (!t) return;
     if (t.getAttribute && t.getAttribute('data-wiz') === 'kidsCount'){ wizSyncKids(); renderWizard(); return; }
+    if (t.id === 's-fixedfrom'){
+      if (!S.setup) return;
+      S.setup.fixedFrom = (t.value === 'mom') ? 'mom' : 'income';
+      S.stamps.setup = Date.now();
+      persist(); render(); queueSync();
+      toast(t.value === 'mom' ? 'الثابتة بقت من ظرف ماما' : 'الثابتة بقت من إجمالي الدخل');
+      return;
+    }
     if (!t.id) return;
     if (t.id === 'restorefile' && t.files && t.files[0]){
       var fr = new FileReader();
@@ -2683,6 +2724,7 @@ body.dad-mode .tag.paid{background:#E3EAE7;color:#153C33}
     S.setup.income = num(g('s-income'));
     S.setup.budget = num(g('s-budget')) || S.setup.budget;
     S.setup.savingsTarget = num(g('s-savings'));
+    var ff = g('s-fixedfrom'); if (ff) S.setup.fixedFrom = (ff === 'mom') ? 'mom' : 'income';
     persist(); render(); toast('اتحفظت الإعدادات');
   }
 
