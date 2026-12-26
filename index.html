@@ -71,6 +71,74 @@ input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
 .avatar{width:46px;height:46px;border-radius:16px;background:var(--emerald-l);color:var(--emerald-d);
   display:grid;place-items:center;font-weight:800;font-size:19px;border:1px solid var(--emerald-mid);flex:0 0 auto}
 
+/* ---------- المستشار المالي ---------- */
+.advice{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:10px;border-inline-start-width:4px}
+.advice .aic{flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+.advice .at{font-weight:800;font-size:14.5px;line-height:1.4}
+.advice .ab{font-size:13px;line-height:1.85;color:var(--muted);margin-top:4px}
+.advice .ab b.num{color:var(--ink);font-weight:800}
+.advice.bad{border-inline-start-color:#B23A2C}
+.advice.bad .aic{background:#FAEBE8;color:#B23A2C}
+.advice.warn{border-inline-start-color:#E0863C}
+.advice.warn .aic{background:#FBEEDF;color:#B46A22}
+.advice.good{border-inline-start-color:#0E7C5A}
+.advice.good .aic{background:#E3F0EA;color:#0E7C5A}
+body.dad-mode .advice.good{border-inline-start-color:#153C33}
+body.dad-mode .advice.good .aic{background:#E3EAE7;color:#153C33}
+body.dad-mode .advice.warn{border-inline-start-color:#E6AC55}
+body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
+
+/* ---------- بانر النصيحة ---------- */
+.advhero{position:relative;overflow:hidden;border-radius:22px;padding:16px;margin-bottom:10px;
+  background:linear-gradient(140deg,#153C33 0%,#1D4A3F 55%,#202B36 100%);color:#fff;
+  box-shadow:0 10px 26px rgba(21,60,51,.22);display:flex;gap:14px;align-items:center}
+.advhero .bic{flex:0 0 auto;width:62px;height:62px;border-radius:20px;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,rgba(230,172,85,.55),rgba(230,172,85,.15));color:#F5D9A2}
+.advhero .bic .ic{width:34px;height:34px}
+.advhero .bt{font-size:17px;font-weight:800;line-height:1.35;color:#fff}
+.advhero .bb{font-size:13px;line-height:1.9;color:rgba(255,255,255,.86);margin-top:4px}
+.advhero .bb b.num{color:#F5D9A2;font-weight:800}
+.advhero .bgo{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.14);color:#fff}
+
+/* ---------- الدولار والذهب ---------- */
+.rateswrap{position:relative;overflow:hidden;border-radius:22px;padding:16px;
+  background:linear-gradient(140deg,#153C33 0%,#1D4A3F 60%,#202B36 100%);color:#fff;
+  box-shadow:0 10px 26px rgba(21,60,51,.22)}
+.rateswrap .rh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rateswrap .rh h3{margin:0;font-size:17px;font-weight:800;color:#fff}
+.rateswrap .rf{font-size:12px;color:rgba(255,255,255,.75);margin-top:10px;text-align:center}
+.rateswrap .rbtn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.rateswrap .rbtn .ic{width:18px;height:18px}
+.rateswrap .deco{position:absolute;inset-inline-start:-6px;bottom:-4px;opacity:.5;display:flex;gap:2px;pointer-events:none}
+.rateswrap .deco .ic{width:64px;height:64px;color:#E6AC55}
+.rateswrap .deco2{position:absolute;inset-inline-start:58px;top:10px;opacity:.35;pointer-events:none}
+.rateswrap .deco2 .ic{width:40px;height:40px;color:#8FD3B6}
+.rate2{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1;margin-top:12px}
+.rate{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px;text-align:center;backdrop-filter:blur(2px)}
+.rate .ic2{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin:0 auto 6px;background:rgba(255,255,255,.16);color:#F5D9A2}
+.rate.usd .ic2{color:#9FE3C2}
+.rate .rl{font-size:12px;color:rgba(255,255,255,.85);font-weight:700}
+.rate .rv{font-size:19px;font-weight:800;margin-top:2px;color:#fff}
+.rate .rd{font-size:11px;color:rgba(255,255,255,.7)}
+.rate .chg{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px}
+.rate .chg.up{background:rgba(159,227,194,.18);color:#9FE3C2}
+.rate .chg.down{background:rgba(255,160,140,.18);color:#FFA08C}
+.rate .chg.flat{background:rgba(255,255,255,.16);color:#fff}
+.rate2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);text-align:center}
+.rate .ic2{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin:0 auto 8px}
+.rate.gold .ic2{background:#FBF1DC;color:#A9791F}
+.rate.usd .ic2{background:#E3F0EA;color:#0E7C5A}
+.rate .rl{font-size:12.5px;color:var(--muted);font-weight:700}
+.rate .rv{font-size:20px;font-weight:800;margin-top:4px;letter-spacing:-.4px}
+.rate .rd{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.rate .chg{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+.rate .chg.up{background:#FAEBE8;color:#B23A2C}
+.rate .chg.down{background:#E3F0EA;color:#0E7C5A}
+.rate .chg.flat{background:var(--cream-2);color:var(--muted)}
+
 /* ---------- cards ---------- */
 .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid rgba(237,228,212,.7)}
 .card+.card{margin-top:12px}
@@ -348,6 +416,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
 <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 15h10v5H7z"/></symbol>
+<symbol id="i-gold" viewBox="0 0 24 24"><path d="M3.5 15.5 8 9.5h3l-4.5 6z"/><path d="M8.5 15.5 13 9.5h3l-4.5 6z"/><path d="M13.5 15.5 18 9.5h2.5l-4.5 6z"/><path d="M3 18.5h18"/></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M16.2 7.2c-.8-1.1-2.2-1.7-3.9-1.7-2.4 0-4.1 1.2-4.1 3 0 1.9 1.7 2.5 4.1 3 2.5.5 4.2 1.2 4.2 3.1 0 1.9-1.8 3.1-4.4 3.1-1.9 0-3.5-.7-4.4-1.9"/></symbol>
 <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 1.2 1.1 1.6 2.5 1.9 1.4.3 2.5.8 2.5 2 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.5-2.6-1.3"/></symbol>
 </svg>
 <div id="app"></div>
@@ -1774,51 +1844,116 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
      ============================================================ */
   var repMonth = null;
   /* ---------- نصايح بالأرقام: نقلل في إيه بالظبط ---------- */
+  /* ---------- المستشار المالي: نصايح مرتّبة بالأولوية وبالأرقام ---------- */
+  function prepaidPaid(mk){
+    var names = fixedFor(mk).map(function(x){ return String(x.name||'').trim(); });
+    if (!names.length) return 0;
+    return sum(momExp(mk).filter(function(e){
+      return e.status !== 'expected' && names.indexOf(String(e.note||'').trim()) >= 0;
+    }), function(e){ return e.amount; });
+  }
+
   function advice(mk){
     var out = [];
-    var spent = momPaid(mk), b = momAvail(), list = momExp(mk);
+    var spent = momPaid(mk), b = momAvail();
+    var left = cycleDaysLeft(mk), elapsed = Math.max(1, cycleDayCount(mk) - left);
+    var pre = prepaidPaid(mk);
+    var core = Math.max(0, spent - pre);
     var rows = ENV.filter(function(e){ return e.key !== 'dad'; }).map(function(e){
       return { key:e.key, name:e.name, alloc:envAlloc(e.key), spent:envPaid(e.key, mk) };
     }).filter(function(x){ return x.spent > 0 || x.alloc > 0; });
 
+    /* ١) تجاوز الميزانية — أخطر حاجة */
     var over = rows.filter(function(x){ return x.alloc > 0 && x.spent > x.alloc; })
       .sort(function(a,c){ return (c.spent-c.alloc)-(a.spent-a.alloc); });
-    over.slice(0,2).forEach(function(x){
-      out.push({ t:'قلّل في '+x.name, d:'صرفت '+EG(x.spent)+' من '+EG(x.alloc)+' — زيادة '+EG(x.spent-x.alloc)+'. لو رجعت للميزانية توفر '+EG(x.spent-x.alloc)+' في الشهر.', c:'bad' });
+    over.slice(0,2).forEach(function(x, i){
+      var extra = x.spent - x.alloc;
+      out.push({
+        kind:'bad', icon:'bell', prio: 100 - i*5,
+        title:'قلّل في '+x.name,
+        body:'صرفت <b class="num">'+EG(x.spent)+'</b> من <b class="num">'+EG(x.alloc)+'</b> — زيادة <b class="num">'+EG(extra)+'</b> ('+Math.round(pct(x.spent, x.alloc))+'% من البند). لو رجعت لحد الميزانية توفر <b class="num">'+EG(extra)+'</b> باقي الشهر.'
+      });
     });
 
-    var big = rows.filter(function(x){ return spent > 0 && x.spent/spent >= 0.3; })
-      .sort(function(a,c){ return c.spent-a.spent; });
+    /* ٢) بند واخد نص المصروف */
+    var big = rows.filter(function(x){ return spent > 0 && x.spent/spent >= 0.3; }).sort(function(a,c){ return c.spent-a.spent; });
     big.slice(0,1).forEach(function(x){
-      out.push({ t:x.name+' واخد '+Math.round(x.spent/spent*100)+'% من مصروف البيت', d:'اتصرف فيه '+EG(x.spent)+' من إجمالي '+EG(spent)+'. لو قلّلت ١٠٪ منه توفر '+EG(x.spent*0.1)+'.', c:'warn' });
+      out.push({
+        kind:'warn', icon:'tag', prio: 80,
+        title:x.name+' واخد '+Math.round(x.spent/spent*100)+'% من مصروف البيت',
+        body:'اتصرف فيه <b class="num">'+EG(x.spent)+'</b> من إجمالي <b class="num">'+EG(spent)+'</b>. لو قلّلت <b>10%</b> منه توفر <b class="num">'+EG(x.spent*0.1)+'</b>.'
+      });
     });
 
-    var left = cycleDaysLeft(mk), elapsed = cycleDayCount(mk) - left;
-    if (spent > 0 && b > 0 && elapsed > 0){
-      var pace = spent / elapsed, rest = (b - spent) / Math.max(1, left);
-      if (pace > rest * 1.15){
-        out.push({ t:'معدل صرفك أسرع من الميزانية', d:'بتصرف '+EG(pace)+' في اليوم، والمتبقي يكفي '+EG(rest)+' في اليوم لباقي الدورة. لو مشدّدتش هتخلص قبل نهايتها.', c:'warn' });
+    /* ٣) سرعة الصرف — بعد استبعاد المدفوع مقدمًا */
+    if (spent > 0 && b > 0){
+      var rate = core / elapsed;
+      var rest = (b - spent) / Math.max(1, left);
+      if (rate > rest * 1.15){
+        out.push({
+          kind:'warn', icon:'trend', prio: 70,
+          title:'معدل صرفك أسرع من الميزانية',
+          body:'بتصرف <b class="num">'+EG(rate)+'</b> في اليوم'+(pre>0 ? ' (بعد استبعاد <b class="num">'+EG(pre)+'</b> مدفوعة مقدمًا)' : '')+
+               '، والمتبقي يكفي <b class="num">'+EG(rest)+'</b> في اليوم لباقي الدورة (<b>'+left+'</b> يوم).'
+        });
+      } else if (core > 0){
+        out.push({
+          kind:'good', icon:'check', prio: 40,
+          title:'معدل صرفك جوه الميزانية',
+          body:'بتصرف <b class="num">'+EG(rate)+'</b> في اليوم'+(pre>0 ? ' بعد استبعاد <b class="num">'+EG(pre)+'</b> مدفوعة مقدمًا' : '')+
+               '، والمتبقي يكفي <b class="num">'+EG(rest)+'</b> في اليوم لباقي الدورة.'
+        });
       }
     }
 
+    /* ٤) التحويش */
     var goal = savingsTarget(), saved = envPaid('savings', mk);
     if (goal > 0 && saved < goal){
-      out.push({ t:'التحويش الشهري لسه ناقص', d:'حوّشت '+EG(saved)+' من '+EG(goal)+' — فاضل '+EG(goal-saved)+' تكملهم قبل نهاية الدورة.', c:'info' });
+      out.push({
+        kind:'warn', icon:'coin', prio: 60,
+        title:'التحويش الشهري لسه ناقص',
+        body:'حوّشت <b class="num">'+EG(saved)+'</b> من <b class="num">'+EG(goal)+'</b> — فاضل <b class="num">'+EG(goal-saved)+'</b>. لو حوّشت <b class="num">'+EG(goal-saved)+'</b> قبل نهاية الدورة تبقى كملت هدفك.'
+      });
+    } else if (goal > 0 && saved >= goal){
+      out.push({
+        kind:'good', icon:'check', prio: 50,
+        title:'كمّلت تحويش الشهر',
+        body:'حوّشت <b class="num">'+EG(saved)+'</b> من هدف <b class="num">'+EG(goal)+'</b> — زيادة <b class="num">'+EG(saved-goal)+'</b> تقدر تحوّشها في تحويشة العمر.'
+      });
     }
+
+    /* ٥) لو فيه فاضي كتير */
+    if (b > 0 && spent > 0 && spent/b < 0.6 && left > 7){
+      out.push({
+        kind:'good', icon:'down', prio: 30,
+        title:'فاضل من ميزانية البيت '+Math.round((1 - spent/b)*100)+'%',
+        body:'لسه معاك <b class="num">'+EG(b-spent)+'</b> وباقي <b>'+left+'</b> يوم. تقدر تحوّل جزء منه للتحويش بدل ما يتصرف.'
+      });
+    }
+
     if (!out.length){
-      out.push({ t:'مفيش حاجة محتاجة تقليل دلوقتي', d:'الصرف ماشي جوه الميزانية، وكل بند في حدوده. كمّل كده.', c:'info' });
+      out.push({ kind:'good', icon:'check', prio: 10, title:'مفيش حاجة محتاجة تقليل دلوقتي', body:'الصرف ماشي جوه الميزانية، وكل بند في حدوده. كمّل كده.' });
     }
+    out.sort(function(a,c){ return c.prio - a.prio; });
     return out;
   }
 
   function adviceCard(mk){
     var list = advice(mk);
-    return '<div class="sec"><h2>نصيحة الشهر</h2><span class="small muted">بالأرقام</span></div>'+
-      '<div class="card">'+list.slice(0,4).map(function(a){
-        return '<div class="item" style="align-items:flex-start">'+
-          '<div class="grow"><div class="t" style="font-weight:700;font-size:14px">'+esc(a.t)+'</div>'+
-          '<div class="d" style="line-height:1.7">'+esc(a.d)+'</div></div></div>';
-      }).join('')+'</div>';
+    var hero = list[0], rest = list.slice(1,4);
+    var iconFor = { bad:'bell', warn:'trend', good:'check' };
+    return '<div class="sec"><h2>المستشار المالي</h2><span class="small muted">'+list.length+' نصيحة</span></div>'+
+      '<div class="advhero">'+
+        '<div class="bic">'+icon(hero.icon || iconFor[hero.kind] || 'info')+'</div>'+
+        '<div class="grow"><div class="bt">'+hero.title+'</div><div class="bb">'+hero.body+'</div></div>'+
+        '<div class="bgo">'+icon('back','sm')+'</div>'+
+      '</div>'+
+      rest.map(function(a){
+        return '<div class="advice '+a.kind+'">'+
+          '<div class="aic">'+icon(a.icon,'sm')+'</div>'+
+          '<div class="grow"><div class="at">'+a.title+'</div><div class="ab">'+a.body+'</div></div>'+
+        '</div>';
+      }).join('');
   }
 
   function screenReports(){
@@ -2236,22 +2371,34 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
   function ratesCard(){
     var c = ratesCache();
-    var line = function(label, cur, prev, unit){
-      if (!cur) return '';
+    var tile = function(cls, ic, label, cur, prev){
+      if (!cur) return '<div class="rate '+cls+'"><div class="ic2">'+icon(ic)+'</div><div class="rl">'+label+'</div>'+
+        '<div class="rv muted" style="font-size:14px;font-weight:600">لسه مفيش قراءة</div></div>';
       var diff = (prev != null && cur.v != null) ? (cur.v - prev) : null;
-      var arrow = diff == null ? '' : (diff > 0 ? '▲ +'+fmt(Math.abs(diff)) : (diff < 0 ? '▼ −'+fmt(Math.abs(diff)) : 'ثابت'));
-      return '<div class="between" style="margin-top:6px"><span class="small muted">'+label+'</span>'+
-        '<b class="num">'+fmt(cur.v)+' '+unit+'</b></div>'+
-        '<div class="tiny muted" style="margin-top:2px">'+(arrow ? arrow+' عن آخر قراءة · ' : '')+'المصدر: '+esc(cur.src)+' · '+esc(dmy(cur.at.slice(0,10)))+'</div>';
+      var cls2 = diff == null ? 'flat' : (diff > 0 ? 'up' : (diff < 0 ? 'down' : 'flat'));
+      var chg = diff == null ? 'أول قراءة' : (diff > 0 ? '▲ '+fmt(Math.abs(diff)) : (diff < 0 ? '▼ '+fmt(Math.abs(diff)) : 'ثابت'));
+      return '<div class="rate '+cls+'">'+
+        '<div class="ic2">'+icon(ic)+'</div>'+
+        '<div class="rl">'+label+'</div>'+
+        '<div class="rv num">'+fmt(cur.v)+'</div>'+
+        '<div class="rd">ج.م</div>'+
+        '<div class="chg '+cls2+'">'+chg+'</div>'+
+        '<div class="rd">'+esc(cur.src)+'<br>'+esc(dmy(cur.at.slice(0,10)))+'</div>'+
+      '</div>';
     };
-    return '<div class="sec"><h2>الدولار والذهب</h2><button class="link" data-act="rates">تحديث</button></div>'+
-      '<div class="card">'+
-        (c
-          ? line('سعر الدولار النهاردة','usd' in c ? c.usd : null, c.prev && c.prev.usd, 'ج.م')+
-            line('جرام الذهب عيار ٢١','gold' in c ? c.gold : null, c.prev && c.prev.gold, 'ج.م')+
-            '<div class="tiny muted" style="margin-top:8px;line-height:1.7">الذهب محسوب من السعر العالمي للأونصة × سعر الدولار، يعني تقديري — سعر الصاغة المحلي بيزيد عنه شوية.</div>'+
-            '<div class="tiny muted" style="margin-top:6px">آخر تحديث محفوظ: '+esc(dmy((c.savedAt||'').slice(0,10)))+' '+esc(((c.savedAt||'').slice(11,16)))+'</div>'
-          : '<div class="empty" style="padding:8px 0"><div class="em">🪙</div><p>لسه مفيش قراءة. دوس «تحديث» وهات سعر النهاردة.</p></div>')+
+    return '<div class="rateswrap">'+
+        '<div class="deco">'+icon('gold')+'</div>'+
+        '<div class="deco2">'+icon('dollar')+'</div>'+
+        '<div class="rh"><h3>الدولار والذهب</h3>'+
+          '<button class="rbtn" data-act="rates" aria-label="تحديث الأسعار">'+icon('trend','sm')+'</button></div>'+
+        '<div class="rate2">'+
+          tile('gold','gold','الذهب عيار ٢١', c && c.gold, c && c.prev ? c.prev.gold : null)+
+          tile('usd','dollar','سعر الدولار', c && c.usd, c && c.prev ? c.prev.usd : null)+
+        '</div>'+
+        '<div class="rf">'+
+          (c && c.savedAt ? 'آخر تحديث: '+esc(dmy((c.savedAt||'').slice(0,10)))+' — '+esc(((c.savedAt||'').slice(11,16)))+' · ' : 'لسه مفيش قراءة — دوس التحديث · ')+
+          'الذهب تقديري من السعر العالمي × الدولار'+
+        '</div>'+
       '</div>';
   }
 
