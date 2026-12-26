@@ -387,7 +387,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     { key:'mom',       name:'مصروف ماما',           icon:'coin',      share:.04, color:'mom' },
     { key:'dad',       name:'مصاريف بابا',          icon:'wallet',    share:.04, color:'dad' },
     { key:'emergency', name:'ظرف الطوارئ',          icon:'bell',      share:.03, color:'emergency' },
-    { key:'savings',   name:'ظرف الادخار',          icon:'trend',     share:.03, color:'savings' }
+    { key:'savings',   name:'ظرف التحويش',          icon:'trend',     share:.03, color:'savings' }
   ];
   var ENVMAP = {};
   ENV.forEach(function(e){ ENVMAP[e.key] = e; });
@@ -401,8 +401,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     { cat:'مستلزمات البيت', items:['مسحوق غسيل','منظفات','صابون','مناديل','حفاضات'] }
   ];
   var SOURCES = ['سوق محلي','سوبر ماركت','سوق العبور','بوابة الأسعار','تاني'];
-  var MOM_CATS = ['المصروف الشخصي','الملابس','مستحضرات التجميل','العناية الشخصية','المواصلات','الهاتف والإنترنت','العلاج والأدوية','الخروجات والزيارات','الهدايا','الجمعيات','الادخار الشخصي'];
-  var DAD_CATS = ['المصروف الشخصي','المواصلات','الهاتف والإنترنت','الملابس','العناية الشخصية','العلاج والأدوية','الخروجات والزيارات','الهدايا','الجمعيات','الادخار الشخصي'];
+  var MOM_CATS = ['المصروف الشخصي','الملابس','مستحضرات التجميل','العناية الشخصية','المواصلات','الهاتف والإنترنت','العلاج والأدوية','الخروجات والزيارات','الهدايا','الجمعيات','التحويش الشخصي'];
+  var DAD_CATS = ['المصروف الشخصي','المواصلات','الهاتف والإنترنت','الملابس','العناية الشخصية','العلاج والأدوية','الخروجات والزيارات','الهدايا','الجمعيات','التحويش الشخصي'];
   function catsFor(who){ return who === 'dad' ? DAD_CATS : MOM_CATS; }
   function personName(who){ return who === 'dad' ? 'بابا' : 'ماما'; }
   function lastPerson(){ var p = (S && S.meta && S.meta.lastPerson); return p === 'dad' ? 'dad' : 'mom'; }
@@ -526,6 +526,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function momAvail(){ var b = budget(); var v = b; if (fixedFromMom()) v -= fixedTotNow(); return Math.max(0, v); }
   function income(){ return num(S.setup && S.setup.income); }
   function savingsTarget(){ return num(S.setup && S.setup.savingsTarget); }
+  /* تحويشة العمر: هدف كبير طويل الأمد، منفصل عن تحويش الشهر */
+  function bigGoal(){ return (S.setup && S.setup.bigGoal) || { amount:0, date:'' }; }
+  function bigSaved(){ return num(S.bigSaved); }
 
   function inCycle(e, startISO){ return cycleStartFor(e.date) === startISO; }
   function expIn(startISO, filter){
@@ -1770,6 +1773,54 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
      REPORTS
      ============================================================ */
   var repMonth = null;
+  /* ---------- نصايح بالأرقام: نقلل في إيه بالظبط ---------- */
+  function advice(mk){
+    var out = [];
+    var spent = momPaid(mk), b = momAvail(), list = momExp(mk);
+    var rows = ENV.filter(function(e){ return e.key !== 'dad'; }).map(function(e){
+      return { key:e.key, name:e.name, alloc:envAlloc(e.key), spent:envPaid(e.key, mk) };
+    }).filter(function(x){ return x.spent > 0 || x.alloc > 0; });
+
+    var over = rows.filter(function(x){ return x.alloc > 0 && x.spent > x.alloc; })
+      .sort(function(a,c){ return (c.spent-c.alloc)-(a.spent-a.alloc); });
+    over.slice(0,2).forEach(function(x){
+      out.push({ t:'قلّل في '+x.name, d:'صرفت '+EG(x.spent)+' من '+EG(x.alloc)+' — زيادة '+EG(x.spent-x.alloc)+'. لو رجعت للميزانية توفر '+EG(x.spent-x.alloc)+' في الشهر.', c:'bad' });
+    });
+
+    var big = rows.filter(function(x){ return spent > 0 && x.spent/spent >= 0.3; })
+      .sort(function(a,c){ return c.spent-a.spent; });
+    big.slice(0,1).forEach(function(x){
+      out.push({ t:x.name+' واخد '+Math.round(x.spent/spent*100)+'% من مصروف البيت', d:'اتصرف فيه '+EG(x.spent)+' من إجمالي '+EG(spent)+'. لو قلّلت ١٠٪ منه توفر '+EG(x.spent*0.1)+'.', c:'warn' });
+    });
+
+    var left = cycleDaysLeft(mk), elapsed = cycleDayCount(mk) - left;
+    if (spent > 0 && b > 0 && elapsed > 0){
+      var pace = spent / elapsed, rest = (b - spent) / Math.max(1, left);
+      if (pace > rest * 1.15){
+        out.push({ t:'معدل صرفك أسرع من الميزانية', d:'بتصرف '+EG(pace)+' في اليوم، والمتبقي يكفي '+EG(rest)+' في اليوم لباقي الدورة. لو مشدّدتش هتخلص قبل نهايتها.', c:'warn' });
+      }
+    }
+
+    var goal = savingsTarget(), saved = envPaid('savings', mk);
+    if (goal > 0 && saved < goal){
+      out.push({ t:'التحويش الشهري لسه ناقص', d:'حوّشت '+EG(saved)+' من '+EG(goal)+' — فاضل '+EG(goal-saved)+' تكملهم قبل نهاية الدورة.', c:'info' });
+    }
+    if (!out.length){
+      out.push({ t:'مفيش حاجة محتاجة تقليل دلوقتي', d:'الصرف ماشي جوه الميزانية، وكل بند في حدوده. كمّل كده.', c:'info' });
+    }
+    return out;
+  }
+
+  function adviceCard(mk){
+    var list = advice(mk);
+    return '<div class="sec"><h2>نصيحة الشهر</h2><span class="small muted">بالأرقام</span></div>'+
+      '<div class="card">'+list.slice(0,4).map(function(a){
+        return '<div class="item" style="align-items:flex-start">'+
+          '<div class="grow"><div class="t" style="font-weight:700;font-size:14px">'+esc(a.t)+'</div>'+
+          '<div class="d" style="line-height:1.7">'+esc(a.d)+'</div></div></div>';
+      }).join('')+'</div>';
+  }
+
   function screenReports(){
     var mk = repMonth || curCycle();
     var b = momAvail(), spent = momPaid(mk), expd = expectedIn(mk);
@@ -1867,7 +1918,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           field('s-area','المنطقة','text',s.area,'')+
         '</div>'+
         '<div class="two">'+field('s-fam','عدد أفراد البيت','number',s.familySize,'')+field('s-income','الدخل الشهري','number',s.income,'')+'</div>'+
-        '<div class="two">'+field('s-budget','ميزانية البيت','number',s.budget,'')+field('s-savings','هدف الادخار','number',s.savingsTarget,'')+'</div>'+
+        '<div class="two">'+field('s-budget','ميزانية البيت','number',s.budget,'')+field('s-savings','هدف التحويش الشهري','number',s.savingsTarget,'')+'</div>'+
         '<div class="field"><label>بداية الشهر (دورة الميزانية)</label>'+
           '<select class="input" id="s-cycle">'+dayOptions(s.cycleStart||1)+'</select>'+
           '<div class="hint">لو مرتبك بييجي يوم 25، خليها 25 — كل الحسابات والأظرف والتقارير هتبدأ من اليوم ده.</div>'+
@@ -2051,11 +2102,13 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           '<div class="a num">'+EG(x.amount)+'</div></div>';
       }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش التزامات قادمة في الدورة دي.</p></div></div>')+
 
-      '<div class="sec"><h2>هدف الادخار</h2></div>'+
-      '<div class="card"><div class="between"><span class="small muted">الهدف الشهري</span><b class="num">'+EG(goal)+'</b></div>'+
-        '<div class="between" style="margin-top:6px"><span class="small muted">اللي اتدخر في الدورة</span><span class="num">'+EG(saved)+'</span></div>'+
+      '<div class="sec"><h2>التحويش</h2></div>'+
+      '<div class="card"><div class="between"><span class="small muted">هدف التحويش الشهري</span><b class="num">'+EG(goal)+'</b></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">اللي اتحوّش في الدورة</span><span class="num">'+EG(saved)+'</span></div>'+
         '<div class="mini"><i style="width:'+clamp(pct(saved, goal||1),0,100)+'%"></i></div>'+
         '<div class="tiny muted" style="margin-top:6px">'+(goal>0 ? Math.round(pct(saved, goal))+'% من الهدف' : 'مفيش هدف محدد — تحدده من الإعدادات')+'</div></div>'+
+      bigGoalCard()+
+      ratesCard()+
 
       '<div class="sec"><h2>التوزيع</h2><span class="small muted">'+(ffMom ? 'الدخل − ماما − المستحق − مصاريفك (الثابتة جوه ماما)' : 'الدخل − ماما − الثابتة − المستحق − مصاريفك')+'</span></div>'+
       '<div class="card">'+
@@ -2153,6 +2206,127 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     toast('مصروف ماما: '+EG(b));
   }
 
+  /* ---------- الدولار والذهب (أسعار أونلاين بمصدر وتاريخ) ---------- */
+  var RATES_KEY = 'tadbira.rates';
+  function ratesCache(){ try { return JSON.parse(localStorage.getItem(RATES_KEY) || 'null'); } catch(e){ return null; } }
+  function ratesSave(o){ try { localStorage.setItem(RATES_KEY, JSON.stringify(o)); } catch(e){} }
+
+  function fetchRates(){
+    var fx = fetch('https://open.er-api.com/v6/latest/USD', { cache:'no-store' }).then(function(r){ return r.json(); });
+    var au = fetch('https://api.gold-api.com/price/XAU', { cache:'no-store' }).then(function(r){ return r.json(); });
+    return Promise.all([fx, au]).then(function(res){
+      var f = res[0], g = res[1];
+      var usd = f && f.rates && f.rates.EGP ? Number(f.rates.EGP) : 0;
+      var oz = g && g.price ? Number(g.price) : 0;
+      if (!usd || !oz) throw new Error('bad');
+      var gram24 = oz / 31.1035;
+      var gram21 = gram24 * (21/24) * usd;
+      var prev = ratesCache();
+      var now = new Date().toISOString();
+      var out = {
+        usd: { v: Math.round(usd*100)/100, at: (f.time_last_update_utc ? new Date(f.time_last_update_utc).toISOString() : now), src:'open.er-api.com' },
+        gold: { v: Math.round(gram21), at: (g.updatedAt || now), src:'api.gold-api.com + سعر الدولار', spotOz: Math.round(oz) },
+        prev: prev ? { usd: prev.usd && prev.usd.v, gold: prev.gold && prev.gold.v } : null,
+        savedAt: now
+      };
+      ratesSave(out);
+      return out;
+    });
+  }
+
+  function ratesCard(){
+    var c = ratesCache();
+    var line = function(label, cur, prev, unit){
+      if (!cur) return '';
+      var diff = (prev != null && cur.v != null) ? (cur.v - prev) : null;
+      var arrow = diff == null ? '' : (diff > 0 ? '▲ +'+fmt(Math.abs(diff)) : (diff < 0 ? '▼ −'+fmt(Math.abs(diff)) : 'ثابت'));
+      return '<div class="between" style="margin-top:6px"><span class="small muted">'+label+'</span>'+
+        '<b class="num">'+fmt(cur.v)+' '+unit+'</b></div>'+
+        '<div class="tiny muted" style="margin-top:2px">'+(arrow ? arrow+' عن آخر قراءة · ' : '')+'المصدر: '+esc(cur.src)+' · '+esc(dmy(cur.at.slice(0,10)))+'</div>';
+    };
+    return '<div class="sec"><h2>الدولار والذهب</h2><button class="link" data-act="rates">تحديث</button></div>'+
+      '<div class="card">'+
+        (c
+          ? line('سعر الدولار النهاردة','usd' in c ? c.usd : null, c.prev && c.prev.usd, 'ج.م')+
+            line('جرام الذهب عيار ٢١','gold' in c ? c.gold : null, c.prev && c.prev.gold, 'ج.م')+
+            '<div class="tiny muted" style="margin-top:8px;line-height:1.7">الذهب محسوب من السعر العالمي للأونصة × سعر الدولار، يعني تقديري — سعر الصاغة المحلي بيزيد عنه شوية.</div>'+
+            '<div class="tiny muted" style="margin-top:6px">آخر تحديث محفوظ: '+esc(dmy((c.savedAt||'').slice(0,10)))+' '+esc(((c.savedAt||'').slice(11,16)))+'</div>'
+          : '<div class="empty" style="padding:8px 0"><div class="em">🪙</div><p>لسه مفيش قراءة. دوس «تحديث» وهات سعر النهاردة.</p></div>')+
+      '</div>';
+  }
+
+  function openRates(){
+    var c = ratesCache();
+    openSheet('الدولار والذهب', 
+      (c ? '<div class="note info">آخر قراءة محفوظة: '+esc(dmy((c.savedAt||'').slice(0,10)))+' — هنجيب الجديد دلوقتي.</div>' : '<div class="note info">هنجيب سعر الدولار وسعر جرام الذهب من مصدرين أونلاين.</div>')+
+      '<div id="rates-state" class="small center" style="margin-top:12px">بنحدّث…</div>',
+      '<button class="btn primary block" data-act="rates">تحديث دلوقتي</button>');
+    fetchRates().then(function(){
+      closeSheet(); render();
+      toast('الأسعار اتحدّثت');
+    }).catch(function(){
+      var st = document.getElementById('rates-state');
+      if (st) st.textContent = 'مش قادرين نجيب الأسعار دلوقتي — لو فيه قراءة قديمة محفوظة هتفضل معروضة بتاريخها.';
+    });
+  }
+
+  function bigGoalCard(){
+    var g = bigGoal(), saved = bigSaved();
+    var left = Math.max(0, num(g.amount) - saved);
+    var days = g.date ? daysBetween(todayISO(), g.date) : null;
+    var p = num(g.amount) > 0 ? Math.round(pct(saved, num(g.amount))) : 0;
+    return '<div class="sec"><h2>تحويشة العمر</h2>'+
+        '<button class="link" data-act="biggoal">'+(num(g.amount)>0 ? 'تعديل' : 'حدّد الهدف')+'</button></div>'+
+      '<div class="card">'+
+        (num(g.amount) > 0
+          ? '<div class="between"><span class="small muted">الهدف</span><b class="num" style="font-size:19px">'+EG(num(g.amount))+'</b></div>'+
+            '<div class="between" style="margin-top:6px"><span class="small muted">اتحوّش لحد دلوقتي</span><span class="num">'+EG(saved)+'</span></div>'+
+            '<div class="mini"><i style="width:'+clamp(p,0,100)+'%"></i></div>'+
+            '<div class="between" style="margin-top:8px"><span class="tiny muted">'+p+'% خلصت'+(g.date ? ' · باقي '+Math.max(0,days)+' يوم' : '')+'</span>'+
+              '<span class="tiny muted">فاضل <b class="num">'+EG(left)+'</b></span></div>'
+          : '<div class="empty" style="padding:8px 0"><div class="em">🐖</div><p>حدّد مبلغ وتاريخ لتحويشة العمر، وكل مبلغ بتحوّشه بيتحسب فيها.</p></div>')+
+        '<div class="two" style="margin-top:10px">'+
+          '<button class="btn primary" data-act="bigadd">'+icon('coin','sm')+' حوّش للهدف</button>'+
+          '<button class="btn ghost" data-act="biggoal">'+icon('edit','sm')+' '+(num(g.amount)>0?'تعديل':'حدّد')+'</button>'+
+        '</div>'+
+      '</div>';
+  }
+
+  function openBigGoal(){
+    var g = bigGoal();
+    var body = '<div class="field"><label>مبلغ تحويشة العمر</label>'+
+        '<input class="input num" id="bg-amt" inputmode="decimal" value="'+esc(num(g.amount)||'')+'" placeholder="0"></div>'+
+      '<div class="field"><label>وصلها امتى؟ (اختياري)</label><input class="input" id="bg-date" type="date" value="'+esc(g.date||'')+'"></div>'+
+      '<div class="note info">دي حاجة كبيرة وبعيدة — مش هدف الشهر. تحويش الشهر ليه هدفه لوحده.</div>';
+    openSheet('تحويشة العمر', body, '<button class="btn primary block" data-act="savebiggoal">'+icon('check','sm')+' حفظ</button>');
+  }
+
+  function openBigAdd(){
+    var g = bigGoal();
+    var body = '<div class="field"><label>المبلغ اللي هتحوّشه</label>'+
+        '<input class="input num" id="ba-amt" inputmode="decimal" value="" placeholder="0"></div>'+
+      '<div class="note info">المبلغ ده بيتسجل مصروف في «ظرف التحويش» وبيزيد في تحويشة العمر بنفس القيمة.</div>';
+    openSheet('حوّش لتحويشة العمر', body, '<button class="btn primary block" data-act="savebigadd">'+icon('check','sm')+' حوّش</button>');
+  }
+
+  function saveBigGoal(){
+    var a = num((document.getElementById('bg-amt')||{}).value);
+    var d = (document.getElementById('bg-date')||{}).value || '';
+    S.setup.bigGoal = { amount:a, date:d };
+    S.stamps.setup = Date.now();
+    persist(); closeSheet(); render(); queueSync();
+    toast(a>0 ? 'الهدف اتحدد: '+EG(a) : 'الهدف اتشال');
+  }
+
+  function saveBigAdd(){
+    var a = num((document.getElementById('ba-amt')||{}).value);
+    if (a <= 0){ toast('اكتب المبلغ الأول'); return; }
+    S.bigSaved = num(S.bigSaved) + a;
+    S.expenses.push({ id: uid('e'), amount:a, env:'savings', note:'تحويشة العمر', date: todayISO(), status:'paid', kidId:'', cat:'', created: Date.now(), upd: Date.now() });
+    persist(); closeSheet(); render(); queueSync();
+    toast('اتحوّش '+EG(a)+' لتحويشة العمر');
+  }
+
   function screenDadMine(){
     var mk = curCycle(), al = dadRestNow(), sp = dadSpent(mk);
     var list = dadExp(mk).sort(function(a,b){ return a.date===b.date ? (b.created||0)-(a.created||0) : b.date.localeCompare(a.date); });
@@ -2191,6 +2365,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div class="mini"><i class="'+(sp>al?'over':(pct(sp,al)>=80?'warn':''))+'" style="width:'+clamp(pct(sp,al),0,100)+'%"></i></div>'+
         '<div class="tiny muted" style="margin-top:8px">'+Math.round(pct(sp,al))+'% من اللي خصصته · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+'</div>'+
       '</div>'+
+      adviceCard(mk)+
       '<div class="sec"><h2>رايح فين</h2><span class="small muted num">'+perEnv.length+' باب</span></div>'+
       (perEnv.length ? '<div class="card">'+perEnv.map(function(x){
         return '<div class="barline"><div class="nm">'+esc(x.name)+'</div><div class="tr"><i style="width:'+clamp(pct(x.spent, sp || 1),0,100)+'%"></i></div>'+
@@ -2873,6 +3048,11 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
       case 'newexpense': openExpense(null); break;
       case 'newinvoice': closeSheet(true); setTimeout(openInvoice, 260); break;
+      case 'biggoal': openBigGoal(); break;
+      case 'rates': openRates(); break;
+      case 'savebiggoal': saveBigGoal(); break;
+      case 'bigadd': openBigAdd(); break;
+      case 'savebigadd': saveBigAdd(); break;
       case 'invpick': var f0 = document.getElementById('inv-file'); if (f0) f0.click(); break;
       case 'editexpense': openExpense(val); break;
       case 'saveexpense': saveExpense(); break;
