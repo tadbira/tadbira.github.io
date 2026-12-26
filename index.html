@@ -1671,41 +1671,51 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
   function dadName(){ return (S.setup && S.setup.dadName) || 'بابا'; }
 
   function screenDadHome(){
-    var mk = curCycle(), b = budget(), sp = paidIn(mk), rest = b - sp;
-    var left = cycleDaysLeft(mk), perDay = left > 0 ? Math.round(Math.max(0, rest)/left) : 0;
-    var all = expIn(mk).filter(function(e){ return e.status !== 'expected'; });
+    var mk = curCycle();
+    var inc = income(), b = budget(), fixed = fixedFor(mk), fixedTot = sum(fixed, function(x){ return x.amount; });
+    var myEnv = dadAlloc(), free = inc - b - fixedTot - myEnv;
+    var spMom = paidIn(mk), mySpent = dadSpent(mk), myRest = myEnv - mySpent;
     var envSpend = ENV.map(function(en){ return { key:en.key, name:en.name, alloc:envAlloc(en.key), spent:envPaid(en.key, mk) }; })
       .filter(function(x){ return x.key !== 'dad' && (x.alloc > 0 || x.spent > 0); })
       .sort(function(a,b2){ return b2.spent - a.spent; });
-    var top = envSpend[0];
-    var todaySpent = sum(S.expenses.filter(function(e){ return e.date === todayISO() && e.status !== 'expected'; }), function(e){ return e.amount; });
-    var myRest = dadAlloc() - dadSpent(mk);
-    var fixed = fixedFor(mk), fixedTot = sum(fixed, function(x){ return x.amount; });
-    var p = pct(sp, b);
+    var p = pct(spMom, b);
+
+    var row = function(label, val, act, hint){
+      return '<div class="item"'+(act ? ' data-act="'+act+'" data-val="'+(hint||'')+'"' : '')+'>'+
+        '<div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(label)+'</div>'+
+        (act ? '<div class="d">دوس تعدّل</div>' : '')+'</div>'+
+        '<div class="a num">'+EG(val)+'</div></div>';
+    };
 
     return ''+
       '<div class="top"><div class="grow"><div class="hello">أهلاً يا '+esc(dadName())+'</div>'+
-        '<h1>مصروف ماما</h1><div class="sub">انت اللي بتخصص المبلغ، وهي بتسجل الصرف — وانت شايف رايح فين</div></div></div>'+
-      '<div class="hero"><div class="lbl">فاضل من اللي خصصته لماما</div>'+
-        '<div class="big num">'+fmt(rest)+'<span>ج.م</span></div>'+
-        '<div class="split"><span>حددت <b class="num">'+EG(b)+'</b></span><span>اتصرف <b class="num">'+EG(sp)+'</b></span></div>'+
-        '<div class="mini" style="background:rgba(255,255,255,.28);margin-top:14px"><i style="width:'+clamp(p,0,100)+'%;background:#fff"></i></div>'+
+        '<h1>مركز الفلوس</h1><div class="sub">انت اللي بتدخل الدخل وتخصص منه — وماما بتسجل الصرف</div></div></div>'+
+
+      '<div class="hero"><div class="lbl">دخلك الشهري</div>'+
+        '<div class="big num">'+fmt(inc)+'<span>ج.م</span></div>'+
+        '<div class="split"><span>ماما <b class="num">'+fmt(b)+'</b></span>'+
+          '<span>ثابتة <b class="num">'+fmt(fixedTot)+'</b></span>'+
+          '<span>ظرفك <b class="num">'+fmt(myEnv)+'</b></span></div>'+
         '<div class="foot"><span>'+cycleLabel(mk)+'</span><span class="num">يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+'</span></div>'+
       '</div>'+
-      (b <= 0 ? '<div class="note warn" style="margin-top:12px">لسه مخصصتش مبلغ لماما. حدده عشان تعرف تصرف في حدود كام.</div>' : '')+
-      '<div class="two" style="margin-top:12px">'+
-        '<div class="stat orange"><div class="k">'+icon('coin','sm')+' مصروف النهاردة</div><div class="v num">'+fmt(todaySpent)+'</div><div class="h">ج.م · البيت كله</div></div>'+
-        '<div class="stat green"><div class="k">'+icon('cal','sm')+' فاضل لكل يوم</div><div class="v num">'+fmt(perDay)+'</div>'+
-          '<div class="h">'+fmt(Math.max(0,rest))+' ÷ '+left+' يوم فاضل</div></div>'+
+      '<button class="btn primary block" style="margin-top:12px" data-act="openincome">'+icon('coin','sm')+' '+(inc > 0 ? 'عدّل الدخل الشهري' : 'حدّد الدخل الشهري')+'</button>'+
+
+      '<div class="sec"><h2>التوزيع</h2><span class="small muted">الدخل − ماما − الثابتة − ظرفك</span></div>'+
+      '<div class="card">'+
+        row('مصروف ماما', b, 'openbudget')+
+        row('بنود ثابتة', fixedTot, 'openfixed', '')+
+        row('ظرفك الشخصي', myEnv, 'openenv', 'dad')+
+        '<div class="between" style="padding-top:10px"><span class="small muted">الفاضي من دخلك</span>'+
+          '<b class="num" style="'+(free < 0 ? 'color:var(--danger)' : 'color:var(--emerald-d)')+'">'+EG(free)+'</b></div>'+
       '</div>'+
-      '<button class="btn primary block" style="margin-top:14px" data-act="openbudget">'+icon('wallet','sm')+' '+(b > 0 ? 'عدّل مصروف ماما' : 'حدد مصروف ماما')+'</button>'+
-      '<button class="btn ghost block" style="margin-top:8px" data-act="tab" data-val="dreports">'+icon('chart','sm')+' شوف رايح فين</button>'+
-      '<div class="sec"><h2>رايح فين</h2><span class="small muted num">'+EG(sp)+'</span></div>'+
-      (envSpend.length ? '<div class="card">'+envSpend.map(function(x){
-        return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(x.name)+'</div>'+
-          '<div class="d">من '+EG(x.alloc)+' · '+Math.round(pct(x.spent, x.alloc || x.spent))+'%'+(x.spent > x.alloc && x.alloc > 0 ? ' · اتعدى' : '')+'</div></div>'+
-          '<div class="a num">'+EG(x.spent)+'</div></div>';
-      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📊</div><p>لسه مفيش صرف متسجل في الدورة دي.</p></div></div>')+
+      (inc <= 0 ? '<div class="note warn" style="margin-top:12px">لسه مدخلتش دخلك الشهري. ابدأ بيه عشان تعرف تخصص كام.</div>' : '')+
+      (inc > 0 && free < 0 ? '<div class="note warn" style="margin-top:12px">توزيعك أكبر من دخلك بـ <b class="num">'+EG(-free)+'</b>. قلل من ماما أو الثابتة أو ظرفك.</div>' : '')+
+
+      '<div class="two" style="margin-top:12px">'+
+        '<div class="stat orange"><div class="k">'+icon('cart','sm')+' اتصرف من مصروف ماما</div><div class="v num">'+fmt(spMom)+'</div><div class="h">من '+fmt(b)+' · '+Math.round(p)+'%</div></div>'+
+        '<div class="stat green"><div class="k">'+icon('wallet','sm')+' صرفك الشخصي</div><div class="v num">'+fmt(mySpent)+'</div><div class="h">فاضل '+fmt(myRest)+' من '+fmt(myEnv)+'</div></div>'+
+      '</div>'+
+
       '<div class="sec"><h2>بنود ثابتة كل شهر</h2><button class="link" data-act="openfixed" data-val="">'+icon('plus','sm')+' ضيف بند</button></div>'+
       (fixed.length
         ? '<div class="card">'+fixed.map(function(x){
@@ -1716,14 +1726,42 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
           }).join('')+
           '<div class="between" style="padding-top:10px"><span class="small muted">إجمالي الثابت في الشهر</span><b class="num">'+EG(fixedTot)+'</b></div></div>'
         : '<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة. ضيف القسط والبنزين والنت مرة واحدة وهيتكرروا لوحدهم كل شهر.</p></div></div>')+
-      '<div class="note info" style="margin-top:10px">الثابت بيتحسب عليك انت لوحدك — مش بيتخصم من مصروف ماما.</div>'+
-      '<div class="card" style="margin-top:12px;background:#F7FCF9;border:1.5px dashed var(--emerald-mid);box-shadow:none">'+
+      '<div class="note info" style="margin-top:10px">الثابت عليك انت لوحدك — مش بيتخصم من مصروف ماما.</div>'+
+
+      '<div class="sec"><h2>رايح فين (مصروف ماما)</h2><span class="small muted num">'+EG(spMom)+'</span></div>'+
+      (envSpend.length ? '<div class="card">'+envSpend.map(function(x){
+        return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(x.name)+'</div>'+
+          '<div class="d">من '+EG(x.alloc)+' · '+Math.round(pct(x.spent, x.alloc || x.spent))+'%'+(x.spent > x.alloc && x.alloc > 0 ? ' · اتعدى' : '')+'</div></div>'+
+          '<div class="a num">'+EG(x.spent)+'</div></div>';
+      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📊</div><p>لسه مفيش صرف متسجل في الدورة دي.</p></div></div>')+
+
+      '<div class="sec"><h2>صرفك انت</h2></div>'+
+      '<div class="card" style="background:#F7FCF9;border:1.5px dashed var(--emerald-mid);box-shadow:none">'+
         '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('wallet','sm')+'</div>'+
-          '<div class="grow"><div style="font-weight:800;font-size:14px">مصروفك الشخصي</div>'+
-          '<div class="small muted">فاضل '+EG(myRest)+' من '+EG(dadAlloc())+'</div></div></div>'+
-        '<button class="btn ghost block" style="margin-top:10px" data-act="tab" data-val="dmine">'+icon('wallet','sm')+' مصاريفي الشخصية</button>'+
+          '<div class="grow"><div style="font-weight:800;font-size:14px">ظرفك الشخصي</div>'+
+          '<div class="small muted">فاضل '+EG(myRest)+' من '+EG(myEnv)+' · صرفت '+EG(mySpent)+'</div></div></div>'+
+        '<div class="two" style="margin-top:10px">'+
+          '<button class="btn ghost" data-act="tab" data-val="dmine">'+icon('wallet','sm')+' مصاريفي</button>'+
+          '<button class="btn ghost" data-act="tab" data-val="dreports">'+icon('chart','sm')+' تقاريري</button>'+
+        '</div>'+
       '</div>'+
       '<div style="height:16px"></div>';
+  }
+
+  function openIncome(){
+    var body = '<div class="field"><label>دخلك الشهري</label>'+
+        '<input class="input num" id="inc-amt" inputmode="decimal" value="'+esc(income())+'">'+
+        '<div class="hint">كل اللي بيدخل البيت في الشهر: مرتبك، أي دخل تاني.</div></div>'+
+      '<div class="note info">من الرقم ده بتخصص: مصروف ماما + البنود الثابتة + ظرفك الشخصي، والفاضي بيظهرلك في التوزيع.</div>';
+    openSheet('الدخل الشهري', body, '<button class="btn primary block" data-act="saveincome">'+icon('check','sm')+' حفظ</button>');
+  }
+  function saveIncome(){
+    var v = num(($('#inc-amt')||{}).value);
+    if (v <= 0){ toast('اكتب مبلغ صحيح'); return; }
+    S.setup.income = v;
+    S.stamps.setup = Date.now();
+    persist(); closeSheet(); render(); queueSync();
+    toast('دخلك الشهري: '+EG(v));
   }
 
   function openBudget(){
@@ -1772,6 +1810,10 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
       .filter(function(x){ return x.key !== 'dad' && (x.spent > 0 || x.alloc > 0); })
       .sort(function(a,b2){ return b2.spent - a.spent; });
     var fixed = fixedFor(mk), fixedTot = sum(fixed, function(x){ return x.amount; });
+    var myList = dadExp(mk), myCats = dadCats(myList), mySpent = sum(myList, function(x){ return x.amount; });
+    var myOrder = Object.keys(myCats).sort(function(a,b2){ return myCats[b2]-myCats[a]; });
+    var myPast = [], mc = mk;
+    for (var k=0;k<5;k++){ mc = prevCycle(mc); myPast.push({ mk:mc, total: dadSpent(mc) }); }
     var past = [], c = mk;
     for (var i=0;i<5;i++){ c = prevCycle(c); past.push({ mk:c, total: paidIn(c) }); }
     return ''+
@@ -1794,6 +1836,17 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
           '<div class="d">يوم '+parseISO(x.date).getDate()+'</div></div>'+
           '<div class="a num">'+EG(x.amount)+'</div></div>';
       }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة متسجلة.</p></div></div>')+
+      '<div class="sec"><h2>صرفك الشخصي</h2><span class="small muted num">'+EG(mySpent)+' من '+EG(dadAlloc())+'</span></div>'+
+      (myOrder.length ? '<div class="card">'+myOrder.map(function(k){
+        return '<div class="barline"><div class="nm">'+esc(k)+'</div><div class="tr"><i style="width:'+clamp(pct(myCats[k], mySpent || 1),0,100)+'%"></i></div>'+
+          '<div class="vl num">'+fmt(myCats[k])+'</div></div>';
+      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">💼</div><p>مفيش صرف شخصي متسجل في الدورة دي.</p></div></div>')+
+      '<div class="card">'+myPast.map(function(x){
+        var over = x.total > dadAlloc();
+        return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+cycleLabel(x.mk)+'</div>'+
+          '<div class="d">من '+EG(dadAlloc())+'</div></div>'+
+          '<div class="a num" style="'+(over?'color:var(--danger)':'')+'">'+EG(x.total)+'</div></div>';
+      }).join('')+'</div>'+
       '<div class="sec"><h2>الدورات اللي فاتت</h2></div>'+
       '<div class="card">'+past.map(function(x){
         var over = x.total > al;
@@ -2209,6 +2262,8 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
         break;
       case 'mode': setMode(val); break;
       case 'openbudget': openBudget(); break;
+      case 'openincome': openIncome(); break;
+      case 'saveincome': saveIncome(); break;
       case 'openfixed': openFixed(val); break;
       case 'savefixed': saveFixed(val); break;
       case 'delfixed':
