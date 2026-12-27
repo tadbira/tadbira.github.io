@@ -668,6 +668,24 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   }
   function icon(id, cls){ return '<svg class="ic '+(cls||'')+'" aria-hidden="true"><use href="#i-'+id+'"/></svg>'; }
 
+  /* ---------- هوية + إصدار بنية البيانات (قبل التشفير والدمج) ---------- */
+  var SCHEMA_VERSION = 2;
+  var ULID_AB = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function ulid(){
+    var t = Date.now(), out = '';
+    for (var i=9;i>=0;i--){ out = ULID_AB.charAt(t % 32) + out; t = Math.floor(t / 32); }
+    var rnd = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(rnd);
+    for (var j=0;j<16;j++) out += ULID_AB.charAt(rnd[j] % 32);
+    return out;
+  }
+  function backupRaw(raw, fromVer){
+    try {
+      var key = 'tadbira.backup.v' + (fromVer || 1);
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(raw));
+      return key;
+    } catch(e){ return null; }
+  }
   /* ---------------- data layer (swap ADAPTER for sync later) ---------------- */
   var memFallback = null;
   var ADAPTER = {
@@ -709,24 +727,6 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var ok = ADAPTER.write(S);
     if (!ok) toast('مش قادرين نحفظ على الجهاز. جرّبي تفتحي التطبيق من المتصفح تاني.');
     if (ok && !syncing) queueSync();
-  }
-  /* ---------- هوية + إصدار بنية البيانات (قبل التشفير والدمج) ---------- */
-  var SCHEMA_VERSION = 2;
-  var ULID_AB = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-  function ulid(){
-    var t = Date.now(), out = '';
-    for (var i=9;i>=0;i--){ out = ULID_AB.charAt(t % 32) + out; t = Math.floor(t / 32); }
-    var rnd = new Uint8Array(16);
-    (window.crypto || window.msCrypto).getRandomValues(rnd);
-    for (var j=0;j<16;j++) out += ULID_AB.charAt(rnd[j] % 32);
-    return out;
-  }
-  function backupRaw(raw, fromVer){
-    try {
-      var key = 'tadbira.backup.v' + (fromVer || 1);
-      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(raw));
-      return key;
-    } catch(e){ return null; }
   }
   function load(){
     var raw = ADAPTER.read();
