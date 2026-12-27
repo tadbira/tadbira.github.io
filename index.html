@@ -2008,6 +2008,105 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       (items.length ? '<div class="card" style="margin-top:10px">'+items.map(row).join('')+'</div>' : ''));
   }
 
+  /* ---------- الأساسيات: قائمة واحدة مجمّعة من كل المصادر ---------- */
+  var ESS = [
+    { g:'بقالة', items:[
+      { n:'أرز', net:'الأرز المعبأ' },
+      { n:'أرز بسمتي', net:'أرز بسمتي' },
+      { n:'سكر', net:'السكر المعبأ' },
+      { n:'سمنة', net:'سمنة' },
+      { n:'زيت زجاجة', net:'زيت عباد الشمس (أصناف متنوعة)', show:'زيت عباد الشمس' },
+      { n:'فول', net:'الفول المعبأ' }
+    ]},
+    { g:'بروتين', items:[
+      { n:'بيض', p:'بيض ابيض', alt:{ net:'البيض' } },
+      { n:'فراخ بيضاء', p:'اللحم الابيض' },
+      { n:'لحمة', m:'اللحم الكندوز' }
+    ]},
+    { g:'خضار أساسية', items:[
+      { n:'طماطم', w:'طماطم' }, { n:'بطاطس', w:'بطاطس' }, { n:'بصل أحمر', w:'بصل أحمر' },
+      { n:'خيار', w:'خيار بلدى' }, { n:'كوسة', w:'كوسة' }, { n:'جزر', w:'جزر بدون عروش' }
+    ]},
+    { g:'فاكهة موسمية', items:[
+      { n:'برتقال', w:'برتقال بلدى' }, { n:'موز', w:'موز بلدى' }, { n:'تفاح', w:'تفاح جولدن' },
+      { n:'بلح', w:'بلح زغلول' }, { n:'عنب', w:'عنب رومى احمر' }
+    ]}
+  ];
+  function essFind(kind, name){
+    if (kind === 'net'){
+      var arr = (NET.data && Array.isArray(NET.data.items)) ? NET.data.items : null;
+      if (!arr) return null;
+      return arr.filter(function(x){ return x && x.name === name; })[0] || false;
+    }
+    if (kind === 'w'){
+      var ws = (NET.data && Array.isArray(NET.data.wholesale_items)) ? NET.data.wholesale_items : null;
+      if (!ws) return null;
+      return ws.filter(function(x){ return x && x.name === name; })[0] || false;
+    }
+    var slot = MORE[kind === 'p' ? 'poultry' : 'meat'];
+    if (!slot.data) return null;
+    return (slot.data.items || []).filter(function(x){ return x && x.name === name; })[0] || false;
+  }
+  function essSourceOf(found, kind){
+    if (kind === 'net'){
+      var s0 = ((NET.data && NET.data.sources) || []).filter(function(x){ return x && x.id === 'cabinet-retail'; })[0] || {};
+      return { name:'بوابة الأسعار', kind:'تجزئة', date: found.date || s0.date || '' };
+    }
+    if (kind === 'w'){
+      var sw = ((NET.data && NET.data.sources) || []).filter(function(x){ return x && x.id === 'obour-wholesale'; })[0] || {};
+      return { name:'سوق العبور', kind:'جملة', date: found.date || sw.date || '' };
+    }
+    var d = MORE[kind === 'p' ? 'poultry' : 'meat'].data || {};
+    return {
+      name: d.source || (kind === 'p' ? 'المرشد للدواجن' : 'بورصة لحوم مصر'),
+      kind: kind === 'p' ? 'تسليم مزرعة' : 'تجزئة',
+      date: d.bulletin_date || d.fetched_at || ''
+    };
+  }
+  function essPriceOf(found, kind){
+    var u = found.unit || '';
+    if (kind === 'net') return { p: fmt(found.avg), u: u };
+    if (typeof found.min === 'number' && typeof found.max === 'number') return { p: fmt(found.min)+'–'+fmt(found.max), u: u };
+    return { p: fmt(num(found.avg)), u: u };
+  }
+  function essRow(it){
+    var key = it.p ? 'p' : (it.m ? 'm' : (it.w ? 'w' : 'net'));
+    var label = it.show || it.n;
+    var found = essFind(key, it[key]);
+    if (found === null){
+      return '<div class="item"><div class="grow"><div class="t">'+esc(label)+'</div><div class="d">بنجيب السعر…</div></div><div class="a"><span class="pill">…</span></div></div>';
+    }
+    if (found === false){
+      return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(label)+'</div>'+
+        '<div class="d">مفيش سعر منشور للصنف ده في مصادرنا — مش بنكتب رقم تقديري مكانه</div></div>'+
+        '<div class="a"><span class="pill">مش متاح</span></div></div>';
+    }
+    var src = essSourceOf(found, key);
+    var pr = essPriceOf(found, key);
+    var alt = '';
+    if (it.alt){
+      var ak = it.alt.p ? 'p' : (it.alt.m ? 'm' : (it.alt.w ? 'w' : 'net'));
+      var af = essFind(ak, it.alt[ak]);
+      if (af){
+        var as = essSourceOf(af, ak), ap = essPriceOf(af, ak);
+        alt = '<div class="d faint">'+esc(as.name)+' ('+esc(as.kind)+'): <span dir="ltr" style="display:inline-block">'+ap.p+'</span> جنيه / '+esc(ap.u||'كيلو')+'</div>';
+      }
+    }
+    return '<div class="item"><div class="grow"><div class="t">'+esc(label)+' <span class="tag net">'+esc(src.kind)+'</span></div>'+
+      '<div class="d">'+esc(src.name)+' · '+esc(src.date ? fmtDay(String(src.date).slice(0,10)) : 'من غير تاريخ')+' · '+esc(pr.u)+'</div>'+alt+'</div>'+
+      '<div class="a num"><span dir="ltr" style="display:inline-block">'+pr.p+'</span><small>جنيه / '+esc(pr.u||'كيلو')+'</small></div></div>';
+  }
+  function essentialsSection(){
+    var html = '';
+    ESS.forEach(function(g){
+      html += '<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">'+esc(g.g)+'</div>';
+      g.items.forEach(function(it){ html += essRow(it); });
+    });
+    return '<div class="sec"><h2 style="font-size:15px">الأساسيات</h2></div>'+
+      '<div class="card">'+html+'</div>'+
+      '<div class="tiny faint" style="margin:6px 2px 0">كل صنف جنبه مصدره ونوع سعره وتاريخه. الصنف اللي مفيش له نشرة بيظهر «مش متاح» بدل أي رقم تقديري.</div>';
+  }
+
   function wholesaleMarketSection(){
     var all = NET.data && Array.isArray(NET.data.wholesale_items) ? NET.data.wholesale_items.filter(function(x){
       return x && x.date && x.source_id === 'obour-wholesale' && x.name && x.unit && typeof x.min === 'number' && typeof x.max === 'number';
@@ -2015,27 +2114,23 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     if (!all.length) return '';
     var sources = NET.data && Array.isArray(NET.data.sources) ? NET.data.sources : [];
     var src = sources.filter(function(x){ return x && x.id === 'obour-wholesale'; })[0] || {label:'سعر الجملة في سوق العبور',name:'سوق العبور',date:all[0].date,url:''};
-    var coreNames = ['طماطم','بطاطس','بصل أحمر','خيار بلدى','ليمون بلدى','برتقال بلدى','تفاح جولدن','موز بلدى'];
-    var core = coreNames.map(function(name){ return all.filter(function(x){ return x.name === name; })[0]; }).filter(Boolean);
-    var coreIds = core.map(function(x){ return x.id; });
-    var rest = all.filter(function(x){ return coreIds.indexOf(x.id) < 0; });
     var row = function(x){
       var pct = typeof x.change_pct === 'number' ? x.change_pct : null;
       var color = pct === null ? '' : (pct > 0 ? 'var(--danger)' : (pct < 0 ? 'var(--emerald-d)' : 'var(--muted)'));
       var change = pct === null ? '' : '<small title="التغير محسوب من منتصف النطاق مقارنة بالنشرة السابقة" style="color:'+color+'">'+(pct > 0 ? '▲ '+fmt(pct,0)+'%' : (pct < 0 ? '▼ '+fmt(Math.abs(pct),0)+'%' : 'ثابت'))+'</small>';
       return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+' <span class="tag net">جملة</span></div><div class="d">'+esc(src.label||'سعر الجملة في سوق العبور')+' · '+esc(x.unit)+' · '+esc(fmtDay(x.date))+'</div></div><div class="a num">'+fmt(x.min)+'–'+fmt(x.max)+'<small>جنيه / '+esc(x.unit)+'</small>'+change+'</div></div>';
     };
-    var zeros = rest.filter(function(x){ return x.min === 0 || x.max === 0; }).length;
+    var zeros = all.filter(function(x){ return x.min === 0 || x.max === 0; }).length;
     var zeroNote = zeros ? '<div class="tiny faint" style="margin:8px 0">في '+zeros+' صنفًا أحد طرفي النطاق فيها صفر كما ورد من المصدر؛ ده مش معناه إن الصنف مجاني.</div>' : '';
     var sourceHref = /^https?:\/\//i.test(String(src.url||'')) ? '<a href="'+esc(src.url)+'" target="_blank" rel="noopener" style="color:#2C4560">'+esc(src.name||'سوق العبور')+'</a>' : esc(src.name||'سوق العبور');
     var age = Date.parse(String(src.date||all[0].date).slice(0,10));
     var old = !isNaN(age) && ((Date.now()-age)/86400000)>2;
-    return '<div class="sec"><h2 style="font-size:15px">سعر الجملة في سوق العبور</h2></div>'+
-      '<div class="card" style="background:#EFF3F9;border-color:#D9E3F0"><div class="small" style="color:#3D5A7A;line-height:1.7">'+sourceHref+' · آخر نشرة '+esc(fmtDay(src.date||all[0].date))+' · '+all.length+' صنف</div>'+
+    var body = '<div class="card" style="background:#EFF3F9;border-color:#D9E3F0"><div class="small" style="color:#3D5A7A;line-height:1.7">'+sourceHref+' · آخر نشرة '+esc(fmtDay(src.date||all[0].date))+' · '+all.length+' صنف</div>'+
       (old ? '<div class="note warn" style="margin-top:8px">دي آخر نشرة متاحة بتاريخ '+esc(fmtDay(src.date||all[0].date))+'، مش أسعار النهاردة.</div>' : '')+
       '<div class="tiny faint" style="margin-top:6px">نطاقات جملة، مش أسعار تجزئة. التغير محسوب من منتصف النطاق مقارنة بالنشرة السابقة.</div></div>'+
-      (core.length ? '<div class="sec"><h2 style="font-size:15px">الأساسيات</h2></div><div class="card">'+core.map(row).join('')+'</div>' : '')+
-      (rest.length ? '<details class="card" style="margin-top:8px"><summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:var(--ink);padding:4px 0"><span>باقي أصناف الخضار والفاكهة والأسماك</span><span class="tiny muted">'+rest.length+' صنف</span></summary>'+zeroNote+'<div style="margin-top:8px">'+rest.map(row).join('')+'</div></details>' : '');
+      zeroNote+
+      '<div class="card" style="margin-top:8px">'+all.map(row).join('')+'</div>';
+    return drawer('mk-obour','كل أصناف سوق العبور', all.length+' صنف', body);
   }
 
   function screenMarket(){
@@ -2107,24 +2202,25 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div class="sub">'+(hasNet ? 'تقريبي من النت + اللي بتسجليه انت' : 'دفتر أسعارك انت')+'</div></div>'+
         '<button class="iconbtn" data-act="newprice" style="margin-top:8px">'+icon('plus')+'</button></div>'+
 
-      topCard+
-      wholesaleMarketSection()+
+      essentialsSection()+
       moreSection('poultry','فراخ وبيض')+
       moreSection('meat','لحوم ومفروم')+
+      wholesaleMarketSection()+
+      drawer('mk-net','أسعار من النت (تقريبي)', hasNet ? fmtDay(String(NET.data.updated_at||'').slice(0,10)) : 'مش متاحة', topCard)+
 
       '<button class="btn primary block" style="margin-top:12px" data-act="newprice">'+icon('plus','sm')+' سجلي سعر من السوق</button>'+
 
-      CATALOG.map(function(cat){
-        return '<div class="sec"><h2 style="font-size:15px">'+cat.cat+'</h2></div>'+
-          '<div class="card">'+rows(cat.cat)+'</div>';
-      }).join('')+
-
-      (extras.length ? '<div class="sec"><h2 style="font-size:15px">سلع تانية من النت</h2></div><div class="card">'+
-        extras.map(function(x){
-          return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+'</div>'+
-            '<div class="d">من النت · '+esc(x.unit||'')+' · '+esc(fmtDay(String(NET.data.updated_at||'').slice(0,10)))+'</div></div>'+
-            '<div class="a num">'+EGp(x.avg)+'<small>تقريبي</small></div></div>';
-        }).join('')+'</div>' : '')+
+      drawer('mk-book','دفتر أسعارك', st.count ? st.count+' سعر مسجل' : 'مفيش أسعار مسجلة',
+        CATALOG.map(function(cat){
+          return '<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">'+esc(cat.cat)+'</div>'+
+            '<div class="card">'+rows(cat.cat)+'</div>';
+        }).join('')+
+        (extras.length ? '<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">سلع تانية من النت</div><div class="card">'+
+          extras.map(function(x){
+            return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+'</div>'+
+              '<div class="d">من النت · '+esc(x.unit||'')+' · '+esc(fmtDay(String(NET.data.updated_at||'').slice(0,10)))+'</div></div>'+
+              '<div class="a num">'+EGp(x.avg)+'<small>تقريبي</small></div></div>';
+          }).join('')+'</div>' : ''))+
 
       '<div class="note info" style="margin-top:16px">الأسعار التقريبية بتتحدث من المصادر المكتوبة فوق، وكل سعر ليه تاريخ واضح. الأصناف اللي ملهاش سعر منشور بتظهر من غير رقم؛ مفيش سعر متقدّر.'+
         (st.count ? ' وعندك '+st.count+' سعر مسجل بإيدك.' : '')+'</div>';
