@@ -2679,6 +2679,127 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     return out;
   }
 
+  /* ---------- تشفير البيانات (AES-256-GCM + DEK + كود استعادة) ---------- */
+/* tadbira crypto — AES-256-GCM مع مفتاح بيانات (DEK) ومفتاح مشتق من الـPIN أو كود الاستعادة.
+   مستقل عن الواجهة: نفس الملف بيشتغل في المتصفح وفي Node (crypto.subtle). */
+
+var subtle = (window.crypto && window.crypto.subtle) || null;
+var KDF_ITER = 200000;
+var enc = new TextEncoder();
+var dec = new TextDecoder();
+
+function need(){
+  if (!subtle) throw new Error('WebCrypto مش متاح');
+  return subtle;
+}
+function rnd(n){
+  const a = new Uint8Array(n);
+  (window.crypto || window.msCrypto).getRandomValues(a);
+  return a;
+}
+function b64(buf){
+  var bytes = new Uint8Array(buf);
+  var s = '';
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return (typeof btoa === 'function' ? btoa(s) : '');
+}
+function unb64(str){
+  if (typeof atob === 'function'){
+    var p = atob(str);
+    var a = new Uint8Array(p.length);
+    for (let i = 0; i < p.length; i++) a[i] = p.charCodeAt(i);
+    return a;
+  }
+  throw new Error('base64');
+}
+
+/* ---------- مفاتيح ---------- */
+function newDEK(){
+  return rnd(32);
+}
+function newSalt(){
+  return b64(rnd(16));
+}
+async function deriveFromSecret(secret, saltB64, iterations = KDF_ITER){
+  var s = need();
+  var base = await s.importKey('raw', enc.encode(String(secret)), 'PBKDF2', false, ['deriveKey']);
+  return s.deriveKey(
+    { name: 'PBKDF2', salt: unb64(saltB64), iterations, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+  );
+}
+async function wrapDEK(dek, kek){
+  var s = need();
+  var iv = rnd(12);
+  var ct = await s.encrypt({ name: 'AES-GCM', iv }, kek, dek);
+  return { iv: b64(iv), ct: b64(ct) };
+}
+async function unwrapDEK(wrapped, kek){
+  var s = need();
+  var raw = await s.decrypt({ name: 'AES-GCM', iv: unb64(wrapped.iv) }, kek, unb64(wrapped.ct));
+  return new Uint8Array(raw);
+}
+
+/* ---------- كود الاستعادة (base32 بلا حروف ملتبسة) ---------- */
+var AB_REC = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';
+function newRecoveryKey(groups = 4, per = 6){
+  var bytes = rnd(groups * per);
+  var out = [];
+  for (var g = 0; g < groups; g++){
+    var part = '';
+    for (var i = 0; i < per; i++) part += AB_REC.charAt(bytes[g * per + i] % AB_REC.length);
+    out.push(part);
+  }
+  return out.join('-');
+}
+function normalizeRecovery(code){
+  return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+/* ---------- تشفير الحمولة ---------- */
+async function encryptPayload(dek, obj){
+  var s = need();
+  var iv = rnd(12);
+  var ct = await s.encrypt({ name: 'AES-GCM', iv }, await s.importKey('raw', dek, 'AES-GCM', false, ['encrypt']), enc.encode(JSON.stringify(obj)));
+  return { iv: b64(iv), ct: b64(ct) };
+}
+async function decryptPayload(dek, payload){
+  var s = need();
+  var raw = await s.decrypt({ name: 'AES-GCM', iv: unb64(payload.iv) }, await s.importKey('raw', dek, 'AES-GCM', false, ['decrypt']), unb64(payload.ct));
+  return JSON.parse(dec.decode(raw));
+}
+
+/* ---------- تهيئة التشفير: DEK + نسختين مشفرتين (PIN وكود استعادة) ---------- */
+async function initVault(pin, { schemaVersion = 2, familyId = '', deviceId = '' } = {}){
+  var dek = newDEK();
+  var pinSalt = newSalt();
+  var recSalt = newSalt();
+  var recoveryKey = newRecoveryKey();
+  var kekPin = await deriveFromSecret(pin, pinSalt);
+  var kekRec = await deriveFromSecret(normalizeRecovery(recoveryKey), recSalt);
+  var header = {
+    format: 'tadbira-vault', v: 1, schema_version: schemaVersion,
+    family_id: familyId, device_id: deviceId, created_at: Date.now(),
+    kdf: { alg: 'PBKDF2-SHA256', iterations: KDF_ITER },
+    pin: { salt: pinSalt, wrapped_dek: await wrapDEK(dek, kekPin) },
+    recovery: { salt: recSalt, wrapped_dek: await wrapDEK(dek, kekRec) }
+  };
+  return { dek, header, recoveryKey };
+}
+async function openWithPin(header, pin){
+  var kek = await deriveFromSecret(pin, header.pin.salt, header.kdf.iterations);
+  return unwrapDEK(header.pin.wrapped_dek, kek);
+}
+async function openWithRecovery(header, code){
+  var kek = await deriveFromSecret(normalizeRecovery(code), header.recovery.salt, header.kdf.iterations);
+  return unwrapDEK(header.recovery.wrapped_dek, kek);
+}
+async function rewrapForPin(header, dek, newPin){
+  var salt = newSalt();
+  var kek = await deriveFromSecret(newPin, salt, header.kdf.iterations);
+  var h = JSON.parse(JSON.stringify(header)); h.pin = { salt: salt, wrapped_dek: await wrapDEK(dek, kek) }; return h;
+}
+
   /* ---------- مركز الأمان ---------- */
   function securityCard(){
     var sec = S.security || { autoMin:0, onResume:true };
@@ -2698,7 +2819,12 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '<div class="between" style="margin-top:12px"><span class="small muted">اقفل عند الرجوع للتطبيق</span>'+
         '<button class="chip '+(sec.onResume!==false?'on':'')+'" data-act="seconresume">'+(sec.onResume!==false?'مفعّل':'مقفول')+'</button></div>'+
       '<div class="sec"><h2 style="font-size:14px">حماية البيانات</h2></div>'+
-      '<div class="between"><span class="small muted">تشفير البيانات على الجهاز</span><b class="small muted">مش متاح بعد</b></div>'+
+      '<div class="between"><span class="small muted">تشفير البيانات</span><b class="small">'+(S.vault ? 'مفعّل' : 'مقفول')+'</b></div>'+
+      '<div style="margin-top:8px">'+(S.vault
+        ? '<button class="btn ghost block" data-act="vachangepin">غيّر كود التشفير</button>'+
+          '<div class="tiny faint" style="margin-top:6px">كود الاستعادة اتعرّض مرة واحدة وقت التفعيل. لو ضاع الكود والـPIN، البيانات المشفرة مش هتتفتح — مفيش طريق تاني.</div>'
+        : '<button class="btn ghost block" data-act="vaactivate">فعّل التشفير (بيطلع كود استعادة مرة واحدة)</button>'+
+          '<div class="tiny faint" style="margin-top:6px">التشفير بيشتغل بمفتاح من كودك، وكود الاستعادة هو طريقك الوحيد لو نسيت الكود. لازم تكون حاطط كود أول.</div>')+'</div>'+
       '<div class="between" style="margin-top:6px"><span class="small muted">المزامنة</span><b class="small">'+(syncOn()?'مفعّلة':'مقفولة')+'</b></div>'+
       '<div class="between" style="margin-top:6px"><span class="small muted">النسخ الاحتياطي</span><button class="link" data-act="backup">نزّل نسخة</button></div>'+
       '<div class="tiny faint" style="margin-top:10px;line-height:1.7">سياسة الخصوصية: بياناتك محفوظة على جهازك، ومفيش أي رقم مالي بيتبعت لأي حد. لو المزامنة مفعّلة، نسخة بتتبعت لسيرفر Supabase بكود البيت، وتقدر تقفلها من درج المزامنة.</div>'+
@@ -4044,6 +4170,59 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       case 'secauto': S.security = S.security || {}; S.security.autoMin = num(val)||0; persist(); render(); toast(S.security.autoMin ? ('هيقفل بعد '+S.security.autoMin+' دقيقة') : 'القفل التلقائي مقفول'); break;
       case 'seconresume': S.security = S.security || {}; S.security.onResume = (S.security.onResume === false); persist(); render(); toast(S.security.onResume !== false ? 'هيقفل لما ترجع للتطبيق' : 'مش هيقفل لما ترجع'); break;
       case 'opencodes': openCodes(val || mode()); break;
+      case 'vaactivate': {
+        if (!hasCode(mode())){ toast('حط كود دخول الأول، والتشفير هيتقفل بكوده'); break; }
+        openSheet('تفعيل التشفير',
+          '<div class="field"><label>اكتب كودك الحالي</label>'+
+          '<input class="input num" id="va-pin" inputmode="numeric" maxlength="6" placeholder="٦ أرقام" style="direction:ltr;text-align:center;letter-spacing:8px"></div>'+
+          '<div class="note info">هيطلع لك كود استعادة مرة واحدة. من غيره، لو نسيت الكود، البيانات المشفرة مش هتتفتح.</div>',
+          '<button class="btn primary block" data-act="vado">فعّل</button>');
+        break;
+      }
+      case 'vado': {
+        var pin = ((document.getElementById('va-pin') || {}).value || '');
+        var c = codeOf(mode());
+        if (!/^[0-9]{6}$/.test(pin)){ toast('اكتب ٦ أرقام'); break; }
+        verifyPin(pin, c).then(function(ok){
+          if (!ok){ toast('الكود غلط'); return; }
+          initVault(pin, { schemaVersion: SCHEMA_VERSION, familyId: S.family_id, deviceId: S.device_id }).then(function(v){
+            S.vault = v.header;
+            persist();
+            openSheet('كود الاستعادة',
+              '<div class="note warn">ده كود الاستعادة — هيظهر مرة واحدة بس. صوّره أو انقله لمكان آمن بره الموبايل.</div>'+
+              '<div class="card" style="margin-top:10px;text-align:center;font-weight:800;letter-spacing:2px;direction:ltr;font-size:19px">'+esc(v.recoveryKey)+'</div>'+
+              '<button class="btn ghost block" style="margin-top:10px" data-act="vacopy" data-val="'+esc(v.recoveryKey)+'">انسخ الكود</button>'+
+              '<div class="tiny faint" style="margin-top:8px">لو ضاع الكود والـPIN، البيانات المشفرة مش هتتفتح.</div>',
+              '<button class="btn primary block" data-act="vadone">حفظته في مكان آمن</button>');
+            render();
+          }, function(e){ toast('التشفير مش اتقفل: '+String((e&&e.message)||e).slice(0,30)); });
+        });
+        break;
+      }
+      case 'vacopy':
+        try { navigator.clipboard.writeText(val); toast('الكود اتنسخ'); } catch(e){ toast('انسخه بإيدك'); }
+        break;
+      case 'vadone':
+        closeSheet(); render(); toast('التشفير اتفعّل — كود الاستعادة اتحفظ بره الجهاز');
+        break;
+      case 'vachangepin': {
+        openSheet('تغيير كود التشفير',
+          '<div class="field"><label>الكود الحالي</label><input class="input num" id="va-old" inputmode="numeric" maxlength="6" style="direction:ltr;text-align:center;letter-spacing:8px"></div>'+
+          '<div class="field"><label>الكود الجديد</label><input class="input num" id="va-new" inputmode="numeric" maxlength="6" style="direction:ltr;text-align:center;letter-spacing:8px"></div>'+
+          '<div class="note info">تغيير الكود بيعيد تشفير مفتاح البيانات بس — بياناتك ما بتتشفرش من جديد، وكود الاستعادة بيفضل زي ما هو.</div>',
+          '<button class="btn primary block" data-act="vachange">غيّر</button>');
+        break;
+      }
+      case 'vachange': {
+        var oldPin = ((document.getElementById('va-old') || {}).value || '');
+        var newPin = ((document.getElementById('va-new') || {}).value || '');
+        var prob2 = pinProblem(newPin);
+        if (prob2){ toast(prob2); break; }
+        openWithPin(S.vault, oldPin).then(function(dek){
+          return rewrapForPin(S.vault, dek, newPin).then(function(h){ S.vault = h; persist(); closeSheet(); render(); toast('كود التشفير اتغيّر'); });
+        }, function(){ toast('الكود الحالي غلط'); });
+        break;
+      }
       case 'waregister':
         if (!waSupported()){ toast('المتصفح مش بيدعم البصمة'); break; }
         waPlatform().then(function(ok){
