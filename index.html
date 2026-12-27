@@ -735,6 +735,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     if (raw && fromVer < SCHEMA_VERSION) bk = backupRaw(raw, fromVer || 1);
     S = normalize(raw);
     if (bk) S.last_upgrade = { at: Date.now(), from: fromVer, backup: bk };
+    if (raw && (fromVer < SCHEMA_VERSION || !raw.family_id || !raw.device_id)){
+      try { ADAPTER.write(S); } catch(e){}
+    }
     return S;
   }
 
