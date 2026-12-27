@@ -141,7 +141,7 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
 
 
 /* ---------- الدولار والذهب: بطاقة أفقية صغيرة (Minimal Fintech) ---------- */
-.ratescard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:none}
+.ratescard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:none}
 .ratescard .rc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ratescard .rc-top h3{margin:0;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:0}
 .ratescard .rbtn{width:28px;height:28px;border-radius:9px;background:var(--cream-2);color:var(--emerald);display:grid;place-items:center}
@@ -173,7 +173,7 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
 
 
 /* ---------- أدراج الرئيسية (Minimal Fintech) ---------- */
-.drw{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.drw{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
 .drw-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:13px 14px;font:inherit;cursor:pointer;text-align:start}
 .drw-t{flex:1;font-size:13.5px;font-weight:800;color:var(--ink)}
 .drw-n{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
@@ -184,6 +184,34 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
 .drw.open .drw-b{display:block}
 .drw .card{box-shadow:none;border:0;padding:0;margin-top:0}
 .drw .grid2{margin-top:0}
+
+
+/* ---------- الوضع الليلي ---------- */
+body.dark{
+  --cream:#0E1412; --cream-2:#151D1A; --card:#18211D;
+  --ink:#EFF1EC; --muted:#A6B4AC; --faint:#8E9C95;
+  --emerald:#3FB08A; --emerald-d:#8FE0C0; --emerald-l:#1B2A24; --emerald-mid:#2B4A3E;
+  --orange:#E9A063; --orange-d:#F2B57C; --orange-l:#2A2119;
+  --line:#26332D; --danger:#F08A79; --danger-l:#2A1A17;
+  --shadow:0 2px 10px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+body.dark{background:#0E1412}
+body.dark .card,body.dark .drw,body.dark .ratescard,body.dark .stat,body.dark .advice{background:var(--card)}
+body.dark .hero,body.dark .advhero{background:linear-gradient(140deg,#15453A,#123A31)}
+body.dark .dadbrand{background:#14211D}
+body.dark .dadnums .n{background:var(--card);border-color:var(--line)}
+body.dark .dadnums .n.hero-n{background:#153A31}
+body.dark .dadnums .n.gold{background:#2A2119;border-color:#3A2F22}
+body.dark .modesw .in{background:#151D1A}
+body.dark .nav .in{background:rgba(18,25,22,.96)}
+body.dark .eyebtn{background:var(--card);color:var(--ink)}
+body.dark .input,body.dark .chip{background:#141C19;color:var(--ink);border-color:var(--line)}
+body.dark .drw-h .drw-t{color:var(--ink)}
+body.dark .rc-ic.gold{background:#2A2119}
+body.dark .rc-ic.usd{background:#16302A}
+body.dark .mini{background:#22302A}
+body.dark .empty .em{opacity:.9}
 
 /* ---------- cards ---------- */
 .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid rgba(237,228,212,.7)}
@@ -340,6 +368,17 @@ body.dad-mode{
   --line:#E1DCD1; --danger:#B23A2C; --danger-l:#FAEBE8;
   background:radial-gradient(1200px 600px at 100% -10%, #E8EFEA 0%, transparent 55%), var(--cream);
 }
+body.dark.dad-mode{
+  --cream:#0E1412; --cream-2:#151D1A; --card:#18211D;
+  --ink:#EFF1EC; --muted:#A6B4AC; --faint:#8E9C95;
+  --emerald:#3FB08A; --emerald-d:#8FE0C0; --emerald-l:#1B2A24; --emerald-mid:#2B4A3E;
+  --orange:#E9A063; --orange-d:#F2B57C; --orange-l:#2A2119;
+  --line:#26332D; --danger:#F08A79; --danger-l:#2A1A17;
+  background:#0E1412;
+}
+body.dark.dad-mode .nav button.on,body.dark.dad-mode .nav button.on .ic{color:#8FE0C0}
+body.dark.dad-mode .advice.good .aic{background:#1B2A24;color:#8FE0C0}
+body.dark.dad-mode .advice.warn .aic{background:#2A2119;color:#F2B57C}
 body.dad-mode .hero{background:linear-gradient(150deg,#153C33 0%,#202B36 100%)}
 body.dad-mode .logo{background:linear-gradient(140deg,#1D4A3F,#202B36);box-shadow:0 8px 20px rgba(21,60,51,.28)}
 body.dad-mode .modesw button.on{background:#153C33;box-shadow:0 4px 12px rgba(21,60,51,.22)}
@@ -771,6 +810,15 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
   /* ---------------- إخفاء المبالغ (إعداد لكل جهاز لوحده) ---------------- */
   var APP_VER = '1.1 (26 ديسمبر 2026)';
+  var DARK_KEY = 'tadbira.dark';
+  var darkOn = (function(){ try { return localStorage.getItem(DARK_KEY) === '1'; } catch(e){ return false; } })();
+  function setDark(v){
+    darkOn = !!v;
+    try { localStorage.setItem(DARK_KEY, darkOn ? '1' : '0'); } catch(e){}
+    if (document.body) document.body.classList.toggle('dark', darkOn);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', darkOn ? '#0F1513' : '#0E7C5A');
+  }
   var HIDE_KEY = 'tadbira.hide';
   var hideOn = (function(){ try { return localStorage.getItem(HIDE_KEY) === '1'; } catch(e){ return false; } })();
   var peekUntil = 0;
@@ -916,6 +964,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       default:          html = screenHome();
     }
     document.body.classList.toggle('dad-mode', mode() === 'dad');
+    document.body.classList.toggle('dark', darkOn);
     appEl.innerHTML = '<div class="screen">'+modeBar()+html+'</div>';
     renderNav();
     applyMask();
@@ -1086,7 +1135,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           '<div class="field"><label>عدد أفراد البيت</label><input class="input num" id="w-fam" data-wiz="familySize" inputmode="numeric" value="'+esc(wiz.familySize)+'"></div>'+
           '<div class="field"><label>عدد الأولاد</label><input class="input num" id="w-kids" data-wiz="kidsCount" inputmode="numeric" value="'+esc(wiz.kidsCount)+'"></div>'+
         '</div>'+
-        (wiz.kids.length ? '<div class="card" style="background:#fff">'+wiz.kids.map(function(k,i){
+        (wiz.kids.length ? '<div class="card" style="background:var(--card)">'+wiz.kids.map(function(k,i){
           return '<div style="'+(i?'border-top:1px solid var(--line);margin-top:12px;padding-top:12px':'')+'">'+
             '<div class="field" style="margin-bottom:8px"><label>اسم الطفل '+(i+1)+'</label>'+
               '<input class="input" data-wizkid="'+i+'" data-f="name" placeholder="الاسم" value="'+esc(k.name)+'"></div>'+
@@ -1407,8 +1456,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '</div>';
   }
 
-  function hideCard(){
-    return '<div class="sec"><h2>إخفاء الأرصدة</h2></div>'+
+  function hideCard(bare){
+    return (bare ? '' : '<div class="sec"><h2>إخفاء الأرصدة</h2></div>')+
       '<div class="card">'+
         '<div class="between"><div><div style="font-weight:700;font-size:14px">إخفاء الأرصدة بالنجوم</div>'+
           '<div class="tiny muted">ده إعداد على الجهاز ده بس — مش بيتزامن.</div></div>'+
@@ -1417,9 +1466,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '</div>';
   }
 
-  function fixedFromCard(){
+  function fixedFromCard(bare){
     var m = fixedFromMom(), tot = fixedTotNow(), b = budget();
-    return '<div class="sec"><h2>المصاريف الثابتة</h2></div>'+
+    return (bare ? '' : '<div class="sec"><h2>المصاريف الثابتة</h2></div>')+
       '<div class="card">'+
         '<div class="field"><label for="s-fixedfrom">الثابتة تتخصم من فين؟</label>'+
         '<select class="input" id="s-fixedfrom">'+
@@ -2202,11 +2251,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function screenSettings(){
     var s = S.setup;
     var commitments = s.commitments || [];
-    return ''+
-      '<div class="top"><div class="grow"><div class="hello">ظبطي البرنامج على بيتك</div><h1>الإعدادات</h1></div></div>'+
-
-      '<div class="sec"><h2>بيانات البيت</h2></div>'+
-      '<div class="card">'+
+    var dataBody = '<div class="card" style="margin-top:10px">'+
         field('s-name','اسمك','text',s.motherName,'')+
         '<div class="two">'+
           '<div class="field"><label>المحافظة</label><select class="input" id="s-gov">'+GOVS.map(function(g){ return '<option '+(g===s.gov?'selected':'')+'>'+g+'</option>'; }).join('')+'</select></div>'+
@@ -2222,36 +2267,47 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           '<div class="hint" style="color:var(--emerald-d);font-weight:700">دورتك الحالية: '+cycleLabel(curCycle())+'</div>'+
         '</div>'+
         '<button class="btn primary block" data-act="savesettings">'+icon('check','sm')+' حفظ البيانات</button>'+
-      '</div>'+
-      fixedFromCard()+
-      hideCard()+
+      '</div>';
+    return ''+
+      '<div class="top"><div class="grow"><h1>الإعدادات</h1><div class="sub">كل حاجة في درج — افتح اللي تحتاجه</div></div></div>'+
 
-      '<div class="sec"><h2>الالتزامات الشهرية</h2><button class="link" data-act="newcommit">'+icon('plus','sm')+' ضيفي</button></div>'+
-      '<div class="card">'+(commitments.length ? commitments.map(function(c){
-        return '<div class="item"><div class="grow"><div class="t">'+esc(c.name)+'</div><div class="d">يوم '+c.day+' من الشهر</div></div>'+
-          '<div class="a num">'+EG(c.amount)+'<small><button class="link" style="color:var(--danger)" data-act="delcommit" data-val="'+c.id+'">حذف</button></small></div></div>';
-      }).join('') : '<div class="empty" style="padding:14px"><p>مفيش التزامات مسجلة.</p></div>')+
-      '</div>'+
-
-      '<div class="sec"><h2>النسخ الاحتياطي</h2></div>'+
       '<div class="card">'+
+        '<div class="between"><span class="small muted">دورة الميزانية</span><b class="small">'+cycleLabel(curCycle())+'</b></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">ميزانية البيت</span><b class="num">'+EG(budget())+'</b></div>'+
+      '</div>'+
+
+      drawer('sdata','بيانات البيت','اسمك والدخل والدورة', dataBody)+
+      drawer('scommit','الالتزامات الشهرية', commitments.length ? commitments.length+' التزام' : 'مفيش',
+        '<div class="card" style="margin-top:10px">'+(commitments.length ? commitments.map(function(c){
+          return '<div class="item"><div class="grow"><div class="t">'+esc(c.name)+'</div><div class="d">يوم '+c.day+' من الشهر</div></div>'+
+            '<div class="a num">'+EG(c.amount)+'<small><button class="link" style="color:var(--danger)" data-act="delcommit" data-val="'+c.id+'">حذف</button></small></div></div>';
+        }).join('') : '<div class="empty" style="padding:14px"><p>مفيش التزامات مسجلة.</p></div>')+
+        '<button class="btn ghost block" style="margin-top:10px" data-act="newcommit">'+icon('plus','sm')+' ضيفي التزام</button>'+
+        '</div>')+
+      drawer('sfixed','المصاريف الثابتة', fixedFromMom() ? 'من ظرف ماما' : 'من الدخل', fixedFromCard(true))+
+      drawer('shide','إخفاء الأرصدة', hideOn ? 'مفعّل' : 'مقفول', hideCard(true))+
+      drawer('sbackup','النسخ الاحتياطي','نسخة على جهازك',
+        '<div class="card" style="margin-top:10px">'+
         '<div class="small muted" style="line-height:1.7">البيانات كلها محفوظة على الجهاز ده لوحده. لو مسحتي بيانات المتصفح أو غيرتي الموبايل، مش هتلاقيها — خدي نسخة كل فترة.</div>'+
         '<div class="two" style="margin-top:12px">'+
           '<button class="btn ghost" data-act="backup">'+icon('down','sm')+' نسخة احتياطية</button>'+
           '<button class="btn ghost" data-act="restore">'+icon('up','sm')+' استعادة</button>'+
         '</div>'+
         '<input type="file" id="restorefile" accept="application/json,.json" class="hide">'+
-      '</div>'+
-
-      '<div class="sec"><h2>المزامنة</h2></div>'+
-      syncCard()+
-      '<div class="sec"><h2>عن البرنامج</h2></div>'+
-      '<div class="card"><div class="row"><div class="logo" style="width:44px;height:44px;border-radius:14px">'+logoSVG()+'</div>'+
+        '</div>')+
+      drawer('sdark','الوضع الليلي', darkOn ? 'مفعّل' : 'مقفول',
+        '<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:14px">الوضع الليلي</div>'+
+          '<div class="tiny muted">بيتحفظ على الجهاز ده ويفضل بعد ما تقفل التطبيق.</div></div>'+
+          '<button class="chip '+(darkOn?'on':'')+'" data-act="darkToggle">'+(darkOn?'مفعّل':'مقفول')+'</button></div></div>')+
+      drawer('ssync','المزامنة بين الموبايلين', syncOn() ? 'مفعّلة' : 'مقفولة',
+        '<div style="margin-top:10px">'+syncCard()+'</div>')+
+      drawer('sabout','عن البرنامج','نسخة '+APP_VER,
+        '<div class="card" style="margin-top:10px"><div class="row"><div class="logo" style="width:44px;height:44px;border-radius:14px">'+logoSVG()+'</div>'+
         '<div><div style="font-weight:800">تدبيرة</div><div class="small muted">كل جنيه محسوب — نسخة '+APP_VER+'</div></div></div>'+
         '<button class="btn ghost block" style="margin-top:10px" data-act="forceupdate">'+icon('down','sm')+' حدّث التطبيق</button>'+
         '<div class="divider"></div>'+
         '<div class="small muted" style="line-height:1.8">بياناتك محفوظة على جهازك، والبرنامج شغال من غير إنترنت. لو فعّلتي المزامنة، نسخة مشفّرة بتروح لسيرفر Supabase عشان الموبايل التاني يشوفها — تقدر تقفلها في أي وقت.</div>'+
-      '</div>'+
+        '</div>')+
 
       '<button class="btn danger block" style="margin-top:16px" data-act="resetall">'+icon('trash','sm')+' مسح كل البيانات والبدء من جديد</button>'+
       '<div style="height:20px"></div>';
@@ -2452,7 +2508,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         }).join('')+'</div>' : '<div class="card" style="margin-top:10px"><div class="empty"><div class="em">🧾</div><p>مفيش مصروف بيت متسجل في الدورة دي.</p></div></div>'))+
 
       drawer('dmyspend','صرفك انت', EG(mySpent),
-        '<div class="card" style="margin-top:10px;background:#fff">'+
+        '<div class="card" style="margin-top:10px;background:var(--card)">'+
           '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('wallet','sm')+'</div>'+
             '<div class="grow"><div style="font-weight:800;font-size:14px">مصاريفك الشخصية</div>'+
             '<div class="small muted">صرفت '+EG(mySpent)+' في الدورة · فاضل من متبقيك '+EG(myRest)+'</div></div></div>'+
@@ -2773,25 +2829,26 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
   function screenDadSettings(){
     return ''+
-      '<div class="top"><div class="grow"><h1>الإعدادات</h1><div class="sub">مصروفك انت بس</div></div></div>'+
+      '<div class="top"><div class="grow"><h1>الإعدادات</h1><div class="sub">كل حاجة في درج</div></div></div>'+
       '<div class="card">'+
-        '<div class="between"><span class="small muted">المتبقي معاك في الدورة</span><b class="num" style="font-size:19px">'+EG(dadRestNow())+'</b></div>'+
+        '<div class="between"><span class="small muted">المتبقي معاك في الدورة</span><b class="num bal" style="font-size:19px">'+EG(dadRestNow())+'</b></div>'+
         '<div class="between" style="margin-top:6px"><span class="small muted">الشهر بيبدأ يوم</span><b>'+cycleStartDay()+'</b></div>'+
-        '<div class="divider"></div>'+
-        '<div class="small muted" style="line-height:1.8">مفيش ظرف ليك: الدخل بتاع البيت، وماما ليها تخصيصها، والثابتة والمستحق بيتخصموا، والباقي بيبقى معاك — ومصاريفك الشخصية بتتخصم من الباقي ده.</div>'+
       '</div>'+
-      codesCard()+
-      fixedFromCard()+
-      hideCard()+
-      '<div class="sec"><h2>المزامنة</h2></div>'+
-      syncCard()+
-      '<div class="sec"><h2>عن البرنامج</h2></div>'+
-      '<div class="card"><div class="row"><div class="logo" style="width:44px;height:44px;border-radius:14px">'+logoSVG()+'</div>'+
+      drawer('dacodes','أكواد الدخول','كود ماما وكودك', '<div style="margin-top:10px">'+codesCard()+'</div>')+
+      drawer('dafixed','المصاريف الثابتة', fixedFromMom() ? 'من ظرف ماما' : 'من الدخل', fixedFromCard(true))+
+      drawer('dahide','إخفاء الأرصدة', hideOn ? 'مفعّل' : 'مقفول', hideCard(true))+
+      drawer('dadark','الوضع الليلي', darkOn ? 'مفعّل' : 'مقفول',
+        '<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:14px">الوضع الليلي</div>'+
+          '<div class="tiny muted">بيتحفظ على الجهاز ده ويفضل بعد ما تقفل التطبيق.</div></div>'+
+          '<button class="chip '+(darkOn?'on':'')+'" data-act="darkToggle">'+(darkOn?'مفعّل':'مقفول')+'</button></div></div>')+
+      drawer('dasync','المزامنة بين الموبايلين', syncOn() ? 'مفعّلة' : 'مقفولة', '<div style="margin-top:10px">'+syncCard()+'</div>')+
+      drawer('daabout','عن البرنامج','نسخة '+APP_VER,
+        '<div class="card" style="margin-top:10px"><div class="row"><div class="logo" style="width:44px;height:44px;border-radius:14px">'+logoSVG()+'</div>'+
         '<div><div style="font-weight:800">شيّال الحمول</div><div class="small muted">عشان كل مسؤولية تبقى محسوبة — نسخة '+APP_VER+'</div></div></div>'+
         '<button class="btn ghost block" style="margin-top:10px" data-act="forceupdate">'+icon('down','sm')+' حدّث التطبيق</button>'+
         '<div class="divider"></div>'+
-        '<div class="small muted" style="line-height:1.8">البيانات على جهاز واحد، من غير حساب ولا سيرفر، والبرنامج شغال من غير إنترنت.</div>'+
-      '</div>'+
+        '<div class="small muted" style="line-height:1.8">البيانات على جهازك، والبرنامج شغال من غير إنترنت. لو المزامنة مفعّلة، فيه نسخة على Supabase وتقدر تقفلها في أي وقت.</div>'+
+        '</div>')+
       '<button class="btn primary block" style="margin-top:16px" data-act="mode" data-val="mom">'+icon('users','sm')+' ارجع لشاشة البيت (أنا)</button>'+
       '<div style="height:20px"></div>';
   }
@@ -3446,6 +3503,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       case 'peek': peek(); break;
       case 'hideToggle': setHide(!hideOn); peekUntil = 0; render(); toast(hideOn ? 'الأرصدة بتتخبى' : 'الأرصدة ظاهرة'); break;
       case 'drw': drwToggle(val); break;
+      case 'darkToggle': setDark(!darkOn); render(); toast(darkOn ? 'الوضع الليلي اتفعّل' : 'الوضع النهاري رجع'); break;
       case 'forceupdate':
         toast('بنحدّث…');
         (function(){
