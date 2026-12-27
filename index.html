@@ -471,6 +471,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 <div class="overlay" id="overlay"></div>
 <div class="sheet" id="sheet"></div>
 <script>
+
 /* ============================================================
    تدبيرة — Tadbira
    Egyptian household budget app. Offline, single device.
@@ -2404,8 +2405,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div class="tiny muted" style="margin-top:6px">'+(goal>0 ? Math.round(pct(saved, goal))+'% من الهدف' : 'مفيش هدف محدد — تحدده من الإعدادات')+'</div></div>'+
       bigGoalCard()+
 
-      '<div class="sec"><h2>التوزيع</h2><span class="small muted">'+(ffMom ? 'الدخل − ماما − المستحق − مصاريفك (الثابتة جوه ماما)' : 'الدخل − ماما − الثابتة − المستحق − مصاريفك')+'</span></div>'+
-      '<div class="card">'+
+      drawer('dtawzi','التوزيع', EG(oblig),
+        '<div class="card" style="margin-top:10px">'+
         '<div class="item" data-act="openbudget"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مصروف ماما</div><div class="d">دوس تعدّل</div></div><div class="a num">'+EG(b)+'</div></div>'+
         '<div class="item" data-act="openfixed" data-val=""><div class="grow"><div class="t" style="font-weight:600;font-size:14px">بنود ثابتة</div>'+
           '<div class="d">'+(ffMom ? 'محسوبة جوه ظرف ماما — مش على الدخل' : 'دوس تعدّل')+'</div></div><div class="a num">'+EG(fixedTot)+'</div></div>'+
@@ -2414,50 +2415,52 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div class="item" data-act="tab" data-val="dmine"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مصاريفك الشخصية</div><div class="d">دوس تشوف وتعدّل</div></div><div class="a num">'+EG(mySpent)+'</div></div>'+
         '<div class="between" style="padding-top:10px"><span class="small muted">الفاضي من دخلك</span>'+
           '<b class="num" style="'+(free < 0 ? 'color:var(--danger)' : 'color:var(--emerald-d)')+'">'+EG(free)+'</b></div>'+
-      '</div>'+
+        '</div>')+
 
-      '<div class="sec"><h2>بنود ثابتة كل شهر</h2><button class="link" data-act="openfixed" data-val="">'+icon('plus','sm')+' ضيف بند</button></div>'+
-      (fixed.length
-        ? '<div class="card">'+fixed.map(function(x){
-            return '<div class="item" data-act="openfixed" data-val="'+x.recId+'">'+
-              '<div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(x.name)+'</div>'+
-              '<div class="d">يوم '+parseISO(x.date).getDate()+' من الشهر · بيتكرر لوحده</div></div>'+
-              '<div class="a num">'+EG(x.amount)+'</div></div>';
-          }).join('')+'</div>'
-        : '<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة. ضيف القسط والبنزين والنت مرة واحدة.</p></div></div>')+
+      drawer('dfixed','بنود ثابتة كل شهر', fixed.length ? fixed.length+' بند' : 'مفيش',
+        (fixed.length
+          ? '<div class="card" style="margin-top:10px">'+fixed.map(function(x){
+              return '<div class="item" data-act="openfixed" data-val="'+x.recId+'">'+
+                '<div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(x.name)+'</div>'+
+                '<div class="d">يوم '+parseISO(x.date).getDate()+' من الشهر · بيتكرر لوحده</div></div>'+
+                '<div class="a num">'+EG(x.amount)+'</div></div>';
+            }).join('')+'</div>'
+          : '<div class="card" style="margin-top:10px"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة. ضيف القسط والبنزين والنت مرة واحدة.</p></div></div>'))+
 
-      '<div class="sec"><h2>مصروف البيت</h2><span class="small muted num">'+cycleLabel(mk)+'</span></div>'+
-      '<div class="card">'+
-        '<div class="between"><span class="small muted">اتصرف على البيت</span><b class="num" style="font-size:20px">'+EG(spMom)+'</b></div>'+
-        '<div class="between" style="margin-top:6px"><span class="small muted">فاضل من ظرف ماما ('+EG(avail)+')</span>'+
-          '<b class="num" style="'+(momRest<0?'color:var(--danger)':'color:var(--emerald-d)')+'">'+EG(momRest)+'</b></div>'+
-        '<div class="mini"><i class="'+(spMom>avail?'over':(pct(spMom,avail)>=80?'warn':''))+'" style="width:'+clamp(pct(spMom,avail),0,100)+'%"></i></div>'+
-        '<div class="tiny muted" style="margin-top:8px">'+Math.round(pct(spMom,avail))+'% من ميزانية البيت · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+
-          (ffMom ? ' · الثابتة '+EG(fixedTot)+' محسوبة جوه الـ'+EG(b) : '')+'</div>'+
-      '</div>'+
-      '<div class="sec"><h2>مقسّم على البنود</h2><span class="small muted num">'+envSpend.length+' باب</span></div>'+
-      (envSpend.length ? '<div class="card">'+envSpend.map(function(x){
-        return '<div class="barline"><div class="nm">'+esc(x.name)+'</div><div class="tr"><i style="width:'+clamp(pct(x.spent, spMom || 1),0,100)+'%"></i></div>'+
-          '<div class="vl num">'+fmt(x.spent)+'</div></div>';
-      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📊</div><p>لسه مفيش صرف متسجل في الدورة دي.</p></div></div>')+
-      '<div class="sec"><h2>آخر اللي اتصرف</h2><span class="small muted">للقراءة بس</span></div>'+
-      (homeLast.length ? '<div class="card">'+homeLast.map(function(e){
-        var d = parseISO(e.date);
-        return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(e.note || (ENVMAP[e.env]||{}).name || 'مصروف')+'</div>'+
-          '<div class="d">'+esc((ENVMAP[e.env]||{}).name || e.env)+' · '+d.getDate()+' '+MONTHS[d.getMonth()]+'</div></div>'+
-          '<div class="a num">'+EG(e.amount)+'</div></div>';
-      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">🧾</div><p>مفيش مصروف بيت متسجل في الدورة دي.</p></div></div>')+
+      drawer('dhouse','مصروف البيت', EG(spMom),
+        '<div class="card" style="margin-top:10px">'+
+          '<div class="between"><span class="small muted">اتصرف على البيت</span><b class="num" style="font-size:20px">'+EG(spMom)+'</b></div>'+
+          '<div class="between" style="margin-top:6px"><span class="small muted">فاضل من ظرف ماما ('+EG(avail)+')</span>'+
+            '<b class="num" style="'+(momRest<0?'color:var(--danger)':'color:var(--emerald-d)')+'">'+EG(momRest)+'</b></div>'+
+          '<div class="mini"><i class="'+(spMom>avail?'over':(pct(spMom,avail)>=80?'warn':''))+'" style="width:'+clamp(pct(spMom,avail),0,100)+'%"></i></div>'+
+          '<div class="tiny muted" style="margin-top:8px">'+Math.round(pct(spMom,avail))+'% من ميزانية البيت · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+
+            (ffMom ? ' · الثابتة '+EG(fixedTot)+' محسوبة جوه الـ'+EG(b) : '')+'</div>'+
+        '</div>')+
 
-      '<div class="sec"><h2>صرفك انت</h2></div>'+
-      '<div class="card" style="background:#fff">'+
-        '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('wallet','sm')+'</div>'+
-          '<div class="grow"><div style="font-weight:800;font-size:14px">مصاريفك الشخصية</div>'+
-          '<div class="small muted">صرفت '+EG(mySpent)+' في الدورة · فاضل من متبقيك '+EG(myRest)+'</div></div></div>'+
-        '<div class="two" style="margin-top:10px">'+
-          '<button class="btn ghost" data-act="tab" data-val="dmine">'+icon('wallet','sm')+' مصاريفي</button>'+
-          '<button class="btn ghost" data-act="tab" data-val="dreports">'+icon('chart','sm')+' تقاريري</button>'+
-        '</div>'+
-      '</div>'+
+      drawer('denv','مقسّم على البنود', envSpend.length+' باب',
+        (envSpend.length ? '<div class="card" style="margin-top:10px">'+envSpend.map(function(x){
+          return '<div class="barline"><div class="nm">'+esc(x.name)+'</div><div class="tr"><i style="width:'+clamp(pct(x.spent, spMom || 1),0,100)+'%"></i></div>'+
+            '<div class="vl num">'+fmt(x.spent)+'</div></div>';
+        }).join('')+'</div>' : '<div class="card" style="margin-top:10px"><div class="empty"><div class="em">📊</div><p>لسه مفيش صرف متسجل في الدورة دي.</p></div></div>'))+
+
+      drawer('dlast','آخر اللي اتصرف', homeLast.length ? homeLast.length+' مصروف' : 'مفيش',
+        (homeLast.length ? '<div class="card" style="margin-top:10px">'+homeLast.map(function(e){
+          var d = parseISO(e.date);
+          return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(e.note || (ENVMAP[e.env]||{}).name || 'مصروف')+'</div>'+
+            '<div class="d">'+esc((ENVMAP[e.env]||{}).name || e.env)+' · '+d.getDate()+' '+MONTHS[d.getMonth()]+'</div></div>'+
+            '<div class="a num">'+EG(e.amount)+'</div></div>';
+        }).join('')+'</div>' : '<div class="card" style="margin-top:10px"><div class="empty"><div class="em">🧾</div><p>مفيش مصروف بيت متسجل في الدورة دي.</p></div></div>'))+
+
+      drawer('dmyspend','صرفك انت', EG(mySpent),
+        '<div class="card" style="margin-top:10px;background:#fff">'+
+          '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('wallet','sm')+'</div>'+
+            '<div class="grow"><div style="font-weight:800;font-size:14px">مصاريفك الشخصية</div>'+
+            '<div class="small muted">صرفت '+EG(mySpent)+' في الدورة · فاضل من متبقيك '+EG(myRest)+'</div></div></div>'+
+          '<div class="two" style="margin-top:10px">'+
+            '<button class="btn ghost" data-act="tab" data-val="dmine">'+icon('wallet','sm')+' مصاريفي</button>'+
+            '<button class="btn ghost" data-act="tab" data-val="dreports">'+icon('chart','sm')+' تقاريري</button>'+
+          '</div>'+
+        '</div>')+
       '<div style="height:16px"></div>';
   }
 
@@ -4042,6 +4045,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
 
 </script>
 </body>
