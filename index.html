@@ -656,7 +656,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     if (Math.abs(n) >= 1000) return (n/1000).toFixed(n % 1000 === 0 ? 0 : 1).replace(/\.0$/,'') + ' ألف';
     return fmt(n, 0);
   }
-  function uid(p){ return (p||'id') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function uid(p){ return (p||'id') + '-' + ulid().toLowerCase(); }
   function sum(arr, f){ var t=0; for (var i=0;i<arr.length;i++) t += f? num(f(arr[i])) : num(arr[i]); return t; }
   function clamp(n,a,b){ return Math.max(a, Math.min(b,n)); }
   function pct(a,b){ return b>0 ? clamp(a/b*100, 0, 999) : 0; }
@@ -2822,10 +2822,13 @@ async function rewrapForPin(header, dek, newPin){
       '<div class="between"><span class="small muted">تشفير البيانات</span><b class="small">'+(S.vault ? 'مفعّل' : 'مقفول')+'</b></div>'+
       '<div style="margin-top:8px">'+(S.vault
         ? '<button class="btn primary block" data-act="vaexport">نسخة مشفرة (ملف .tadbira)</button>'+
+          '<button class="btn ghost block" style="margin-top:8px" data-act="vaimport">استورد نسخة مشفرة (.tadbira)</button>'+
           '<button class="btn ghost block" style="margin-top:8px" data-act="vachangepin">غيّر كود التشفير</button>'+
           '<div class="tiny faint" style="margin-top:6px">كود الاستعادة اتعرّض مرة واحدة وقت التفعيل. لو ضاع الكود والـPIN، البيانات المشفرة مش هتتفتح — مفيش طريق تاني.</div>'
         : '<button class="btn ghost block" data-act="vaactivate">فعّل التشفير (بيطلع كود استعادة مرة واحدة)</button>'+
+          '<button class="btn ghost block" style="margin-top:8px" data-act="vaimport">استورد نسخة مشفرة (.tadbira)</button>'+
           '<div class="tiny faint" style="margin-top:6px">التشفير بيشتغل بمفتاح من كودك، وكود الاستعادة هو طريقك الوحيد لو نسيت الكود. لازم تكون حاطط كود أول.</div>')+'</div>'+
+      importLine()+
       '<div class="between" style="margin-top:6px"><span class="small muted">المزامنة</span><b class="small">'+(syncOn()?'مفعّلة':'مقفولة')+'</b></div>'+
       '<div class="between" style="margin-top:6px"><span class="small muted">النسخ الاحتياطي</span><button class="link" data-act="backup">نزّل نسخة</button></div>'+
       '<div class="tiny faint" style="margin-top:10px;line-height:1.7">سياسة الخصوصية: بياناتك محفوظة على جهازك، ومفيش أي رقم مالي بيتبعت لأي حد. لو المزامنة مفعّلة، نسخة بتتبعت لسيرفر Supabase بكود البيت، وتقدر تقفلها من درج المزامنة.</div>'+
@@ -4246,6 +4249,59 @@ async function rewrapForPin(header, dek, newPin){
         }, function(){ toast('الكود الحالي غلط'); });
         break;
       }
+      case 'vaimport':
+        openSheet('استيراد نسخة مشفرة',
+          '<div class="note info">الملف بيتفتح بمفتاحه على جهازك. بنعمل نسخة من بياناتك الحالية قبل الدمج، والدمج بيضيف الجديد وما بيمسحش حاجة.</div>'+
+          '<div class="field" style="margin-top:10px"><label>ملف النسخة (.tadbira)</label>'+
+          '<input class="input" type="file" id="vim-file" accept=".tadbira,application/json"></div>'+
+          '<div class="field"><label>كود التشفير بتاع الملف</label>'+
+          '<input class="input num" id="vim-pin" inputmode="numeric" maxlength="6" style="direction:ltr;text-align:center;letter-spacing:8px"></div>'+
+          '<button class="btn ghost block" data-act="vimrec">مش فاكر الكود؟ استخدم كود الاستعادة</button>'+
+          '<div id="vim-recwrap" style="display:none;margin-top:8px"><div class="field"><label>كود الاستعادة</label>'+
+          '<input class="input" id="vim-rec" autocomplete="off" placeholder="XXXXXX-XXXXXX-XXXXXX-XXXXXX" style="direction:ltr;text-align:center"></div></div>'+
+          '<div class="tiny faint" style="margin-top:8px">لو الكود غلط، الملف مش هيتفتح وبياناتك ما بتتغيرش.</div>',
+          '<button class="btn primary block" data-act="vadoimport">افتح وادمج</button>');
+        break;
+      case 'vimrec': {
+        var recw = document.getElementById('vim-recwrap');
+        if (recw) recw.style.display = (recw.style.display === 'none' ? 'block' : 'none');
+        break;
+      }
+      case 'vadoimport': {
+        var vfi = document.getElementById('vim-file');
+        var vpin = ((document.getElementById('vim-pin') || {}).value || '').trim();
+        var vrec = ((document.getElementById('vim-rec') || {}).value || '').trim();
+        if (!vfi || !vfi.files || !vfi.files[0]){ toast('اختار ملف النسخة الأول'); break; }
+        if (!/^[0-9]{6}$/.test(vpin) && normalizeRecovery(vrec).length < 16){ toast('اكتب الكود أو كود الاستعادة'); break; }
+        toast('بنتأكد من الملف…');
+        readFileText(vfi.files[0]).then(function(txt){ return importVaultFile(txt, vpin, vrec); }).then(function(r){
+          closeSheet(); render();
+          var a = r.added, bits = [];
+          if (a.expenses > 0) bits.push(a.expenses + ' مصروف');
+          if (a.prices > 0) bits.push(a.prices + ' سعر');
+          if (a.lessons > 0) bits.push(a.lessons + ' درس');
+          if (a.fixedInst > 0) bits.push(a.fixedInst + ' بند');
+          if (a.kids > 0) bits.push(a.kids + ' طفل');
+          toast(bits.length ? ('اتدمجت — جديد: ' + bits.join(' · ')) : 'النسخة اتفتحت — مفيش جديد، بياناتك زي ما هي');
+          if (r.adoptedVault) setTimeout(function(){ toast('كود التشفير بقى بيحمي الجهاز ده كمان'); }, 2600);
+        }, function(e){
+          var m = String((e && e.message) || e);
+          toast(m === 'pin' ? 'الكود مش بيفتح الملف — جرّب كود الاستعادة' : m.slice(0, 64));
+        });
+        break;
+      }
+      case 'vaundoimport': {
+        var bks = importBackups();
+        if (!bks.length || !bks[0].state){ toast('مفيش نسخة قبل الاستيراد'); break; }
+        if (!confirm('نرجّع بياناتك لحالة ما قبل الاستيراد (' + iso(new Date(num(bks[0].at))) + ')؟ اللي اتضاف بعد كده هيختفي.')) break;
+        var back = bks[0];
+        saveImportBackups(bks.slice(1));
+        S = normalize(back.state);
+        S.last_import = null;
+        changelogAdd({ at: Date.now(), kind:'undo-import', at_before: num(back.at) });
+        persist(); closeSheet(); render(); toast('رجعت بيانات ما قبل استيراد ' + iso(new Date(num(back.at))));
+        break;
+      }
       case 'waregister':
         if (!waSupported()){ toast('المتصفح مش بيدعم البصمة'); break; }
         waPlatform().then(function(ok){
@@ -4629,6 +4685,80 @@ async function rewrapForPin(header, dek, newPin){
     if (p.stamps) S.stamps = p.stamps;
     if (p.codes) S.codes = p.codes;
     if (p.bigSaved != null) S.bigSaved = num(p.bigSaved);
+  }
+  /* ---------- استيراد نسخة مشفرة (.tadbira) ---------- */
+  var PREIMPORT_KEY = 'tadbira.backup.preimport';
+  function readFileText(file){
+    return new Promise(function(res, rej){
+      var rd = new FileReader();
+      rd.onload = function(){ res(String(rd.result || '')); };
+      rd.onerror = function(){ rej(new Error('مش قادرين نقرا الملف ده')); };
+      rd.readAsText(file);
+    });
+  }
+  function importBackups(){
+    try { var v = JSON.parse(localStorage.getItem(PREIMPORT_KEY) || '[]'); return Array.isArray(v) ? v : (v ? [v] : []); }
+    catch(e){ return []; }
+  }
+  function saveImportBackups(list){
+    try { localStorage.setItem(PREIMPORT_KEY, JSON.stringify(list.slice(0,2))); return true; }
+    catch(e){ return false; }
+  }
+  function preImportBackup(){
+    var list = importBackups();
+    list.unshift({ at: Date.now(), state: S });
+    return saveImportBackups(list);
+  }
+  function listCounts(p){
+    return { expenses:(p.expenses||[]).length, prices:(p.prices||[]).length, kids:(p.kids||[]).length,
+             lessons:(p.lessons||[]).length, fixedInst:(p.fixedInst||[]).length };
+  }
+  function changelogAdd(entry){
+    S.changelog = (S.changelog || []).slice(0, 19);
+    S.changelog.unshift(entry);
+  }
+  function importLine(){
+    var li = S.last_import;
+    var bks = importBackups();
+    if (!li && !bks.length) return '';
+    var out = '<div style="margin-top:10px">';
+    if (li) out += '<div class="tiny faint">آخر استيراد: ' + iso(new Date(num(li.at))) + (li.file_at ? (' — نسخة بتاريخ ' + iso(new Date(num(li.file_at)))) : '') + '</div>';
+    if (bks.length) out += '<button class="btn ghost block" style="margin-top:6px" data-act="vaundoimport">رجّع بيانات ما قبل الاستيراد (' + iso(new Date(num(bks[0].at))) + ')</button>';
+    return out + '</div>';
+  }
+  function parseVaultFile(text){
+    var f = null;
+    try { f = JSON.parse(String(text || '')); } catch(e){ return { err:'الملف مش مقروء — يمكن يكون ناقص أو مش ملف تدبيرة' }; }
+    if (!f || f.format !== 'tadbira-export') return { err:'ده مش ملف نسخة تدبيرة' };
+    if (!f.vault || !f.vault.pin || !f.vault.recovery || !f.payload || !f.payload.ct) return { err:'الملف ناقص — مفيش مفتاح تشفير جواه' };
+    return { file: f };
+  }
+  function importVaultFile(text, pin, rec){
+    var p = parseVaultFile(text);
+    if (p.err) return Promise.reject(new Error(p.err));
+    var f = p.file;
+    var opening = /^[0-9]{6}$/.test(pin) ? openWithPin(f.vault, pin) : Promise.reject(new Error('pin'));
+    return opening.then(null, function(){
+      if (normalizeRecovery(rec).length < 16) throw new Error('pin');
+      return openWithRecovery(f.vault, rec);
+    }).then(function(dek){
+      return decryptPayload(dek, f.payload);
+    }).then(function(data){
+      if (!data || !data.state || typeof data.state !== 'object') throw new Error('الملف مش فيه بيانات');
+      var before = listCounts(payload());
+      var hadVault = !!S.vault;
+      if (!preImportBackup()) throw new Error('مش قادرين نعمل نسخة احتياطية قبل الاستيراد — الاستيراد اتوقف');
+      adoptPayload(mergeState(payload(), data.state));
+      applyGone();
+      if (!hadVault) S.vault = f.vault;
+      S.last_import = { at: Date.now(), file_at: num(f.created_at) || null, from_device: String(f.device_id || '') };
+      var after = listCounts(payload());
+      var added = {};
+      Object.keys(after).forEach(function(k){ added[k] = after[k] - before[k]; });
+      changelogAdd({ at: Date.now(), kind:'import', from_device: String(f.device_id || '').slice(0,8), file_at: num(f.created_at) || null, added: added });
+      persist();
+      return { added: added, total: after, adoptedVault: !hadVault };
+    });
   }
   function mergeList(a, b){
     var A = {}, B = {}, ids = {}, out = [];
