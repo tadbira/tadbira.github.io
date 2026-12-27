@@ -2127,7 +2127,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       note+'</div>'+
       '<div class="a num"><span dir="ltr" style="display:inline-block">'+essRangeText(best.unit.lo, best.unit.hi)+'</span><small>جنيه / '+esc(best.unit.base)+'</small></div></div>';
   }
-  /* بقالة: من ملف العروض المتعددة (data/prices-basics.json) */
+  /* بقالة: من ملف العروض المتعددة (data/prices-basics.json) — مقسّمة لمجموعات قابلة للمقارنة */
   function basicsData(){
     var d = MORE['basics'] && MORE['basics'].data;
     return (d && Array.isArray(d.items)) ? d.items : null;
@@ -2145,35 +2145,61 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       (typeof o.unit_price_min !== 'number' && o.unit_price_reason ? '<div class="tiny faint">'+esc(o.unit_price_reason)+'</div>' : '')+
       '</div><div class="a num">'+up+'</div></div>';
   }
-  function basicsRow(it, idx){
-    var offers = (it.offers || []).slice();
-    var cmp = offers.filter(function(o){ return typeof o.unit_price_min === 'number'; });
-    cmp.sort(function(a,b){ return a.unit_price_min - b.unit_price_min; });
-    var pub = cmp.filter(function(o){ return o.price_kind !== 'estimate'; });
-    var pickPool = pub.length ? pub : cmp;
-    var cheap = pickPool.filter(function(o){ return o.id === it.cheapest_offer_id; })[0] || pickPool[0] || null;
-    var rest = offers.filter(function(o){ return cmp.indexOf(o) < 0; });
-    var ordered = cmp.concat(rest);
-    var unit = it.unit || (cheap && cheap.unit_price_unit) || 'كيلو';
-    if (!offers.length){
-      return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(it.name)+'</div>'+
+  function basicsGroups(it){
+    var groups = {}, order = [];
+    (it.offers || []).forEach(function(o){
+      var known = typeof o.unit_price_min === 'number';
+      var size = known ? (Math.round((o.pack_size || 0) * 100) / 100) : null;
+      var key = known ? ('s' + size) : 'u';
+      if (!groups[key]){
+        groups[key] = { key:key, size:size, unit:o.unit_price_unit || it.unit || 'كيلو', offers:[] };
+        order.push(key);
+      }
+      groups[key].offers.push(o);
+    });
+    var out = order.map(function(k){ return groups[k]; });
+    out.forEach(function(g){
+      var cmp = g.offers.filter(function(o){ return typeof o.unit_price_min === 'number'; });
+      cmp.sort(function(a,b){ return a.unit_price_min - b.unit_price_min; });
+      g.cmp = cmp;
+      g.cheap = cmp[0] || null;
+      g.lo = cmp.length ? cmp[0].unit_price_min : null;
+      g.hi = cmp.length ? cmp[cmp.length - 1].unit_price_max : null;
+    });
+    out.sort(function(a,b){
+      if (b.cmp.length !== a.cmp.length) return b.cmp.length - a.cmp.length;
+      return (a.size === null ? 9999 : a.size) - (b.size === null ? 9999 : b.size);
+    });
+    return out;
+  }
+  function basicsGroupRow(it, g, idx, total){
+    var title = it.name + (g.size === null ? ' · حجم غير محدد' : ' · ' + fmt(g.size) + ' ' + g.unit);
+    if (!g.cheap){
+      return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(title)+'</div>'+
+        '<div class="d">مفيش سعر منشور بحجم معروف للصنف ده — مش بنكتب رقم تقديري مكانه</div></div>'+
+        '<div class="a"><span class="pill">مش متاح</span></div></div>'+
+        drawer('off-' + idx, 'كل العروض', g.offers.length + ' عرض', '<div class="card">'+g.offers.map(offerRow).join('')+'</div>');
+    }
+    var cheap = g.cheap;
+    var head = '<div class="item"><div class="grow"><div class="t">'+esc(title)+' <span class="tag net">'+esc(essKindLabel(cheap.price_kind))+'</span></div>'+
+      '<div class="d">'+esc(cheap.source || '')+' · '+esc(cheap.bulletin_date ? fmtDay(String(cheap.bulletin_date).slice(0,10)) : 'من غير تاريخ')+'</div>'+
+      '<div class="d faint">أرخص عرض: '+esc(cheap.label || '')+'</div>'+
+      (cheap.price_kind === 'estimate' ? '<div class="tiny faint">تقديري — بيختلف حسب المصدر والمكان</div>' : '')+
+      '</div>'+
+      '<div class="a num"><span dir="ltr" style="display:inline-block">'+essRangeText(g.lo, g.hi)+'</span><small>جنيه / '+esc(g.unit)+'</small></div></div>';
+    var sub = g.cmp.length + ' عرض في نفس الحجم' + (g.offers.length > g.cmp.length ? ' · '+(g.offers.length - g.cmp.length)+' بحجم مش معروف' : '');
+    return head + drawer('off-' + idx, 'كل العروض', sub, '<div class="card">'+g.offers.map(offerRow).join('')+'</div>');
+  }
+  function basicsRows(it, startIdx){
+    var groups = basicsGroups(it);
+    if (!groups.length){
+      return { html:'<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(it.name)+'</div>'+
         '<div class="d">مفيش عرض منشور للصنف ده — مش بنكتب رقم تقديري مكانه</div></div>'+
-        '<div class="a"><span class="pill">مش متاح</span></div></div>';
+        '<div class="a"><span class="pill">مش متاح</span></div></div>', next:startIdx };
     }
-    var head = '';
-    if (cheap){
-      head = '<div class="item"><div class="grow"><div class="t">'+esc(it.name)+' <span class="tag net">'+esc(essKindLabel(cheap.price_kind))+'</span></div>'+
-        '<div class="d">'+esc(cheap.source || '')+' · '+esc(cheap.bulletin_date ? fmtDay(String(cheap.bulletin_date).slice(0,10)) : 'من غير تاريخ')+'</div>'+
-        '<div class="d faint">أرخص عرض: '+esc(cheap.label || '')+'</div>'+
-        (cheap.price_kind === 'estimate' ? '<div class="tiny faint">تقديري — بيختلف حسب المصدر والمكان</div>' : '')+'</div>'+
-        '<div class="a num"><span dir="ltr" style="display:inline-block">'+essRangeText(it.min, it.max)+'</span><small>جنيه / '+esc(unit)+'</small></div></div>';
-    } else {
-      head = '<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(it.name)+'</div>'+
-        '<div class="d">العروض المنشورة من غير حجم عبوة معروف — مش بنقارنها</div></div><div class="a"><span class="pill">مش متاح</span></div></div>';
-    }
-    var body = ordered.map(offerRow).join('');
-    var sub = (cmp.length ? cmp.length + ' عرض نقدر نقارنه' : 'مفيش عروض قابلة للمقارنة') + (rest.length ? ' · '+rest.length+' بحجم مش معروف' : '');
-    return head + drawer('off-' + idx, 'كل العروض', sub, '<div class="card">'+body+'</div>');
+    var html = '', idx = startIdx;
+    groups.forEach(function(g){ html += basicsGroupRow(it, g, idx, groups.length); idx++; });
+    return { html:html, next:idx };
   }
   function essentialsSection(){
     var html = '';
@@ -2182,7 +2208,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     if (!basics){
       html += '<div class="item"><div class="grow"><div class="t">بقالة</div><div class="d">'+(MORE['basics'] && MORE['basics'].err ? 'مش قادرين نجيب ملف البقالة دلوقتي' : 'بنجيب أسعار البقالة…')+'</div></div><div class="a"><span class="pill">…</span></div></div>';
     } else {
-      basics.forEach(function(it, i){ html += basicsRow(it, i); });
+      var idx = 0;
+      basics.forEach(function(it){ var r = basicsRows(it, idx); html += r.html; idx = r.next; });
     }
     html += '<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">بروتين</div>';
     ESS_PROTEIN.forEach(function(it){ html += essRow(it); });
