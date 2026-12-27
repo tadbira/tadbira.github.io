@@ -1935,11 +1935,11 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
   /* ---------- فراخ وبيض / لحوم ومفروم: ملفين مستقلين، نفس العقد ---------- */
   var MORE_KEY = 'tadbira.prices.more.v1';
-  var MORE_KEYS = ['poultry','meat','basics-portal','basics-carrefour','basics-oil-ghee','obour-fruit'];
+  var MORE_KEYS = ['poultry','meat','basics','basics-portal','basics-carrefour','basics-oil-ghee','obour-fruit'];
   var MORE = {};
   MORE_KEYS.forEach(function(k){ MORE[k] = { data:null, busy:false, err:'' }; });
   var MORE_NAMES = { 'poultry':'المرشد للدواجن', 'meat':'بورصة لحوم مصر', 'basics-portal':'بوابة الأسعار',
-    'basics-carrefour':'كارفور أونلاين', 'basics-oil-ghee':'نشرة الزيت والسمنة', 'obour-fruit':'سوق العبور' };
+    'basics-carrefour':'كارفور أونلاين', 'basics-oil-ghee':'نشرة الزيت والسمنة', 'obour-fruit':'سوق العبور', 'basics':'الأساسيات' };
   function moreKindLabel(k){
     return k === 'farm_gate' ? 'تسليم مزرعة' : (k === 'wholesale' ? 'سعر جملة (تسليم مزرعة)' : 'سعر تجزئة');
   }
@@ -2013,32 +2013,22 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   }
 
   /* ---------- الأساسيات: قائمة واحدة مجمّعة من كل المصادر ---------- */
-  var ESS = [
-    { g:'بقالة', items:[
-      { n:'أرز', picks:[ {src:'basics-portal', name:'أرز معبأ'}, {src:'basics-carrefour', name:'أرز مصري الضحى 1 كجم'} ] },
-      { n:'أرز بسمتي', picks:[ {src:'basics-carrefour', name:'دراهم أرز بسمتي 1 كجم'} ] },
-      { n:'سكر', picks:[ {src:'basics-portal', name:'سكر معبأ'} ] },
-      { n:'سمنة', picks:[ {src:'basics-portal', name:'مسلى صناعي (سمنة نباتي)'}, {src:'basics-oil-ghee', name:'سمنة جنة نباتي 700 جم'} ] },
-      { n:'زيت زجاجة', picks:[ {src:'basics-portal', name:'زيت عباد الشمس'}, {src:'basics-oil-ghee', name:'زيت عباد الشمس كريستال 1 لتر'} ] },
-      { n:'فول', picks:[ {src:'basics-portal', name:'فول معبأ'} ] }
-    ]},
-    { g:'بروتين', items:[
-      { n:'بيض', picks:[ {src:'poultry', name:'بيض ابيض'}, {src:'net', name:'البيض'} ] },
-      { n:'فراخ بيضاء', picks:[ {src:'poultry', name:'اللحم الابيض'} ] },
-      { n:'لحمة', picks:[ {src:'meat', name:'اللحم الكندوز'} ] }
-    ]},
-    { g:'خضار أساسية', items:[
-      { n:'طماطم', picks:[{src:'w', name:'طماطم'}] }, { n:'بطاطس', picks:[{src:'w', name:'بطاطس'}] },
-      { n:'بصل أحمر', picks:[{src:'w', name:'بصل أحمر'}] }, { n:'خيار', picks:[{src:'w', name:'خيار بلدى'}] },
-      { n:'كوسة', picks:[{src:'w', name:'كوسة'}] }, { n:'جزر', picks:[{src:'w', name:'جزر بدون عروش'}] }
-    ]},
-    { g:'فاكهة موسمية', items:[
-      { n:'برتقال', picks:[{src:'obour-fruit', name:'برتقال بلدى'}] },
-      { n:'موز', picks:[{src:'obour-fruit', name:'موز بلدى'}] },
-      { n:'تفاح', picks:[{src:'obour-fruit', name:'تفاح جولدن'}] },
-      { n:'بلح', picks:[{src:'obour-fruit', name:'بلح زغلول'}] },
-      { n:'عنب', picks:[{src:'obour-fruit', name:'عنب رومى احمر'}] }
-    ]}
+  var ESS_PROTEIN = [
+    { n:'بيض', pool:[ {src:'poultry', name:'بيض ابيض'}, {src:'net', name:'البيض'} ] },
+    { n:'فراخ بيضاء', pool:[ {src:'poultry', name:'اللحم الابيض'} ] },
+    { n:'لحمة', pool:[ {src:'meat', name:'اللحم الكندوز'} ] }
+  ];
+  var ESS_VEG = [
+    { n:'طماطم', pool:[{src:'w', name:'طماطم'}] }, { n:'بطاطس', pool:[{src:'w', name:'بطاطس'}] },
+    { n:'بصل أحمر', pool:[{src:'w', name:'بصل أحمر'}] }, { n:'خيار', pool:[{src:'w', name:'خيار بلدى'}] },
+    { n:'كوسة', pool:[{src:'w', name:'كوسة'}] }, { n:'جزر', pool:[{src:'w', name:'جزر بدون عروش'}] }
+  ];
+  var ESS_FRUIT = [
+    { n:'برتقال', pool:[{src:'obour-fruit', name:'برتقال بلدى'}] },
+    { n:'موز', pool:[{src:'obour-fruit', name:'موز بلدى'}] },
+    { n:'تفاح', pool:[{src:'obour-fruit', name:'تفاح جولدن'}] },
+    { n:'بلح', pool:[{src:'obour-fruit', name:'بلح زغلول'}] },
+    { n:'عنب', pool:[{src:'obour-fruit', name:'عنب رومى احمر'}] }
   ];
   function essFind(kind, name){
     if (kind === 'net'){
@@ -2055,6 +2045,28 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     if (!slot || !slot.data) return null;
     return (slot.data.items || []).filter(function(x){ return x && x.name === name; })[0] || false;
   }
+  function essSizeOf(name){
+    var m = String(name || '').match(/(\d+(?:[.,]\d+)?)\s*(لتر|كجم|كيلو|جم|جرام|مل)/);
+    if (!m) return null;
+    var n = parseFloat(String(m[1]).replace(',', '.'));
+    var u = m[2];
+    if (u === 'لتر') return { qty:n, base:'لتر' };
+    if (u === 'مل') return { qty:n/1000, base:'لتر' };
+    if (u === 'جم' || u === 'جرام') return { qty:n/1000, base:'كيلو' };
+    return { qty:n, base:'كيلو' };
+  }
+  function essUnit(found){
+    var u = found.unit || '';
+    var lo = (typeof found.min === 'number') ? found.min : num(found.avg);
+    var hi = (typeof found.max === 'number') ? found.max : num(found.avg);
+    if (u === 'كيلو' || u === 'لتر') return { lo:lo, hi:hi, base:u, known:true, pack:null };
+    var sz = essSizeOf(found.name);
+    if (!sz || !sz.qty) return { lo:null, hi:null, base:u, known:false, pack:null };
+    return { lo:lo/sz.qty, hi:hi/sz.qty, base:sz.base, known:true, pack:sz };
+  }
+  function essKindLabel(k){
+    return k === 'farm_gate' ? 'تسليم مزرعة' : (k === 'wholesale' ? 'جملة' : (k === 'estimate' ? 'تقديري' : 'تجزئة'));
+  }
   function essSourceOf(found, kind){
     if (kind === 'net'){
       var s0 = ((NET.data && NET.data.sources) || []).filter(function(x){ return x && x.id === 'cabinet-retail'; })[0] || {};
@@ -2065,59 +2077,110 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       return { name:'سوق العبور', kind:'جملة', date: found.date || sw.date || '' };
     }
     var d = (MORE[kind] && MORE[kind].data) || {};
-    var k = d.kind;
-    var label = (kind === 'basics-portal' && k === 'retail') ? 'متوسط مستهلك'
-      : (k === 'farm_gate' ? 'تسليم مزرعة' : (k === 'wholesale' ? 'جملة' : 'تجزئة'));
-    return { name: MORE_NAMES[kind] || d.source || 'مصدر', kind: label, date: d.bulletin_date || d.fetched_at || '' };
+    return { name: MORE_NAMES[kind] || d.source || 'مصدر', kind: essKindLabel(d.kind), date: d.bulletin_date || d.fetched_at || '' };
   }
-  function essPriceOf(found, kind){
-    var u = found.unit || '';
-    if (kind === 'net') return { p: fmt(found.avg), u: u };
-    if (typeof found.min === 'number' && typeof found.max === 'number') return { p: fmt(found.min)+'–'+fmt(found.max), u: u };
-    return { p: fmt(num(found.avg)), u: u };
+  function essRangeText(lo, hi){
+    return (typeof hi === 'number' && hi > lo) ? ('من ' + fmt(lo) + ' لـ ' + fmt(hi)) : fmt(lo);
   }
-  function essLine(found, kind, small){
-    var src = essSourceOf(found, kind), pr = essPriceOf(found, kind);
-    return '<div class="d'+(small ? ' faint' : '')+'">'+esc(src.name)+' · '+esc(src.kind)+' · '+
-      esc(src.date ? fmtDay(String(src.date).slice(0,10)) : 'من غير تاريخ')+
-      ' — <span dir="ltr" style="display:inline-block">'+pr.p+'</span> جنيه / '+esc(pr.u||'كيلو')+'</div>';
+  function essCandidates(it){
+    var out = [], pending = false, unknown = 0;
+    (it.pool || []).forEach(function(c){
+      var f = essFind(c.src, c.name);
+      if (f === null){ pending = true; return; }
+      if (!f) return;
+      var u = essUnit(f);
+      if (!u.known){ unknown++; return; }
+      out.push({ found:f, src:c.src, unit:u, name:c.name });
+    });
+    out.sort(function(a,b){ return a.unit.lo - b.unit.lo; });
+    return { list:out, pending:pending, unknown:unknown };
   }
   function essRow(it){
-    var picks = it.picks || [];
-    var main = null, mainKind = null, pending = false;
-    for (var i=0;i<picks.length;i++){
-      var f = essFind(picks[i].src, picks[i].name);
-      if (f === null){ pending = true; continue; }
-      if (f){ main = f; mainKind = picks[i].src; break; }
-    }
-    if (!main){
-      if (pending){
+    var c = essCandidates(it);
+    if (!c.list.length){
+      if (c.pending){
         return '<div class="item"><div class="grow"><div class="t">'+esc(it.n)+'</div><div class="d">بنجيب السعر…</div></div><div class="a"><span class="pill">…</span></div></div>';
       }
       return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(it.n)+'</div>'+
-        '<div class="d">مفيش سعر منشور للصنف ده في مصادرنا — مش بنكتب رقم تقديري مكانه</div></div>'+
+        '<div class="d">مفيش سعر منشور بحجم معروف للصنف ده — مش بنكتب رقم تقديري مكانه</div></div>'+
         '<div class="a"><span class="pill">مش متاح</span></div></div>';
     }
-    var src = essSourceOf(main, mainKind), pr = essPriceOf(main, mainKind);
-    var extras = '', doneMain = false;
-    picks.forEach(function(pk){
-      if (!doneMain && pk.src === mainKind){ doneMain = true; return; }
-      var f2 = essFind(pk.src, pk.name);
-      if (f2) extras += essLine(f2, pk.src, true);
-    });
+    var best = c.list[0], src = essSourceOf(best.found, best.src);
+    var note = '';
+    if (c.list.length > 1) note = '<div class="d faint">أرخص من بين '+c.list.length+' عرض · '+esc(best.name)+'</div>';
+    else if (best.name !== it.n) note = '<div class="d faint">'+esc(best.name)+'</div>';
+    if (c.unknown) note += '<div class="tiny faint">'+c.unknown+' عرض تاني بحجم مش معروف، مستبعد من المقارنة</div>';
     return '<div class="item"><div class="grow"><div class="t">'+esc(it.n)+' <span class="tag net">'+esc(src.kind)+'</span></div>'+
-      essLine(main, mainKind, false)+extras+'</div>'+
-      '<div class="a num"><span dir="ltr" style="display:inline-block">'+pr.p+'</span><small>جنيه / '+esc(pr.u||'كيلو')+'</small></div></div>';
+      '<div class="d">'+esc(src.name)+' · '+esc(src.date ? fmtDay(String(src.date).slice(0,10)) : 'من غير تاريخ')+'</div>'+
+      note+'</div>'+
+      '<div class="a num"><span dir="ltr" style="display:inline-block">'+essRangeText(best.unit.lo, best.unit.hi)+'</span><small>جنيه / '+esc(best.unit.base)+'</small></div></div>';
+  }
+  /* بقالة: من ملف العروض المتعددة (data/prices-basics.json) */
+  function basicsData(){
+    var d = MORE['basics'] && MORE['basics'].data;
+    return (d && Array.isArray(d.items)) ? d.items : null;
+  }
+  function offerRow(o){
+    var up = (typeof o.unit_price_min === 'number')
+      ? '<span dir="ltr" style="display:inline-block">'+essRangeText(o.unit_price_min, o.unit_price_max)+'</span><small>جنيه / '+esc(o.unit_price_unit || 'كيلو')+'</small>'
+      : '<small class="muted">سعر الوحدة مش معروف</small>';
+    var pack = (typeof o.price_min === 'number')
+      ? '<div class="d faint">العبوة: <span dir="ltr" style="display:inline-block">'+fmt(o.price_min)+(o.price_max && o.price_max > o.price_min ? '–'+fmt(o.price_max) : '')+'</span> جنيه'+(o.pack_text ? ' · '+esc(o.pack_text) : '')+'</div>'
+      : '';
+    return '<div class="item"><div class="grow"><div class="t" style="font-weight:600">'+esc(o.label || 'عرض')+'</div>'+
+      '<div class="d">'+esc(o.source || '')+' · '+esc(o.bulletin_date ? fmtDay(String(o.bulletin_date).slice(0,10)) : 'من غير تاريخ')+' · '+esc(essKindLabel(o.price_kind))+'</div>'+
+      pack+(o.note ? '<div class="tiny faint">'+esc(o.note)+'</div>' : '')+
+      (typeof o.unit_price_min !== 'number' && o.unit_price_reason ? '<div class="tiny faint">'+esc(o.unit_price_reason)+'</div>' : '')+
+      '</div><div class="a num">'+up+'</div></div>';
+  }
+  function basicsRow(it, idx){
+    var offers = (it.offers || []).slice();
+    var cmp = offers.filter(function(o){ return typeof o.unit_price_min === 'number'; });
+    cmp.sort(function(a,b){ return a.unit_price_min - b.unit_price_min; });
+    var pub = cmp.filter(function(o){ return o.price_kind !== 'estimate'; });
+    var pickPool = pub.length ? pub : cmp;
+    var cheap = pickPool.filter(function(o){ return o.id === it.cheapest_offer_id; })[0] || pickPool[0] || null;
+    var rest = offers.filter(function(o){ return cmp.indexOf(o) < 0; });
+    var ordered = cmp.concat(rest);
+    var unit = it.unit || (cheap && cheap.unit_price_unit) || 'كيلو';
+    if (!offers.length){
+      return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(it.name)+'</div>'+
+        '<div class="d">مفيش عرض منشور للصنف ده — مش بنكتب رقم تقديري مكانه</div></div>'+
+        '<div class="a"><span class="pill">مش متاح</span></div></div>';
+    }
+    var head = '';
+    if (cheap){
+      head = '<div class="item"><div class="grow"><div class="t">'+esc(it.name)+' <span class="tag net">'+esc(essKindLabel(cheap.price_kind))+'</span></div>'+
+        '<div class="d">'+esc(cheap.source || '')+' · '+esc(cheap.bulletin_date ? fmtDay(String(cheap.bulletin_date).slice(0,10)) : 'من غير تاريخ')+'</div>'+
+        '<div class="d faint">أرخص عرض: '+esc(cheap.label || '')+'</div>'+
+        (cheap.price_kind === 'estimate' ? '<div class="tiny faint">تقديري — بيختلف حسب المصدر والمكان</div>' : '')+'</div>'+
+        '<div class="a num"><span dir="ltr" style="display:inline-block">'+essRangeText(it.min, it.max)+'</span><small>جنيه / '+esc(unit)+'</small></div></div>';
+    } else {
+      head = '<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(it.name)+'</div>'+
+        '<div class="d">العروض المنشورة من غير حجم عبوة معروف — مش بنقارنها</div></div><div class="a"><span class="pill">مش متاح</span></div></div>';
+    }
+    var body = ordered.map(offerRow).join('');
+    var sub = (cmp.length ? cmp.length + ' عرض نقدر نقارنه' : 'مفيش عروض قابلة للمقارنة') + (rest.length ? ' · '+rest.length+' بحجم مش معروف' : '');
+    return head + drawer('off-' + idx, 'كل العروض', sub, '<div class="card">'+body+'</div>');
   }
   function essentialsSection(){
     var html = '';
-    ESS.forEach(function(g){
-      html += '<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">'+esc(g.g)+'</div>';
-      g.items.forEach(function(it){ html += essRow(it); });
-    });
+    var basics = basicsData();
+    html += '<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">بقالة</div>';
+    if (!basics){
+      html += '<div class="item"><div class="grow"><div class="t">بقالة</div><div class="d">'+(MORE['basics'] && MORE['basics'].err ? 'مش قادرين نجيب ملف البقالة دلوقتي' : 'بنجيب أسعار البقالة…')+'</div></div><div class="a"><span class="pill">…</span></div></div>';
+    } else {
+      basics.forEach(function(it, i){ html += basicsRow(it, i); });
+    }
+    html += '<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">بروتين</div>';
+    ESS_PROTEIN.forEach(function(it){ html += essRow(it); });
+    html += '<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">خضار أساسية</div>';
+    ESS_VEG.forEach(function(it){ html += essRow(it); });
+    html += '<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">فاكهة موسمية</div>';
+    ESS_FRUIT.forEach(function(it){ html += essRow(it); });
     return '<div class="sec"><h2 style="font-size:15px">الأساسيات</h2></div>'+
       '<div class="card">'+html+'</div>'+
-      '<div class="tiny faint" style="margin:6px 2px 0">كل صنف جنبه مصدره ونوع سعره وتاريخه. الصنف اللي مفيش له نشرة بيظهر «مش متاح» بدل أي رقم تقديري.</div>';
+      '<div class="tiny faint" style="margin:6px 2px 0">بنعرض أرخص سعر متاح لكل صنف، محسوب للكيلو أو للتر مش لسعر العبوة. جنب كل سعر مصدره ونوعه وتاريخه، وكل العروض والماركات في الدرج تحته مرتبة من الأرخص.</div>';
   }
 
   function wholesaleMarketSection(){
@@ -2219,9 +2282,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       moreSection('poultry','فراخ وبيض')+
       moreSection('meat','لحوم ومفروم')+
       moreSection('obour-fruit','فواكه موسمية (جملة)')+
-      moreSection('basics-carrefour','ماركات الأرز والزيت (تجزئة)')+
-      moreSection('basics-oil-ghee','زيوت وسمنة بالعبوة')+
-      moreSection('basics-portal','متوسطات البوابة (بقالة)')+
+      moreSection('basics','كل عروض البقالة (أرز/سكر/زيت/سمنة/فول)')+
       wholesaleMarketSection()+
       drawer('mk-net','أسعار من النت (تقريبي)', hasNet ? fmtDay(String(NET.data.updated_at||'').slice(0,10)) : 'مش متاحة', topCard)+
 
