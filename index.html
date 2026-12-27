@@ -171,6 +171,20 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .keypad button{height:52px;font-size:20px;font-weight:700}
 
+
+/* ---------- أدراج الرئيسية (Minimal Fintech) ---------- */
+.drw{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.drw-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:13px 14px;font:inherit;cursor:pointer;text-align:start}
+.drw-t{flex:1;font-size:13.5px;font-weight:800;color:var(--ink)}
+.drw-n{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.drw-c{display:grid;place-items:center;color:var(--muted);transition:transform .18s ease}
+.drw-c .ic{width:14px;height:14px}
+.drw.open .drw-c{transform:rotate(180deg)}
+.drw-b{display:none;padding:0 12px 12px}
+.drw.open .drw-b{display:block}
+.drw .card{box-shadow:none;border:0;padding:0;margin-top:0}
+.drw .grid2{margin-top:0}
+
 /* ---------- cards ---------- */
 .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid rgba(237,228,212,.7)}
 .card+.card{margin-top:12px}
@@ -778,10 +792,21 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function unmaskNodeText(node){
     if (node.__origText != null){ node.nodeValue = node.__origText; node.__origText = null; }
   }
+  /* الإخفاء بيغطي الأرصدة بس (العناصر المعلّمة .bal): المتبقي والإجماليات.
+     باقي الأرقام — مصاريف البنود والنسب والعدادات — بتفضل ظاهرة. */
+  function balNodes(){
+    var out = [];
+    if (!appEl) return out;
+    var roots = appEl.querySelectorAll('.bal');
+    for (var i=0;i<roots.length;i++){
+      var w = document.createTreeWalker(roots[i], NodeFilter.SHOW_TEXT, null), n;
+      while ((n = w.nextNode())) out.push(n);
+    }
+    return out;
+  }
   function applyMask(){
     if (!appEl) return;
-    var nodes = [], w = document.createTreeWalker(appEl, NodeFilter.SHOW_TEXT, null), n;
-    while ((n = w.nextNode())) nodes.push(n);
+    var nodes = balNodes();
     if (hiding()){
       nodes.forEach(maskNodeText);
       appEl.classList.add('masked');
@@ -790,13 +815,11 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       appEl.classList.remove('masked');
     }
   }
+  /* زرار العين بيبدّل الحالة: ظاهر ← مخفي ← ظاهر، ومفيش مؤقت بيغلب الزرار */
   function peek(){
-    if (!hideOn){ setHide(true); peekUntil = 0; }
-    else { peekUntil = Date.now() + 10000; }
     clearTimeout(peekTimer);
-    if (hideOn && peekUntil > Date.now()){
-      peekTimer = setTimeout(function(){ applyMask(); }, 10100);
-    }
+    peekUntil = 0;
+    setHide(!hideOn);
     render();
   }
 
@@ -1239,7 +1262,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
       '<div class="hero">'+
         '<div class="lbl">فاضل من مصروفك اللي حدده بابا</div>'+
-        '<div class="big num">'+fmt(rem)+'<span>ج.م</span></div>'+
+        '<div class="big num bal">'+fmt(rem)+'<span>ج.م</span></div>'+
         '<div class="split"><span>حدده بابا: <b class="num">'+fmt(fullBudget)+'</b></span><span>اتصرف: <b class="num">'+fmt(spent)+'</b></span></div>'+
         (fixedIn>0 ? '<div class="tiny" style="margin-top:6px;opacity:.9">الثابتة <b class="num">'+fmt(fixedIn)+'</b> محسوبة جوه المبلغ ده — المتاح للصرف <b class="num">'+fmt(b)+'</b></div>' : '')+
         '<div class="track"><i style="width:'+clamp(used,0,100)+'%"></i></div>'+
@@ -1249,46 +1272,75 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '<button class="addbtn" data-act="newexpense">'+icon('plus')+' سجلي مصروف</button>'+
       '<button class="btn ghost block" style="margin-top:8px" data-act="newinvoice">'+icon('cart','sm')+' صوّر فاتورة السوبر ماركت</button>'+
 
-      (al.length ? '<div class="card" style="margin-top:14px;background:#fff">'+
-        '<div class="row" style="margin-bottom:4px">'+icon('bell','sm')+'<b style="font-size:14px">تنبيهات</b></div>'+
-        al.slice(0,3).map(function(a){
+      (ups.length ? '<div class="sec"><h2>أقرب التزامين</h2>'+(ups.length>2?'<button class="link" data-act="drw" data-val="allu">كل الالتزامات '+icon('back','sm')+'</button>':'')+'</div>'+
+        '<div class="card">'+ups.slice(0,2).map(function(u){
+          return '<div class="item"><div class="eicon bills" style="width:36px;height:36px;border-radius:12px">'+icon('cal','sm')+'</div>'+
+            '<div class="grow"><div class="t">'+esc(u.name)+'</div><div class="d">'+(u.daysLeft===0?'النهاردة':'باقي '+u.daysLeft+' يوم')+(u.day?' — يوم '+u.day:'')+'</div></div>'+
+            '<div class="a num">'+EG(u.amount)+'</div></div>';
+        }).join('')+'</div>' : '')+
+
+      (ups.length>2 ? drawer('allu','كل الالتزامات القادمة', ups.length+' بند',
+        '<div class="card" style="margin-top:0">'+ups.slice(2).map(function(u){
+          return '<div class="item"><div class="grow"><div class="t">'+esc(u.name)+'</div><div class="d">باقي '+u.daysLeft+' يوم</div></div>'+
+            '<div class="a num">'+EG(u.amount)+'</div></div>';
+        }).join('')+'</div>') : '')+
+
+      ratesCard()+
+
+      drawer('stats','معدلات الشهر','6 أرقام',
+        '<div class="grid2" style="margin-top:10px">'+
+          statCard('مصروف النهاردة', EG(todaySpent), 'مجموع مصاريف '+fmtDay(todayISO())+'', 'orange')+
+          statCard('متوسط الإنفاق اليومي', EG(avg), 'المصروف ÷ '+today+' يوم من الدورة', '')+
+          statCard('متاح لك كل يوم', EG(Math.max(0,perDay)), fmt(rem)+' ÷ '+daysLeft+' يوم', 'green')+
+          statCard('مصاريف الأولاد', EG(kidsSpent), 'مصروفهم + الدروس من أول الدورة', '')+
+          statCard('الأكل والشرب', EG(foodSpent), 'ظرف الأكل من أول الدورة', '')+
+          statCard('متوقع لسه', EG(expd), 'مسجل «متوقع» ولسه ما اتدفعش', '')+
+        '</div>')+
+
+      drawer('env','أظرف الشهر', EG(b),
+        '<div class="card" style="margin-top:10px">'+envRows+'</div>')+
+
+      (al.length ? drawer('alerts','تنبيهات', al.length+' تنبيه',
+        '<div class="card" style="margin-top:10px">'+al.slice(0,3).map(function(a){
           var bg = a.c==='bad' ? 'var(--danger-l)' : (a.c==='warn' ? 'var(--orange-l)' : 'var(--emerald-l)');
           var col = a.c==='bad' ? 'var(--danger)' : (a.c==='warn' ? '#8A5520' : '#205C46');
           return '<div style="background:'+bg+';color:'+col+';border-radius:12px;padding:9px 11px;margin-top:8px">'+
             '<b style="font-size:13px">'+esc(a.t)+'</b><div class="tiny" style="opacity:.9;margin-top:2px">'+esc(a.d)+'</div></div>';
-        }).join('')+'</div>' : '')+
+        }).join('')+'</div>') : '')+
 
-      '<div class="grid2" style="margin-top:14px">'+
-        statCard('مصروف النهاردة', EG(todaySpent), 'مجموع مصاريف '+fmtDay(todayISO())+'', 'orange')+
-        statCard('متوسط الإنفاق اليومي', EG(avg), 'المصروف ÷ '+today+' يوم من الدورة', '')+
-        statCard('متاح لك كل يوم', EG(Math.max(0,perDay)), fmt(rem)+' ÷ '+daysLeft+' يوم (من النهاردة لآخر الدورة)', 'green')+
-        statCard('مصاريف الأولاد', EG(kidsSpent), 'مصروفهم + الدروس من أول الدورة', '')+
-        statCard('الأكل والشرب', EG(foodSpent), 'ظرف الأكل من أول الدورة', '')+
-        statCard('متوقع لسه', EG(expd), 'مصاريف مسجلها «متوقع» ولسه ما اتدفعتش', '')+
-      '</div>'+
+      drawer('recent','آخر المصاريف', recent.length ? recent.length+' مصروف' : 'مفيش',
+        (recent.length ? '<div class="card" style="margin-top:10px">'+recent.map(expRow).join('')+'</div>' :
+          '<div class="card" style="margin-top:10px"><div class="empty"><div class="em">🧾</div><p>لسه مفيش مصاريف مسجلة الشهر ده.</p></div></div>'))+
 
-      '<div class="sec"><h2>أظرف الشهر</h2><button class="link" data-act="go" data-val="envelopes">كل الأظرف '+icon('back','sm')+'</button></div>'+
-      '<div class="card">'+envRows+'</div>'+
-
-      (ups.length ? '<div class="sec"><h2>الالتزامات القادمة</h2></div>'+
-        '<div class="card">'+ups.map(function(u){
-          return '<div class="item"><div class="eicon bills" style="width:36px;height:36px;border-radius:12px">'+icon('cal','sm')+'</div>'+
-            '<div class="grow"><div class="t">'+esc(u.name)+'</div><div class="d">'+(u.daysLeft===0?'النهاردة':'باقي '+u.daysLeft+' يوم')+' — يوم '+u.day+'</div></div>'+
-            '<div class="a num">'+EG(u.amount)+'</div></div>';
-        }).join('')+'</div>' : '')+
-
-      '<div class="sec"><h2>آخر المصاريف</h2><button class="link" data-act="go" data-val="expenses">الكل '+icon('back','sm')+'</button></div>'+
-      (recent.length ? '<div class="card">'+recent.map(expRow).join('')+'</div>' :
-        '<div class="card"><div class="empty"><div class="em">🧾</div><p>لسه مفيش مصاريف مسجلة الشهر ده.<br>ابدئي بـ«سجلي مصروف» وكل حاجة هتتحسب لوحدها.</p></div></div>')+
-
-      (pspent > 0 ? '<div class="card" style="margin-top:14px"><div class="between">'+
-        '<div><div class="small muted">مقارنة بالدورة اللي فاتت ('+cycleLabel(pmk)+')</div>'+
+      (pspent > 0 ? drawer('cmp','مقارنة بالدورة اللي فاتت', EG(pspent),
+        '<div class="card" style="margin-top:10px"><div class="between">'+
+        '<div><div class="small muted">'+cycleLabel(pmk)+'</div>'+
         '<div style="font-weight:800;font-size:16px;margin-top:2px" class="num">'+EG(pspent)+'</div></div>'+
         '<div style="text-align:left"><div class="tag '+(diff>0?'exp':'paid')+'">'+(diff>0?'+':'')+fmt(diff)+' ج.م</div>'+
-        '<div class="tiny muted" style="margin-top:4px">'+(diff>0?'صرفتي أكتر':'صرفتي أقل')+'</div></div></div></div>' : '')+
+        '<div class="tiny muted" style="margin-top:4px">'+(diff>0?'صرفتي أكتر':'صرفتي أقل')+'</div></div></div></div>') : '')+
 
       '<div class="note info" style="margin-top:16px">'+icon('info','sm')+' البيانات محفوظة على الجهاز ده بس. خدي نسخة احتياطية من الإعدادات كل فترة.</div>'+
       '<div style="height:8px"></div>';
+  }
+
+  var DRW_KEY = 'tadbira.drawers';
+  var drawers = (function(){ try { return JSON.parse(localStorage.getItem(DRW_KEY) || '{}') || {}; } catch(e){ return {}; } })();
+  function drwOpen(id){ return !!drawers[id]; }
+  function drwToggle(id){
+    drawers[id] = !drawers[id];
+    try { localStorage.setItem(DRW_KEY, JSON.stringify(drawers)); } catch(e){}
+    var el = document.querySelector('[data-drw="'+id+'"]');
+    if (el) el.classList.toggle('open', !!drawers[id]);
+  }
+  function drawer(id, title, note, body){
+    return '<section class="drw '+(drwOpen(id)?'open':'')+'" data-drw="'+id+'">'+
+      '<button class="drw-h" data-act="drw" data-val="'+id+'">'+
+        '<span class="drw-t">'+esc(title)+'</span>'+
+        (note ? '<span class="drw-n">'+esc(note)+'</span>' : '')+
+        '<span class="drw-c">'+icon('down','sm')+'</span>'+
+      '</button>'+
+      '<div class="drw-b">'+body+'</div>'+
+    '</section>';
   }
 
   function statCard(k, v, h, cls){
@@ -1355,12 +1407,12 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   }
 
   function hideCard(){
-    return '<div class="sec"><h2>إخفاء المبالغ</h2></div>'+
+    return '<div class="sec"><h2>إخفاء الأرصدة</h2></div>'+
       '<div class="card">'+
-        '<div class="between"><div><div style="font-weight:700;font-size:14px">إخفاء الأرقام بالنجوم</div>'+
+        '<div class="between"><div><div style="font-weight:700;font-size:14px">إخفاء الأرصدة بالنجوم</div>'+
           '<div class="tiny muted">ده إعداد على الجهاز ده بس — مش بيتزامن.</div></div>'+
           '<button class="chip '+(hideOn?'on':'')+'" data-act="hideToggle">'+(hideOn?'مفعّل':'مقفول')+'</button></div>'+
-        '<div class="tiny muted" style="margin-top:8px;line-height:1.8">زر العين في أول كل شاشة بيوريك المبالغ ١٠ ثواني وبعدها بترجع تتخبى لوحدها.</div>'+
+        '<div class="tiny muted" style="margin-top:8px;line-height:1.8">زر العين في أول كل شاشة بيخفي الرصيد المتبقي والإجماليات بس. مصاريف البنود والنسب بتفضل ظاهرة. كل دوسة تبدّل: يخفي أو يورّي.</div>'+
       '</div>';
   }
 
@@ -1811,6 +1863,36 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     return { count:S.prices.length, last:last || null, items:new Set(S.prices.map(function(p){ return p.item; })).size };
   }
 
+  function wholesaleMarketSection(){
+    var all = NET.data && Array.isArray(NET.data.wholesale_items) ? NET.data.wholesale_items.filter(function(x){
+      return x && x.date && x.source_id === 'obour-wholesale' && x.name && x.unit && typeof x.min === 'number' && typeof x.max === 'number';
+    }) : [];
+    if (!all.length) return '';
+    var sources = NET.data && Array.isArray(NET.data.sources) ? NET.data.sources : [];
+    var src = sources.filter(function(x){ return x && x.id === 'obour-wholesale'; })[0] || {label:'سعر الجملة في سوق العبور',name:'سوق العبور',date:all[0].date,url:''};
+    var coreNames = ['طماطم','بطاطس','بصل أحمر','خيار بلدى','ليمون بلدى','برتقال بلدى','تفاح جولدن','موز بلدى'];
+    var core = coreNames.map(function(name){ return all.filter(function(x){ return x.name === name; })[0]; }).filter(Boolean);
+    var coreIds = core.map(function(x){ return x.id; });
+    var rest = all.filter(function(x){ return coreIds.indexOf(x.id) < 0; });
+    var row = function(x){
+      var pct = typeof x.change_pct === 'number' ? x.change_pct : null;
+      var color = pct === null ? '' : (pct > 0 ? 'var(--danger)' : (pct < 0 ? 'var(--emerald-d)' : 'var(--muted)'));
+      var change = pct === null ? '' : '<small title="التغير محسوب من منتصف النطاق مقارنة بالنشرة السابقة" style="color:'+color+'">'+(pct > 0 ? '▲ '+fmt(pct,0)+'%' : (pct < 0 ? '▼ '+fmt(Math.abs(pct),0)+'%' : 'ثابت'))+'</small>';
+      return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+' <span class="tag net">جملة</span></div><div class="d">'+esc(src.label||'سعر الجملة في سوق العبور')+' · '+esc(x.unit)+' · '+esc(fmtDay(x.date))+'</div></div><div class="a num">'+fmt(x.min)+'–'+fmt(x.max)+'<small>جنيه / '+esc(x.unit)+'</small>'+change+'</div></div>';
+    };
+    var zeros = rest.filter(function(x){ return x.min === 0 || x.max === 0; }).length;
+    var zeroNote = zeros ? '<div class="tiny faint" style="margin:8px 0">في '+zeros+' صنفًا أحد طرفي النطاق فيها صفر كما ورد من المصدر؛ ده مش معناه إن الصنف مجاني.</div>' : '';
+    var sourceHref = /^https?:\/\//i.test(String(src.url||'')) ? '<a href="'+esc(src.url)+'" target="_blank" rel="noopener" style="color:#2C4560">'+esc(src.name||'سوق العبور')+'</a>' : esc(src.name||'سوق العبور');
+    var age = Date.parse(String(src.date||all[0].date).slice(0,10));
+    var old = !isNaN(age) && ((Date.now()-age)/86400000)>2;
+    return '<div class="sec"><h2 style="font-size:15px">سعر الجملة في سوق العبور</h2></div>'+
+      '<div class="card" style="background:#EFF3F9;border-color:#D9E3F0"><div class="small" style="color:#3D5A7A;line-height:1.7">'+sourceHref+' · آخر نشرة '+esc(fmtDay(src.date||all[0].date))+' · '+all.length+' صنف</div>'+
+      (old ? '<div class="note warn" style="margin-top:8px">دي آخر نشرة متاحة بتاريخ '+esc(fmtDay(src.date||all[0].date))+'، مش أسعار النهاردة.</div>' : '')+
+      '<div class="tiny faint" style="margin-top:6px">نطاقات جملة، مش أسعار تجزئة. التغير محسوب من منتصف النطاق مقارنة بالنشرة السابقة.</div></div>'+
+      (core.length ? '<div class="sec"><h2 style="font-size:15px">الأساسيات</h2></div><div class="card">'+core.map(row).join('')+'</div>' : '')+
+      (rest.length ? '<details class="card" style="margin-top:8px"><summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:var(--ink);padding:4px 0"><span>باقي أصناف الخضار والفاكهة والأسماك</span><span class="tiny muted">'+rest.length+' صنف</span></summary>'+zeroNote+'<div style="margin-top:8px">'+rest.map(row).join('')+'</div></details>' : '');
+  }
+
   function screenMarket(){
     var st = marketStats();
     var ageD = netAgeDays();
@@ -1880,6 +1962,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<button class="iconbtn" data-act="newprice" style="margin-top:8px">'+icon('plus')+'</button></div>'+
 
       topCard+
+      wholesaleMarketSection()+
 
       '<button class="btn primary block" style="margin-top:12px" data-act="newprice">'+icon('plus','sm')+' سجلي سعر من السوق</button>'+
 
@@ -1895,7 +1978,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
             '<div class="a num">'+EGp(x.avg)+'<small>تقريبي</small></div></div>';
         }).join('')+'</div>' : '')+
 
-      '<div class="note info" style="margin-top:16px">الأسعار التقريبية بتتحدث مرة في اليوم من المصدر المكتوب فوق. أي سعر مكتوب جنبه تاريخه — ولو قديم، بيتقالك.'+
+      '<div class="note info" style="margin-top:16px">الأسعار التقريبية بتتحدث من المصادر المكتوبة فوق، وكل سعر ليه تاريخ واضح. الأصناف اللي ملهاش سعر منشور بتظهر من غير رقم؛ مفيش سعر متقدّر.'+
         (st.count ? ' وعندك '+st.count+' سعر مسجل بإيدك.' : '')+'</div>';
   }
 
@@ -2268,7 +2351,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
     var numCard = function(label, val, cls, hint){
       return '<div class="n '+(cls||'')+'"><div class="k">'+esc(label)+'</div>'+
-        '<div class="v num">'+fmt(val)+'</div>'+(hint ? '<div class="h">'+esc(hint)+'</div>' : '')+'</div>';
+        '<div class="v num'+(/\bbal\b/.test(cls||'')?' bal':'')+'">'+fmt(val)+'</div>'+(hint ? '<div class="h">'+esc(hint)+'</div>' : '')+'</div>';
     };
 
     return ''+
@@ -2276,10 +2359,10 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '<div><div class="nm">شيّال الحمول</div><div class="sl">عشان كل مسؤولية تبقى محسوبة</div></div></div>'+
 
       '<div class="dadnums">'+
-        numCard('المتبقي من دخلك', free, 'hero-n', inc > 0
+        numCard('المتبقي من دخلك', free, 'hero-n bal', inc > 0
             ? ('الدخل '+fmt(inc)+' − ماما '+fmt(b)+(ffMom ? ' (الثابتة جوه ماما)' : ' − ثابتة '+fmt(fixedTot))+' − مستحق '+fmt(dueExtra)+' − مصاريفك '+fmt(mySpent))
             : 'حدّد دخلك الأول')+
-        numCard('إجمالي الدخل', inc, '', 'الشهر ده')+
+        numCard('إجمالي الدخل', inc, 'bal', 'الشهر ده')+
         numCard('إجمالي الالتزامات', oblig, 'gold', ffMom
             ? ('ماما '+fmt(b)+' + مستحق '+fmt(dueExtra)+' · الثابتة جوه ظرف ماما')
             : ('ماما '+fmt(b)+' + ثابتة '+fmt(fixedTot)+' + مستحق '+fmt(dueExtra)))+
@@ -2612,7 +2695,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '<div class="top"><div class="grow"><h1>مصاريفي</h1><div class="sub">'+cycleLabel(mk)+'</div></div></div>'+
       '<div class="card">'+
         '<div class="between"><span class="small muted">اتصرف في الدورة</span><b class="num" style="font-size:19px">'+EG(sp)+'</b></div>'+
-        '<div class="between" style="margin-top:6px"><span class="small muted">المتبقي معاك بعد المصاريف</span><span class="num">'+EG(al)+'</span></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">المتبقي معاك بعد المصاريف</span><span class="num bal">'+EG(al)+'</span></div>'+
       '</div>'+
       '<button class="btn primary block" style="margin-top:12px" data-act="newexpense">'+icon('plus','sm')+' سجل مصروف</button>'+
       '<div class="sec"><h2>كل المصاريف</h2><span class="small muted num">'+list.length+'</span></div>'+
@@ -2639,7 +2722,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '<div class="card">'+
         '<div class="between"><span class="small muted">'+(fixedFromMom() ? 'المتاح لماما في الدورة (بعد الثابتة)' : 'اللي خصصته لماما في الدورة')+'</span><b class="num" style="font-size:20px">'+EG(al)+'</b></div>'+
         '<div class="between" style="margin-top:6px"><span class="small muted">اتصرف</span><span class="num">'+EG(sp)+'</span></div>'+
-        '<div class="between" style="margin-top:6px"><span class="small muted">فاضل</span><b class="num" style="'+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</b></div>'+
+        '<div class="between" style="margin-top:6px"><span class="small muted">فاضل</span><b class="num bal" style="'+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</b></div>'+
         '<div class="mini"><i class="'+(sp>al?'over':(pct(sp,al)>=80?'warn':''))+'" style="width:'+clamp(pct(sp,al),0,100)+'%"></i></div>'+
         '<div class="tiny muted" style="margin-top:8px">'+Math.round(pct(sp,al))+'% من اللي خصصته · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+'</div>'+
       '</div>'+
@@ -3355,7 +3438,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       case 'lockwho': lockWho = (val === 'dad') ? 'dad' : 'mom'; lockPin = ''; renderLock(); break;
       case 'lockpad': lockPad(val); break;
       case 'peek': peek(); break;
-      case 'hideToggle': setHide(!hideOn); peekUntil = 0; render(); toast(hideOn ? 'المبالغ بتتخبى' : 'المبالغ ظاهرة'); break;
+      case 'hideToggle': setHide(!hideOn); peekUntil = 0; render(); toast(hideOn ? 'الأرصدة بتتخبى' : 'الأرصدة ظاهرة'); break;
+      case 'drw': drwToggle(val); break;
       case 'forceupdate':
         toast('بنحدّث…');
         (function(){
