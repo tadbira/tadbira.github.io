@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T01:26:00+02:00",
+  "updated_at": "2026-12-27T00:11:00+02:00",
   "source_name": "بوابة الأسعار المحلية والعالمية - مركز المعلومات ودعم اتخاذ القرار",
-  "source_url": "https://www.almasryalyoum.com/news/details/4448620",
+  "source_url": "https://www.almasryalyoum.com/news/details/4449390",
   "note": "متوسطات تجزئة تقريبية",
   "items": [
     {
@@ -32,13 +32,19 @@
       "id": "item-e59f90f10a47",
       "name": "السكر المعبأ",
       "unit": "كيلو",
-      "avg": 34.26
+      "avg": 34.27
     },
     {
       "id": "item-4fe430337df1",
       "name": "المكرونة السائبة",
       "unit": "كيلو",
       "avg": 28.4
+    },
+    {
+      "id": "item-5c33d05ac151",
+      "name": "الشاي",
+      "unit": "كيلو",
+      "avg": 239.05
     },
     {
       "id": "item-52c2ba0ed4c0",
