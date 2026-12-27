@@ -934,6 +934,72 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     if (who !== mode()) unlocked[who] = false;
     persist(); queueSync();
   }
+  /* ---------- قوة الكود + البصمة (WebAuthn) ---------- */
+  function pinProblem(pin){
+    if (!/^[0-9]{6}$/.test(pin)) return 'الكود لازم ٦ أرقام بالظبط';
+    if (/^(\d)\1{5}$/.test(pin)) return 'مينفعش ٦ أرقام زي بعض';
+    var asc = '0123456789', desc = '9876543210';
+    if (asc.indexOf(pin) >= 0 || desc.indexOf(pin) >= 0) return 'مينفعش أرقام متسلسلة زي 123456';
+    if (/^(\d\d)\1\1$/.test(pin)) return 'مينفعش نمط متكرر زي 121212';
+    if (/^(\d{3})\1$/.test(pin)) return 'مينفعش نمط متكرر زي 123123';
+    return null;
+  }
+  function pbkdf2Pin(pin, salt){
+    var enc = new TextEncoder();
+    return window.crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveBits'])
+      .then(function(k){
+        return window.crypto.subtle.deriveBits({ name:'PBKDF2', salt:enc.encode(salt), iterations:120000, hash:'SHA-256' }, k, 256);
+      }).then(hexBuf);
+  }
+  function verifyPin(pin, c){
+    var fn = (c && c.a === 'pbkdf2') ? pbkdf2Pin : hashPin;
+    return fn(pin, c.s).then(function(h){ return h === c.h; });
+  }
+  function setCodeStrong(who, pin){
+    if (!S.codes) S.codes = {};
+    var salt = newSalt();
+    return pbkdf2Pin(pin, salt).then(function(h){
+      S.codes[who] = { h:h, s:salt, a:'pbkdf2', upd:Date.now() };
+      if (who !== mode()) unlocked[who] = false;
+      persist(); queueSync();
+      return true;
+    });
+  }
+  /* WebAuthn — بصمة/Face ID على الجهاز */
+  var WA_KEY = 'tadbira.webauthn';
+  function waCred(){ try { return JSON.parse(localStorage.getItem(WA_KEY) || 'null'); } catch(e){ return null; } }
+  function waSupported(){ return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create); }
+  function waPlatform(){
+    if (!waSupported() || !window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return Promise.resolve(false);
+    return window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function(){ return false; });
+  }
+  function b64u(buf){ return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function unb64u(s){ s = String(s).replace(/-/g,'+').replace(/_/g,'/'); var p = atob(s); var a = new Uint8Array(p.length); for (var i=0;i<p.length;i++) a[i] = p.charCodeAt(i); return a.buffer; }
+  function waRegister(){
+    var uid = new Uint8Array(16); window.crypto.getRandomValues(uid);
+    return navigator.credentials.create({ publicKey: {
+      challenge: window.crypto.getRandomValues(new Uint8Array(32)),
+      rp: { name:'تدبيرة', id: location.hostname },
+      user: { id: uid, name: 'tadbira-' + mode(), displayName: 'تدبيرة' },
+      pubKeyCredParams: [{ type:'public-key', alg:-7 }, { type:'public-key', alg:-257 }],
+      authenticatorSelection: { authenticatorAttachment:'platform', userVerification:'required', residentKey:'preferred' },
+      timeout: 60000, attestation:'none'
+    }}).then(function(cred){
+      if (!cred) throw new Error('no-cred');
+      localStorage.setItem(WA_KEY, JSON.stringify({ id:b64u(cred.rawId), at:Date.now() }));
+      return true;
+    });
+  }
+  function waVerify(){
+    var c = waCred();
+    if (!c) return Promise.reject(new Error('no-cred'));
+    return navigator.credentials.get({ publicKey: {
+      challenge: window.crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials: [{ type:'public-key', id: unb64u(c.id) }],
+      userVerification: 'required', timeout: 60000
+    }}).then(function(a){ return !!a; });
+  }
+
   function armIdle(){
     clearTimeout(idleTimer);
     idleTimer = setTimeout(function(){
@@ -943,6 +1009,18 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       if (!unlockedOk(mode())){ lockOpen = true; lockWho = mode(); lockPin = ''; }
       if (lockOpen) render();
     }, 60000);
+  }
+  function armIdleCfg(){
+    clearTimeout(idleTimer);
+    var m = num((S.security || {}).autoMin) || 0;
+    if (!m) return;
+    idleTimer = setTimeout(function(){
+      if (!codesExist()) return;
+      if (hasCode('mom')) unlocked.mom = false;
+      if (hasCode('dad')) unlocked.dad = false;
+      if (!unlockedOk(mode())){ lockOpen = true; lockWho = mode(); lockPin = ''; }
+      if (lockOpen) render();
+    }, Math.max(1000, m * 60000));
   }
 
   function modeBar(){
@@ -999,6 +1077,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     appEl.innerHTML = '<div class="screen">'+modeBar()+html+'</div>';
     renderNav();
     applyMask();
+    if (document.getElementById('wa-state')) waPaint();
     if (html.indexOf('ratescard') >= 0) setTimeout(ratesAuto, 60);
   }
 
@@ -1030,6 +1109,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
             return '<button data-act="lockpad" data-val="'+k+'">'+k+'</button>';
           }).join('')+
         '</div>'+
+        (waCred() ? '<button class="btn ghost block" style="margin-top:10px" data-act="wunlock">افتح بالبصمة / Face ID</button>' : '')+
       '</div>'+
       '<div class="tiny muted center" style="margin-top:14px">نسيت الكود؟ بابا يقدر يغيّره من إعداداته.</div>';
     appEl.innerHTML = '<div class="screen">'+body+'</div>';
@@ -1054,19 +1134,23 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var who = lockWho === 'dad' ? 'dad' : 'mom', pin = lockPin;
     var c = codeOf(who);
     if (!c || !c.h){ unlocked[who] = true; lockOpen = false; lockPin = ''; setMode(who); return; }
-    hashPin(pin, c.s).then(function(h){
-      if (h === c.h){
-        unlocked[who] = true; lockOpen = false; lockPin = ''; lockFails = 0;
-        armIdle();
+    verifyPin(pin, c).then(function(ok){
+      if (ok){
+        unlocked[who] = true; lockOpen = false; lockPin = ''; lockFails = 0; lockUntil = 0;
+        armIdleCfg();
+        if (!c.a) setCodeStrong(who, pin);   // ترقية الكود القديم لتخزين أقوى
         setMode(who);
         toast('أهلاً بيك');
       } else {
         lockFails++; lockPin = '';
-        if (lockFails >= 5){ lockUntil = Date.now() + 30000; lockFails = 0; }
+        if (lockFails >= 3){
+          var wait = Math.min(300000, 5000 * Math.pow(2, lockFails - 3));
+          lockUntil = Date.now() + wait;
+        }
         renderLock();
         toast('الكود غلط');
       }
-    });
+    }, function(){ lockPin = ''; renderLock(); toast('مش قادرين نتحقق من الكود'); });
   }
 
   function renderNav(){
@@ -2146,14 +2230,20 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       (typeof o.unit_price_min !== 'number' && o.unit_price_reason ? '<div class="tiny faint">'+esc(o.unit_price_reason)+'</div>' : '')+
       '</div><div class="a num">'+up+'</div></div>';
   }
+  function sizeText(cls){
+    if (!cls || cls === 'unknown') return 'حجم غير محدد';
+    return String(cls).replace(/kg/i, ' كيلو').replace(/l$/i, ' لتر').replace(/l(?![a-z])/i, ' لتر').trim();
+  }
   function basicsGroups(it){
     var groups = {}, order = [];
     (it.offers || []).forEach(function(o){
       var known = typeof o.unit_price_min === 'number';
-      var size = known ? (Math.round((o.pack_size || 0) * 100) / 100) : null;
-      var key = known ? ('s' + size) : 'u';
+      var vk = o.variant_key || it.variant_key || 'na';
+      var sc = known ? (o.size_class || 'unknown') : 'unknown';
+      var key = vk + '|' + sc;
       if (!groups[key]){
-        groups[key] = { key:key, size:size, unit:o.unit_price_unit || it.unit || 'كيلو', offers:[] };
+        groups[key] = { key:key, variant:o.variant_label || it.name, size:(sc === 'unknown' ? null : sc),
+                        unit:o.unit_price_unit || it.unit || 'كيلو', offers:[] };
         order.push(key);
       }
       groups[key].offers.push(o);
@@ -2169,12 +2259,12 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     });
     out.sort(function(a,b){
       if (b.cmp.length !== a.cmp.length) return b.cmp.length - a.cmp.length;
-      return (a.size === null ? 9999 : a.size) - (b.size === null ? 9999 : b.size);
+      return String(a.variant).localeCompare(String(b.variant), 'ar');
     });
     return out;
   }
   function basicsGroupRow(it, g, idx, total){
-    var title = it.name + (g.size === null ? ' · حجم غير محدد' : ' · ' + fmt(g.size) + ' ' + g.unit);
+    var title = g.variant + ' · ' + sizeText(g.size);
     if (!g.cheap){
       return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(title)+'</div>'+
         '<div class="d">مفيش سعر منشور بحجم معروف للصنف ده — مش بنكتب رقم تقديري مكانه</div></div>'+
@@ -2188,7 +2278,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       (cheap.price_kind === 'estimate' ? '<div class="tiny faint">تقديري — بيختلف حسب المصدر والمكان</div>' : '')+
       '</div>'+
       '<div class="a num"><span dir="ltr" style="display:inline-block">'+essRangeText(g.lo, g.hi)+'</span><small>جنيه / '+esc(g.unit)+'</small></div></div>';
-    var sub = g.cmp.length + ' عرض في نفس الحجم' + (g.offers.length > g.cmp.length ? ' · '+(g.offers.length - g.cmp.length)+' بحجم مش معروف' : '');
+    var sub = g.cmp.length + ' عرض في نفس النوع والحجم' + (g.offers.length > g.cmp.length ? ' · '+(g.offers.length - g.cmp.length)+' من غير وزن مذكور' : '');
     return head + drawer('off-' + idx, 'كل العروض', sub, '<div class="card">'+g.offers.map(offerRow).join('')+'</div>');
   }
   function basicsRows(it, startIdx){
@@ -2568,8 +2658,10 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '<div class="between"><span class="small muted">كود بابا</span><b class="small">'+(hasCode('dad')?'مفعّل':'مفيش')+'</b></div>'+
       '<div class="between" style="margin-top:6px"><span class="small muted">كود ماما</span><b class="small">'+(hasCode('mom')?'مفعّل':'مفيش')+'</b></div>'+
       '<button class="btn ghost block" style="margin-top:10px" data-act="opencodes" data-val="'+mode()+'">تعيين أو تغيير الكود</button>'+
-      '<div class="between" style="margin-top:14px"><span class="small muted">البصمة / Face ID</span><b class="small muted">مش متاح بعد</b></div>'+
-      '<div class="tiny faint">مش بنقول إنها شغالة قبل ما تتجرب على جهاز بيدعمها.</div>'+
+      '<div class="between" style="margin-top:14px"><span class="small muted">البصمة / Face ID</span><b class="small" id="wa-state">بنتأكد…</b></div>'+
+      '<div id="wa-actions" style="margin-top:8px"></div>'+
+      '<div class="tiny faint">البصمة بتتأكد على الجهاز نفسه. دي حماية من حد يفتح موبايلك، مش حماية من حد عنده ملفاتك.</div>'+
+      '<div class="tiny faint">الكود لازم ٦ أرقام، ومش بنقبل أرقام زي بعض أو متسلسلة أو نمط متكرر. بعد ٣ محاولات غلط بيقفل الكود لفترة بتطول كل مرة.</div>'+
       '<div class="sec"><h2 style="font-size:14px">القفل التلقائي</h2></div>'+
       '<div class="row" style="flex-wrap:wrap;gap:6px">'+opts.map(function(o){
         return '<button class="chip '+(num(sec.autoMin)===o[0]?'on':'')+'" data-act="secauto" data-val="'+o[0]+'">'+o[1]+'</button>';
@@ -2583,6 +2675,31 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '<div class="tiny faint" style="margin-top:10px;line-height:1.7">سياسة الخصوصية: بياناتك محفوظة على جهازك، ومفيش أي رقم مالي بيتبعت لأي حد. لو المزامنة مفعّلة، نسخة بتتبعت لسيرفر Supabase بكود البيت، وتقدر تقفلها من درج المزامنة.</div>'+
     '</div>';
   }
+  function waPaint(){
+    var st = document.getElementById('wa-state'), act = document.getElementById('wa-actions');
+    if (!st || !act) return;
+    var cred = waCred();
+    if (!waSupported()){
+      st.textContent = 'الجهاز أو المتصفح مش بيدعم البصمة';
+      act.innerHTML = '<div class="tiny faint">هتقدر تدخل بالكود.</div>';
+      return;
+    }
+    waPlatform().then(function(ok){
+      if (!ok){
+        st.textContent = 'مفيش بصمة متاحة للمتصفح على الجهاز ده';
+        act.innerHTML = '<div class="tiny faint">لو ضفت بصمة في إعدادات الموبايل وفتحت التطبيق تاني، هتظهر هنا.</div>';
+        return;
+      }
+      if (cred){
+        st.textContent = 'مسجّلة على الجهاز ده';
+        act.innerHTML = '<button class="btn ghost block" data-act="waclear">شيل البصمة</button>';
+      } else {
+        st.textContent = 'مش مسجّلة';
+        act.innerHTML = '<button class="btn primary block" data-act="waregister">سجّل البصمة على الجهاز ده</button>';
+      }
+    });
+  }
+
   /* قفل تلقائي + قفل عند الرجوع */
   var secLastAct = Date.now(), secAwayAt = 0;
   function secLockNow(){
@@ -3898,6 +4015,25 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       case 'secauto': S.security = S.security || {}; S.security.autoMin = num(val)||0; persist(); render(); toast(S.security.autoMin ? ('هيقفل بعد '+S.security.autoMin+' دقيقة') : 'القفل التلقائي مقفول'); break;
       case 'seconresume': S.security = S.security || {}; S.security.onResume = (S.security.onResume === false); persist(); render(); toast(S.security.onResume !== false ? 'هيقفل لما ترجع للتطبيق' : 'مش هيقفل لما ترجع'); break;
       case 'opencodes': openCodes(val || mode()); break;
+      case 'waregister':
+        if (!waSupported()){ toast('المتصفح مش بيدعم البصمة'); break; }
+        waPlatform().then(function(ok){
+          if (!ok){ toast('الجهاز ده مش فيه بصمة متاحة للمتصفح'); return; }
+          waRegister().then(function(){ render(); toast('البصمة اتسجلت على الجهاز ده'); }, function(e){ toast('مش اتسجلت: ' + String((e && e.name) || e).slice(0,30)); });
+        });
+        break;
+      case 'waclear':
+        try { localStorage.removeItem('tadbira.webauthn'); } catch(e){}
+        render(); toast('البصمة اتشالت من الجهاز');
+        break;
+      case 'wunlock':
+        waVerify().then(function(ok){
+          if (!ok){ toast('البصمة مش مقروءة'); return; }
+          var who = lockWho === 'dad' ? 'dad' : 'mom';
+          unlocked[who] = true; lockOpen = false; lockPin = ''; lockFails = 0; lockUntil = 0;
+          armIdleCfg(); setMode(who); toast('أهلاً بيك');
+        }, function(){ toast('البصمة مش متاحة دلوقتي — استخدم الكود'); });
+        break;
       case 'envpick':
         expDraft.env = val;
         $$('#sheet .chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-val')===val); });
@@ -4165,9 +4301,10 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var w = (who === 'mom') ? 'mom' : 'dad';
     var a = (document.getElementById('c-new') || {}).value || '';
     var b = (document.getElementById('c-rep') || {}).value || '';
-    if (!/^[0-9]{6}$/.test(a)){ toast('الكود لازم ٦ أرقام'); return; }
+    var prob = pinProblem(a);
+    if (prob){ toast(prob); return; }
     if (a !== b){ toast('الرقمين مش زي بعض'); return; }
-    setCode(w, a).then(function(){
+    setCodeStrong(w, a).then(function(){
       if (w === mode()) unlocked[w] = true;
       closeSheet();
       render();
@@ -4436,14 +4573,14 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       if (mode() === 'dad') route = { name:'dhome', params:{} };
       if (codesExist() && !unlockedOk(mode())){ lockOpen = true; lockWho = mode(); lockPin = ''; }
       render();
-      armIdle();
+      armIdleCfg();
     }
     setTimeout(fetchNet, 400);
     ['pointerdown','keydown','touchstart'].forEach(function(evt){
-      document.addEventListener(evt, function(){ if (codesExist()) armIdle(); }, true);
+      document.addEventListener(evt, function(){ if (codesExist()) armIdleCfg(); }, true);
     });
     document.addEventListener('visibilitychange', function(){
-      if (codesExist()) armIdle();
+      if (codesExist()) armIdleCfg();
       if (document.visibilityState !== 'visible'){ peekUntil = 0; applyMask(); }
     });
     if (syncOn()) setTimeout(function(){ syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); }); }, 1200);
