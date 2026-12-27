@@ -1003,6 +1003,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
   function renderLock(){
     document.body.classList.remove('dad-mode');
+    document.body.classList.toggle('dark', darkOn);
     navEl.innerHTML = '';
     var who = lockWho === 'dad' ? 'dad' : 'mom';
     var blocked = lockUntil > Date.now();
