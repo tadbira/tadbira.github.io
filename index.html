@@ -2821,7 +2821,8 @@ async function rewrapForPin(header, dek, newPin){
       '<div class="sec"><h2 style="font-size:14px">حماية البيانات</h2></div>'+
       '<div class="between"><span class="small muted">تشفير البيانات</span><b class="small">'+(S.vault ? 'مفعّل' : 'مقفول')+'</b></div>'+
       '<div style="margin-top:8px">'+(S.vault
-        ? '<button class="btn ghost block" data-act="vachangepin">غيّر كود التشفير</button>'+
+        ? '<button class="btn primary block" data-act="vaexport">نسخة مشفرة (ملف .tadbira)</button>'+
+          '<button class="btn ghost block" style="margin-top:8px" data-act="vachangepin">غيّر كود التشفير</button>'+
           '<div class="tiny faint" style="margin-top:6px">كود الاستعادة اتعرّض مرة واحدة وقت التفعيل. لو ضاع الكود والـPIN، البيانات المشفرة مش هتتفتح — مفيش طريق تاني.</div>'
         : '<button class="btn ghost block" data-act="vaactivate">فعّل التشفير (بيطلع كود استعادة مرة واحدة)</button>'+
           '<div class="tiny faint" style="margin-top:6px">التشفير بيشتغل بمفتاح من كودك، وكود الاستعادة هو طريقك الوحيد لو نسيت الكود. لازم تكون حاطط كود أول.</div>')+'</div>'+
@@ -4205,6 +4206,28 @@ async function rewrapForPin(header, dek, newPin){
       case 'vadone':
         closeSheet(); render(); toast('التشفير اتفعّل — كود الاستعادة اتحفظ بره الجهاز');
         break;
+      case 'vaexport':
+        openSheet('نسخة مشفرة',
+          '<div class="note info">الملف بيتشفر بمفتاحك على الجهاز قبل ما ينزل. مفيش أي بيانات بتطلع مشفرة غلط.</div>'+
+          '<div class="field" style="margin-top:10px"><label>كودك عشان نفتح مفتاح التشفير</label>'+
+          '<input class="input num" id="vex-pin" inputmode="numeric" maxlength="6" style="direction:ltr;text-align:center;letter-spacing:8px"></div>',
+          '<button class="btn primary block" data-act="vadoexport">اعمل النسخة</button>');
+        break;
+      case 'vadoexport': {
+        var epin = ((document.getElementById('vex-pin') || {}).value || '');
+        openWithPin(S.vault, epin).then(function(dek){
+          return encryptPayload(dek, { schema_version: SCHEMA_VERSION, family_id: S.family_id, device_id: S.device_id, exported_at: Date.now(), state: payload() })
+            .then(function(enc){
+              var file = { format:'tadbira-export', v:2, schema_version: SCHEMA_VERSION,
+                           family_id: S.family_id, device_id: S.device_id, created_at: Date.now(),
+                           vault: S.vault, payload: enc };
+              download('tadbira-' + iso(new Date()) + '.tadbira', JSON.stringify(file), 'application/json');
+              closeSheet(); render();
+              toast('النسخة المشفرة نزلت');
+            });
+        }, function(){ toast('الكود غلط'); });
+        break;
+      }
       case 'vachangepin': {
         openSheet('تغيير كود التشفير',
           '<div class="field"><label>الكود الحالي</label><input class="input num" id="va-old" inputmode="numeric" maxlength="6" style="direction:ltr;text-align:center;letter-spacing:8px"></div>'+
