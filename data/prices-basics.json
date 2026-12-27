@@ -3,12 +3,13 @@
   "source_url": "https://www.spinneys-egypt.com/ar/search?q=%D8%A3%D8%B1%D8%B2%20%D9%85%D8%B5%D8%B1%D9%8A",
   "kind": "retail",
   "bulletin_date": "2026-12-27",
-  "fetched_at": "2026-12-27T08:35:56Z",
+  "fetched_at": "2026-12-27T08:54:54Z",
   "unit_note": "أسعار رفوف سبينس أونلاين كما هي لحظة القراءة، مش نشرة يومية. المقارنة على سعر الوحدة (جنيه/كيلو أو جنيه/لتر): pack_size بالكيلو أو اللتر (900 جم = 0.9) وpack_text الحجم اللي مكتوب على المنتج. العرض اللي حجمه مش مكتوب بياخد unit_price = null + سبب وبيتشال من المقارنة. item.min = أرخص سعر وحدة، item.max = أغلى سعر وحدة، avg = متوسط العروض القابلة للمقارنة.",
   "items": [
     {
-      "name": "أرز مصري",
+      "name": "أرز مصري معبأ",
       "category": "basics",
+      "variant_key": "rice_egyptian_packed",
       "unit": "كيلو",
       "min": 28.25,
       "max": 46.95,
@@ -33,6 +34,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "5kg",
           "note": ""
         },
         {
@@ -51,6 +55,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -69,6 +76,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -87,6 +97,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -105,6 +118,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "0.9kg",
           "note": ""
         },
         {
@@ -123,6 +139,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "5kg",
           "note": ""
         },
         {
@@ -141,6 +160,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -159,6 +181,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -177,6 +202,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -195,6 +223,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "5kg",
           "note": ""
         },
         {
@@ -213,6 +244,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "5kg",
           "note": ""
         },
         {
@@ -231,6 +265,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -249,6 +286,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -267,6 +307,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "5kg",
           "note": ""
         },
         {
@@ -285,6 +328,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -303,6 +349,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -321,6 +370,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "5kg",
           "note": ""
         },
         {
@@ -339,6 +391,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -357,6 +412,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "5kg",
           "note": ""
         },
         {
@@ -375,6 +433,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "5kg",
           "note": ""
         },
         {
@@ -393,6 +454,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -411,6 +475,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_egyptian_packed",
+          "variant_label": "أرز مصري معبأ",
+          "size_class": "1kg",
           "note": ""
         }
       ]
@@ -418,6 +485,7 @@
     {
       "name": "أرز بسمتي",
       "category": "basics",
+      "variant_key": "rice_basmati",
       "unit": "كيلو",
       "min": 108.75,
       "max": 324.9,
@@ -442,6 +510,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -460,6 +531,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -478,6 +552,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -496,6 +573,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -514,6 +594,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -532,6 +615,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -550,6 +636,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -568,6 +657,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -586,6 +678,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "0.5kg",
           "note": ""
         },
         {
@@ -604,6 +699,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "0.9kg",
           "note": ""
         },
         {
@@ -622,6 +720,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -640,6 +741,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "2kg",
           "note": ""
         },
         {
@@ -658,6 +762,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -677,6 +784,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -695,6 +805,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "2kg",
           "note": ""
         },
         {
@@ -713,6 +826,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "10kg",
           "note": ""
         },
         {
@@ -731,6 +847,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "2kg",
           "note": ""
         },
         {
@@ -749,6 +868,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "5kg",
           "note": ""
         },
         {
@@ -767,6 +889,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -785,6 +910,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -803,6 +931,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -821,6 +952,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "0.9kg",
           "note": ""
         },
         {
@@ -839,17 +973,21 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "rice_basmati",
+          "variant_label": "أرز بسمتي",
+          "size_class": "5kg",
           "note": ""
         }
       ]
     },
     {
-      "name": "سكر",
+      "name": "سكر (النوع غير مذكور)",
       "category": "basics",
+      "variant_key": "sugar_unspecified",
       "unit": "كيلو",
       "min": 29.75,
-      "max": 173.8,
-      "avg": 79.09,
+      "max": 114.88,
+      "avg": 52.77,
       "cheapest_offer_id": "sp-aunty-baheya-sugar-1-kg-spinneys",
       "estimated_only": false,
       "note": "",
@@ -870,6 +1008,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -888,6 +1029,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -906,6 +1050,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -924,24 +1071,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
-          "note": ""
-        },
-        {
-          "id": "sp-al-doha-fine-white-sugar",
-          "label": "الضحى سكر، 1 كجم",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/al-doha-fine-white-sugar",
-          "price_min": 42.95,
-          "price_max": 42.95,
-          "currency": "EGP",
-          "pack_text": "1 كجم",
-          "pack_size": 1.0,
-          "pack_unit": "kg",
-          "unit_price_min": 42.95,
-          "unit_price_max": 42.95,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -960,6 +1092,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -978,6 +1113,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "0.5kg",
           "note": ""
         },
         {
@@ -996,132 +1134,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
-          "note": ""
-        },
-        {
-          "id": "sp-albasha-white-sugar-1kg",
-          "label": "الباشا سكر ابيض، 1 كجم",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/albasha-white-sugar-1kg",
-          "price_min": 36.95,
-          "price_max": 36.95,
-          "currency": "EGP",
-          "pack_text": "1 كجم",
-          "pack_size": 1.0,
-          "pack_unit": "kg",
-          "unit_price_min": 36.95,
-          "unit_price_max": 36.95,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
-          "note": ""
-        },
-        {
-          "id": "sp-daria-brown-sugar-500g",
-          "label": "داريا سكر بنى، 500 جرام",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/daria-brown-sugar-500g",
-          "price_min": 80.45,
-          "price_max": 80.45,
-          "currency": "EGP",
-          "pack_text": "500 جرام",
-          "pack_size": 0.5,
-          "pack_unit": "g",
-          "unit_price_min": 160.9,
-          "unit_price_max": 160.9,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
-          "note": ""
-        },
-        {
-          "id": "sp-imtenan-raw-brown-sugar-750-gm-spinneys",
-          "label": "امتنان سكر بنى خام، 750 جرام",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/imtenan-raw-brown-sugar-750-gm-spinneys",
-          "price_min": 114.95,
-          "price_max": 114.95,
-          "currency": "EGP",
-          "pack_text": "750 جرام",
-          "pack_size": 0.75,
-          "pack_unit": "g",
-          "unit_price_min": 153.27,
-          "unit_price_max": 153.27,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
-          "note": ""
-        },
-        {
-          "id": "sp-al-zaeem-white-sugar",
-          "label": "الزعيم سكر ابيض، 1 كجم",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/al-zaeem-white-sugar",
-          "price_min": 37.95,
-          "price_max": 37.95,
-          "currency": "EGP",
-          "pack_text": "1 كجم",
-          "pack_size": 1.0,
-          "pack_unit": "kg",
-          "unit_price_min": 37.95,
-          "unit_price_max": 37.95,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
-          "note": ""
-        },
-        {
-          "id": "sp-daria-brown-sugar-250g",
-          "label": "داريا سكر بنى، 250 جرام",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/daria-brown-sugar-250g",
-          "price_min": 43.45,
-          "price_max": 43.45,
-          "currency": "EGP",
-          "pack_text": "250 جرام",
-          "pack_size": 0.25,
-          "pack_unit": "g",
-          "unit_price_min": 173.8,
-          "unit_price_max": 173.8,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
-          "note": ""
-        },
-        {
-          "id": "sp-dobella-brown-sugar-600-gm-spinneys",
-          "label": "دوبيلا سكر بنى، 600 جرام",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/dobella-brown-sugar-600-gm-spinneys",
-          "price_min": 78.95,
-          "price_max": 78.95,
-          "currency": "EGP",
-          "pack_text": "600 جرام",
-          "pack_size": 0.6,
-          "pack_unit": "g",
-          "unit_price_min": 131.58,
-          "unit_price_max": 131.58,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
-          "note": ""
-        },
-        {
-          "id": "sp-dobella-brown-sugar-plain-cubes-500-gm-spinneys",
-          "label": "دوبيلا سكر بنى مكعبات ساده، 500 جرام",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/dobella-brown-sugar-plain-cubes-500-gm-spinneys",
-          "price_min": 71.95,
-          "price_max": 71.95,
-          "currency": "EGP",
-          "pack_text": "500 جرام",
-          "pack_size": 0.5,
-          "pack_unit": "g",
-          "unit_price_min": 143.9,
-          "unit_price_max": 143.9,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -1140,24 +1155,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
-          "note": ""
-        },
-        {
-          "id": "sp-dobella-white-sugar-cubes-500g-spinneys",
-          "label": "دوبيلا سكر ابيض مكعبات ساده، 500 جرام",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/dobella-white-sugar-cubes-500g-spinneys",
-          "price_min": 68.95,
-          "price_max": 68.95,
-          "currency": "EGP",
-          "pack_text": "500 جرام",
-          "pack_size": 0.5,
-          "pack_unit": "g",
-          "unit_price_min": 137.9,
-          "unit_price_max": 137.9,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -1176,26 +1176,10 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "1kg",
           "note": ""
-        },
-        {
-          "id": "sp-361981",
-          "label": "دوبيلا سكر ابيض",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/361981",
-          "price_min": 89.95,
-          "price_max": 89.95,
-          "currency": "EGP",
-          "pack_text": "غير مذكور",
-          "pack_size": null,
-          "pack_unit": null,
-          "unit_price_min": null,
-          "unit_price_max": null,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
-          "note": "",
-          "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
         {
           "id": "sp-rehana-icing-sugar-1-kg-spinneys",
@@ -1213,44 +1197,10 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "1kg",
           "note": ""
-        },
-        {
-          "id": "sp-hafsa-white-sugar-cubes",
-          "label": "حفصة سكر ابيض مكعبات، 500 جرام",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/hafsa-white-sugar-cubes",
-          "price_min": 56.95,
-          "price_max": 56.95,
-          "currency": "EGP",
-          "pack_text": "500 جرام",
-          "pack_size": 0.5,
-          "pack_unit": "g",
-          "unit_price_min": 113.9,
-          "unit_price_max": 113.9,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
-          "note": ""
-        },
-        {
-          "id": "sp-361983",
-          "label": "دوبيلا سكر ابيض",
-          "source": "سبينس مصر (أونلاين)",
-          "source_url": "https://www.spinneys-egypt.com/ar/product/361983",
-          "price_min": 61.95,
-          "price_max": 61.95,
-          "currency": "EGP",
-          "pack_text": "غير مذكور",
-          "pack_size": null,
-          "pack_unit": null,
-          "unit_price_min": null,
-          "unit_price_max": null,
-          "unit_price_unit": "كيلو",
-          "bulletin_date": "2026-12-27",
-          "price_kind": "retail",
-          "note": "",
-          "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
         {
           "id": "sp-al-doha-icing-sugar-500-gm-spinneys",
@@ -1268,6 +1218,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "0.5kg",
           "note": ""
         },
         {
@@ -1286,6 +1239,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -1304,13 +1260,299 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "sugar_unspecified",
+          "variant_label": "سكر (النوع غير مذكور)",
+          "size_class": "0.4kg",
           "note": ""
         }
       ]
     },
     {
-      "name": "زيت عباد الشمس",
+      "name": "سكر أبيض معبأ",
       "category": "basics",
+      "variant_key": "sugar_white",
+      "unit": "كيلو",
+      "min": 36.95,
+      "max": 137.9,
+      "avg": 73.93,
+      "cheapest_offer_id": "sp-albasha-white-sugar-1kg",
+      "estimated_only": false,
+      "note": "",
+      "offers": [
+        {
+          "id": "sp-al-doha-fine-white-sugar",
+          "label": "الضحى سكر، 1 كجم",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/al-doha-fine-white-sugar",
+          "price_min": 42.95,
+          "price_max": 42.95,
+          "currency": "EGP",
+          "pack_text": "1 كجم",
+          "pack_size": 1.0,
+          "pack_unit": "kg",
+          "unit_price_min": 42.95,
+          "unit_price_max": 42.95,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_white",
+          "variant_label": "سكر أبيض معبأ",
+          "size_class": "1kg",
+          "note": ""
+        },
+        {
+          "id": "sp-albasha-white-sugar-1kg",
+          "label": "الباشا سكر ابيض، 1 كجم",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/albasha-white-sugar-1kg",
+          "price_min": 36.95,
+          "price_max": 36.95,
+          "currency": "EGP",
+          "pack_text": "1 كجم",
+          "pack_size": 1.0,
+          "pack_unit": "kg",
+          "unit_price_min": 36.95,
+          "unit_price_max": 36.95,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_white",
+          "variant_label": "سكر أبيض معبأ",
+          "size_class": "1kg",
+          "note": ""
+        },
+        {
+          "id": "sp-al-zaeem-white-sugar",
+          "label": "الزعيم سكر ابيض، 1 كجم",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/al-zaeem-white-sugar",
+          "price_min": 37.95,
+          "price_max": 37.95,
+          "currency": "EGP",
+          "pack_text": "1 كجم",
+          "pack_size": 1.0,
+          "pack_unit": "kg",
+          "unit_price_min": 37.95,
+          "unit_price_max": 37.95,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_white",
+          "variant_label": "سكر أبيض معبأ",
+          "size_class": "1kg",
+          "note": ""
+        },
+        {
+          "id": "sp-dobella-white-sugar-cubes-500g-spinneys",
+          "label": "دوبيلا سكر ابيض مكعبات ساده، 500 جرام",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/dobella-white-sugar-cubes-500g-spinneys",
+          "price_min": 68.95,
+          "price_max": 68.95,
+          "currency": "EGP",
+          "pack_text": "500 جرام",
+          "pack_size": 0.5,
+          "pack_unit": "g",
+          "unit_price_min": 137.9,
+          "unit_price_max": 137.9,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_white",
+          "variant_label": "سكر أبيض معبأ",
+          "size_class": "0.5kg",
+          "note": ""
+        },
+        {
+          "id": "sp-361981",
+          "label": "دوبيلا سكر ابيض",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/361981",
+          "price_min": 89.95,
+          "price_max": 89.95,
+          "currency": "EGP",
+          "pack_text": "غير مذكور",
+          "pack_size": null,
+          "pack_unit": null,
+          "unit_price_min": null,
+          "unit_price_max": null,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_white",
+          "variant_label": "سكر أبيض معبأ",
+          "size_class": "unknown",
+          "note": "",
+          "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
+        },
+        {
+          "id": "sp-hafsa-white-sugar-cubes",
+          "label": "حفصة سكر ابيض مكعبات، 500 جرام",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/hafsa-white-sugar-cubes",
+          "price_min": 56.95,
+          "price_max": 56.95,
+          "currency": "EGP",
+          "pack_text": "500 جرام",
+          "pack_size": 0.5,
+          "pack_unit": "g",
+          "unit_price_min": 113.9,
+          "unit_price_max": 113.9,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_white",
+          "variant_label": "سكر أبيض معبأ",
+          "size_class": "0.5kg",
+          "note": ""
+        },
+        {
+          "id": "sp-361983",
+          "label": "دوبيلا سكر ابيض",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/361983",
+          "price_min": 61.95,
+          "price_max": 61.95,
+          "currency": "EGP",
+          "pack_text": "غير مذكور",
+          "pack_size": null,
+          "pack_unit": null,
+          "unit_price_min": null,
+          "unit_price_max": null,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_white",
+          "variant_label": "سكر أبيض معبأ",
+          "size_class": "unknown",
+          "note": "",
+          "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
+        }
+      ]
+    },
+    {
+      "name": "سكر بني",
+      "category": "basics",
+      "variant_key": "sugar_brown",
+      "unit": "كيلو",
+      "min": 131.58,
+      "max": 173.8,
+      "avg": 152.69,
+      "cheapest_offer_id": "sp-dobella-brown-sugar-600-gm-spinneys",
+      "estimated_only": false,
+      "note": "",
+      "offers": [
+        {
+          "id": "sp-daria-brown-sugar-500g",
+          "label": "داريا سكر بنى، 500 جرام",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/daria-brown-sugar-500g",
+          "price_min": 80.45,
+          "price_max": 80.45,
+          "currency": "EGP",
+          "pack_text": "500 جرام",
+          "pack_size": 0.5,
+          "pack_unit": "g",
+          "unit_price_min": 160.9,
+          "unit_price_max": 160.9,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_brown",
+          "variant_label": "سكر بني",
+          "size_class": "0.5kg",
+          "note": ""
+        },
+        {
+          "id": "sp-imtenan-raw-brown-sugar-750-gm-spinneys",
+          "label": "امتنان سكر بنى خام، 750 جرام",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/imtenan-raw-brown-sugar-750-gm-spinneys",
+          "price_min": 114.95,
+          "price_max": 114.95,
+          "currency": "EGP",
+          "pack_text": "750 جرام",
+          "pack_size": 0.75,
+          "pack_unit": "g",
+          "unit_price_min": 153.27,
+          "unit_price_max": 153.27,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_brown",
+          "variant_label": "سكر بني",
+          "size_class": "0.75kg",
+          "note": ""
+        },
+        {
+          "id": "sp-daria-brown-sugar-250g",
+          "label": "داريا سكر بنى، 250 جرام",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/daria-brown-sugar-250g",
+          "price_min": 43.45,
+          "price_max": 43.45,
+          "currency": "EGP",
+          "pack_text": "250 جرام",
+          "pack_size": 0.25,
+          "pack_unit": "g",
+          "unit_price_min": 173.8,
+          "unit_price_max": 173.8,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_brown",
+          "variant_label": "سكر بني",
+          "size_class": "0.25kg",
+          "note": ""
+        },
+        {
+          "id": "sp-dobella-brown-sugar-600-gm-spinneys",
+          "label": "دوبيلا سكر بنى، 600 جرام",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/dobella-brown-sugar-600-gm-spinneys",
+          "price_min": 78.95,
+          "price_max": 78.95,
+          "currency": "EGP",
+          "pack_text": "600 جرام",
+          "pack_size": 0.6,
+          "pack_unit": "g",
+          "unit_price_min": 131.58,
+          "unit_price_max": 131.58,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_brown",
+          "variant_label": "سكر بني",
+          "size_class": "0.6kg",
+          "note": ""
+        },
+        {
+          "id": "sp-dobella-brown-sugar-plain-cubes-500-gm-spinneys",
+          "label": "دوبيلا سكر بنى مكعبات ساده، 500 جرام",
+          "source": "سبينس مصر (أونلاين)",
+          "source_url": "https://www.spinneys-egypt.com/ar/product/dobella-brown-sugar-plain-cubes-500-gm-spinneys",
+          "price_min": 71.95,
+          "price_max": 71.95,
+          "currency": "EGP",
+          "pack_text": "500 جرام",
+          "pack_size": 0.5,
+          "pack_unit": "g",
+          "unit_price_min": 143.9,
+          "unit_price_max": 143.9,
+          "unit_price_unit": "كيلو",
+          "bulletin_date": "2026-12-27",
+          "price_kind": "retail",
+          "variant_key": "sugar_brown",
+          "variant_label": "سكر بني",
+          "size_class": "0.5kg",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "زيت عباد شمس",
+      "category": "basics",
+      "variant_key": "oil_sunflower",
       "unit": "لتر",
       "min": 101.27,
       "max": 149.75,
@@ -1335,6 +1577,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1354,6 +1599,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1373,6 +1621,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "0.675L",
           "note": ""
         },
         {
@@ -1391,6 +1642,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "0.7L",
           "note": ""
         },
         {
@@ -1409,6 +1663,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "0.7L",
           "note": ""
         },
         {
@@ -1427,6 +1684,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1446,6 +1706,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1465,6 +1728,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "0.7L",
           "note": ""
         },
         {
@@ -1483,6 +1749,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1502,6 +1771,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "0.75L",
           "note": ""
         },
         {
@@ -1520,6 +1792,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "0.2L",
           "note": ""
         },
         {
@@ -1538,6 +1813,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "0.8L",
           "note": ""
         },
         {
@@ -1556,6 +1834,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1575,6 +1856,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1594,6 +1878,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_sunflower",
+          "variant_label": "زيت عباد شمس",
+          "size_class": "0.7L",
           "note": ""
         }
       ]
@@ -1601,6 +1888,7 @@
     {
       "name": "زيت ذرة",
       "category": "basics",
+      "variant_key": "oil_corn",
       "unit": "لتر",
       "min": 113.93,
       "max": 159.93,
@@ -1625,6 +1913,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "0.75L",
           "note": ""
         },
         {
@@ -1643,6 +1934,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1662,6 +1956,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1681,6 +1978,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "0.8L",
           "note": ""
         },
         {
@@ -1699,6 +1999,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1718,6 +2021,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "0.2L",
           "note": ""
         },
         {
@@ -1736,6 +2042,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1755,6 +2064,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "0.8L",
           "note": ""
         },
         {
@@ -1773,6 +2085,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1792,6 +2107,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1811,6 +2129,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "0.7L",
           "note": ""
         },
         {
@@ -1829,6 +2150,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "0.7L",
           "note": ""
         },
         {
@@ -1847,6 +2171,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1866,6 +2193,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1885,6 +2215,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "0.7L",
           "note": ""
         },
         {
@@ -1903,6 +2236,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1922,6 +2258,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "0.8L",
           "note": ""
         },
         {
@@ -1940,6 +2279,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -1959,6 +2301,9 @@
           "unit_price_unit": "لتر",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "oil_corn",
+          "variant_label": "زيت ذرة",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         }
@@ -1967,6 +2312,7 @@
     {
       "name": "سمنة نباتي (مسلى صناعي)",
       "category": "basics",
+      "variant_key": "ghee_vegetable",
       "unit": "كيلو",
       "min": 69.3,
       "max": 156.43,
@@ -1991,6 +2337,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "2.5kg",
           "note": ""
         },
         {
@@ -2009,6 +2358,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "1.5kg",
           "note": ""
         },
         {
@@ -2027,6 +2379,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "0.7kg",
           "note": ""
         },
         {
@@ -2045,6 +2400,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "0.65kg",
           "note": ""
         },
         {
@@ -2063,6 +2421,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "0.7kg",
           "note": ""
         },
         {
@@ -2081,6 +2442,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "0.7kg",
           "note": ""
         },
         {
@@ -2099,6 +2463,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "2.5kg",
           "note": ""
         },
         {
@@ -2117,6 +2484,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "2.5kg",
           "note": ""
         },
         {
@@ -2135,6 +2505,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "0.7kg",
           "note": ""
         },
         {
@@ -2153,6 +2526,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "2.5kg",
           "note": ""
         },
         {
@@ -2171,6 +2547,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "1.5kg",
           "note": ""
         },
         {
@@ -2189,6 +2568,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "1.5kg",
           "note": ""
         },
         {
@@ -2207,6 +2589,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "2.5kg",
           "note": ""
         },
         {
@@ -2225,6 +2610,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "1kg",
           "note": ""
         },
         {
@@ -2243,6 +2631,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "2.5kg",
           "note": ""
         },
         {
@@ -2261,6 +2652,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "0.35kg",
           "note": ""
         },
         {
@@ -2279,6 +2673,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "1.5kg",
           "note": ""
         },
         {
@@ -2297,6 +2694,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "1.5kg",
           "note": ""
         },
         {
@@ -2315,6 +2715,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "1.5kg",
           "note": ""
         },
         {
@@ -2333,6 +2736,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "0.35kg",
           "note": ""
         },
         {
@@ -2351,6 +2757,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -2370,6 +2779,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "0.7kg",
           "note": ""
         },
         {
@@ -2388,6 +2800,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_vegetable",
+          "variant_label": "سمنة نباتي (مسلى صناعي)",
+          "size_class": "1kg",
           "note": ""
         }
       ]
@@ -2395,6 +2810,7 @@
     {
       "name": "سمنة بلدي طبيعي",
       "category": "basics",
+      "variant_key": "ghee_baladi",
       "unit": "كيلو",
       "min": 225.32,
       "max": 868.29,
@@ -2419,6 +2835,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.75kg",
           "note": ""
         },
         {
@@ -2437,6 +2856,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "1.4kg",
           "note": ""
         },
         {
@@ -2455,6 +2877,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.7kg",
           "note": ""
         },
         {
@@ -2473,6 +2898,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "1.6kg",
           "note": ""
         },
         {
@@ -2491,6 +2919,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.7kg",
           "note": ""
         },
         {
@@ -2509,6 +2940,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.8kg",
           "note": ""
         },
         {
@@ -2527,6 +2961,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.25kg",
           "note": ""
         },
         {
@@ -2545,6 +2982,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.175kg",
           "note": ""
         },
         {
@@ -2563,6 +3003,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.85kg",
           "note": ""
         },
         {
@@ -2581,6 +3024,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.45kg",
           "note": ""
         },
         {
@@ -2599,6 +3045,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "1.4kg",
           "note": ""
         },
         {
@@ -2617,6 +3066,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "1.6kg",
           "note": ""
         },
         {
@@ -2635,6 +3087,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -2653,6 +3108,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.6kg",
           "note": ""
         },
         {
@@ -2671,6 +3129,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.7kg",
           "note": ""
         },
         {
@@ -2689,6 +3150,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "0.8kg",
           "note": ""
         },
         {
@@ -2707,6 +3171,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "1.4kg",
           "note": ""
         },
         {
@@ -2725,6 +3192,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ghee_baladi",
+          "variant_label": "سمنة بلدي طبيعي",
+          "size_class": "1.4kg",
           "note": ""
         }
       ]
@@ -2732,6 +3202,7 @@
     {
       "name": "فول جاف",
       "category": "basics",
+      "variant_key": "ful_dry",
       "unit": "كيلو",
       "min": 74.88,
       "max": 137.9,
@@ -2756,6 +3227,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.5kg",
           "note": ""
         },
         {
@@ -2774,6 +3248,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.5kg",
           "note": ""
         },
         {
@@ -2792,6 +3269,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -2810,6 +3290,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -2828,6 +3311,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -2846,6 +3332,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.5kg",
           "note": ""
         },
         {
@@ -2864,6 +3353,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -2882,6 +3374,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.5kg",
           "note": ""
         },
         {
@@ -2900,6 +3395,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -2918,6 +3416,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -2936,6 +3437,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -2954,6 +3458,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -2972,6 +3479,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.5kg",
           "note": ""
         },
         {
@@ -2990,6 +3500,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_dry",
+          "variant_label": "فول جاف",
+          "size_class": "0.4kg",
           "note": ""
         }
       ]
@@ -2997,6 +3510,7 @@
     {
       "name": "فول مدمس (معلب)",
       "category": "basics",
+      "variant_key": "ful_canned",
       "unit": "كيلو",
       "min": 49.06,
       "max": 112.38,
@@ -3021,6 +3535,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_canned",
+          "variant_label": "فول مدمس (معلب)",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -3039,6 +3556,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_canned",
+          "variant_label": "فول مدمس (معلب)",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -3057,6 +3577,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_canned",
+          "variant_label": "فول مدمس (معلب)",
+          "size_class": "unknown",
           "note": "",
           "unit_price_reason": "الحجم مش مكتوب في اسم المنتج على صفحة سبينس."
         },
@@ -3076,6 +3599,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_canned",
+          "variant_label": "فول مدمس (معلب)",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -3094,6 +3620,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_canned",
+          "variant_label": "فول مدمس (معلب)",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -3112,6 +3641,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_canned",
+          "variant_label": "فول مدمس (معلب)",
+          "size_class": "0.8kg",
           "note": ""
         },
         {
@@ -3130,6 +3662,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_canned",
+          "variant_label": "فول مدمس (معلب)",
+          "size_class": "0.8kg",
           "note": ""
         },
         {
@@ -3148,6 +3683,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_canned",
+          "variant_label": "فول مدمس (معلب)",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -3166,6 +3704,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_canned",
+          "variant_label": "فول مدمس (معلب)",
+          "size_class": "0.4kg",
           "note": ""
         },
         {
@@ -3184,6 +3725,9 @@
           "unit_price_unit": "كيلو",
           "bulletin_date": "2026-12-27",
           "price_kind": "retail",
+          "variant_key": "ful_canned",
+          "variant_label": "فول مدمس (معلب)",
+          "size_class": "0.8kg",
           "note": ""
         }
       ]
