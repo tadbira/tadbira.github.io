@@ -696,6 +696,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     s.stamps = s.stamps || { setup: 0, env: 0 };
     s.sync = s.sync || { code: '', rev: null, lastPull: 0, lastPush: 0, on: false };
     s.security = s.security || { autoMin: 0, onResume: true };
+    s.schema_version = SCHEMA_VERSION;
+    s.family_id = s.family_id || ulid();
+    s.device_id = s.device_id || ulid();
     if (s.setup && !s.setup.cycleStart) s.setup.cycleStart = 1;
     s.kids = s.kids || []; s.expenses = s.expenses || []; s.lessons = s.lessons || [];
     s.prices = s.prices || []; s.env = s.env || {};
@@ -707,8 +710,31 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     if (!ok) toast('مش قادرين نحفظ على الجهاز. جرّبي تفتحي التطبيق من المتصفح تاني.');
     if (ok && !syncing) queueSync();
   }
+  /* ---------- هوية + إصدار بنية البيانات (قبل التشفير والدمج) ---------- */
+  var SCHEMA_VERSION = 2;
+  var ULID_AB = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function ulid(){
+    var t = Date.now(), out = '';
+    for (var i=9;i>=0;i--){ out = ULID_AB.charAt(t % 32) + out; t = Math.floor(t / 32); }
+    var rnd = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(rnd);
+    for (var j=0;j<16;j++) out += ULID_AB.charAt(rnd[j] % 32);
+    return out;
+  }
+  function backupRaw(raw, fromVer){
+    try {
+      var key = 'tadbira.backup.v' + (fromVer || 1);
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(raw));
+      return key;
+    } catch(e){ return null; }
+  }
   function load(){
-    S = normalize(ADAPTER.read());
+    var raw = ADAPTER.read();
+    var fromVer = raw && typeof raw.schema_version === 'number' ? raw.schema_version : 0;
+    var bk = null;
+    if (raw && fromVer < SCHEMA_VERSION) bk = backupRaw(raw, fromVer || 1);
+    S = normalize(raw);
+    if (bk) S.last_upgrade = { at: Date.now(), from: fromVer, backup: bk };
     return S;
   }
 
