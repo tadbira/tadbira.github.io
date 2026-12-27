@@ -368,6 +368,16 @@ body.dad-mode{
   --line:#E1DCD1; --danger:#B23A2C; --danger-l:#FAEBE8;
   background:radial-gradient(1200px 600px at 100% -10%, #E8EFEA 0%, transparent 55%), var(--cream);
 }
+/* keypad + inputs + segmented buttons in dark mode */
+body.dark .keypad button{background:#1B2621;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+body.dark .keypad button:active{background:#24463B}
+body.dark .keypad button.fn{background:#141C19;color:#CFE0D6;border-color:var(--line)}
+body.dark .seg button.on{background:#1E6B57;color:#fff}
+body.dark ::placeholder{color:#93A49B;opacity:1}
+body.dark .input,body.dark textarea{background:#141C19;color:var(--ink);border-color:var(--line)}
+body.dark .btn.ghost{background:#1B2621;color:var(--ink);border-color:var(--line)}
+body.dark .lockdots i{background:#3A4740}
+body.dark .lockdots i.on{background:#3FBF97}
 body.dark.dad-mode{
   --cream:#0E1412; --cream-2:#151D1A; --card:#18211D;
   --ink:#EFF1EC; --muted:#A6B4AC; --faint:#8E9C95;
