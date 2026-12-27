@@ -1487,25 +1487,25 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var total = sum(S.kids, function(k){ return kidCost(k).total; });
     var b = budget();
     return ''+
-      '<div class="top"><div class="grow"><div class="hello">مصاريفهم من أول السنة</div><h1>أولادي</h1>'+
-        '<div class="sub">كل طفل بتكلفته اليومية والشهرية والسنوية</div></div>'+
+      '<div class="top"><div class="grow"><h1>أولادي</h1>'+
+        '<div class="sub">كل طفل بتكلفته اليومية والشهرية</div></div>'+
         '<button class="iconbtn" data-act="newkid" style="margin-top:8px">'+icon('plus')+'</button></div>'+
 
-      '<div class="card"><div class="between"><div><div class="small muted">إجمالي مصاريف الأولاد شهريًا</div>'+
-        '<div style="font-size:26px;font-weight:800" class="num">'+EG(total)+'</div>'+
-        '<div class="tiny muted">'+(b>0?'حوالي '+Math.round(pct(total,b))+'% من ميزانية البيت':'')+'</div></div>'+
-        '<div style="text-align:left"><div class="small muted">في السنة</div><div style="font-weight:800" class="num">'+EG(total*12)+'</div></div></div></div>'+
+      '<div class="card">'+
+        '<div class="between"><span class="small muted">إجمالي مصاريفهم في الشهر</span>'+
+          '<b class="num" style="font-size:20px">'+EG(total)+'</b></div>'+
+        (b>0 ? '<div class="mini" style="margin-top:8px"><i style="width:'+clamp(pct(total,b),0,100)+'%"></i></div>'+
+          '<div class="tiny muted" style="margin-top:6px">'+Math.round(pct(total,b))+'% من ميزانية البيت · '+EG(total*12)+' في السنة</div>' : '')+
+      '</div>'+
 
-      (S.kids.length ? S.kids.map(function(k,i){
+      (S.kids.length ? '<div class="card" style="margin-top:12px">'+S.kids.map(function(k,i){
         var c = kidCost(k);
-        return '<div class="card" style="margin-top:10px" data-act="openkid" data-val="'+k.id+'">'+
-          '<div class="row">'+kidAvatar(k,i)+
-          '<div class="grow"><div style="font-weight:800;font-size:16px">'+esc(k.name)+'</div>'+
-          '<div class="small muted">'+(k.age?esc(k.age)+' سنة':'')+(k.age&&k.stage?' · ':'')+esc(k.stage||'')+'</div></div>'+
-          '<div style="text-align:left"><div style="font-weight:800" class="num">'+EG(c.total)+'</div><div class="tiny muted">في الشهر</div></div></div>'+
-          '<div class="mini" style="margin-top:12px"><i style="width:'+clamp(pct(c.total, total||1),0,100)+'%"></i></div>'+
-        '</div>';
-      }).join('') : '<div class="card" style="margin-top:12px"><div class="empty"><div class="em">👧</div>'+
+        return '<div class="item" data-act="openkid" data-val="'+k.id+'">'+
+          '<div class="grow"><div class="t">'+esc(k.name)+'</div>'+
+            '<div class="d">'+(k.age?esc(k.age)+' سنة':'')+(k.age&&k.stage?' · ':'')+esc(k.stage||'')+' · '+EG(c.daily)+' في اليوم</div>'+
+            '<div class="mini" style="margin-top:6px"><i style="width:'+clamp(pct(c.total, total||1),0,100)+'%"></i></div></div>'+
+          '<div class="a num">'+EG(c.total)+'<small>في الشهر</small></div></div>';
+      }).join('')+'</div>' : '<div class="card" style="margin-top:12px"><div class="empty"><div class="em">👧</div>'+
         '<p>ضيفي أولادك عشان نحسب مصروفهم اليومي والدروس والمواصلات.</p>'+
         '<button class="btn primary" style="margin-top:12px" data-act="newkid">'+icon('plus','sm')+' ضيفي طفل</button></div></div>')+
 
@@ -2086,9 +2086,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     return out;
   }
 
-  function adviceCard(mk){
+  function adviceCard(mk, onlyTop){
     var list = advice(mk);
-    var hero = list[0], rest = list.slice(1,4);
+    var hero = list[0], rest = onlyTop ? [] : list.slice(1,4);
     var iconFor = { bad:'bell', warn:'trend', good:'check' };
     return '<div class="sec"><h2>المستشار المالي</h2><span class="small muted">'+list.length+' نصيحة</span></div>'+
       '<div class="advhero">'+
@@ -2102,6 +2102,17 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           '<div class="grow"><div class="at">'+a.title+'</div><div class="ab">'+a.body+'</div></div>'+
         '</div>';
       }).join('');
+  }
+  function adviceRest(mk){
+    var list = advice(mk);
+    if (list.length < 2) return '';
+    return drawer('advmore','باقي النصائح', (list.length-1)+' نصيحة',
+      '<div style="margin-top:10px">'+list.slice(1,4).map(function(a){
+        return '<div class="advice '+a.kind+'">'+
+          '<div class="aic">'+icon(a.icon,'sm')+'</div>'+
+          '<div class="grow"><div class="at">'+a.title+'</div><div class="ab">'+a.body+'</div></div>'+
+        '</div>';
+      }).join('')+'</div>');
   }
 
   function screenReports(){
@@ -2720,47 +2731,39 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     return ''+
       '<div class="top"><div class="grow"><h1>التقارير</h1><div class="sub">'+cycleLabel(mk)+'</div></div></div>'+
       '<div class="card">'+
-        '<div class="between"><span class="small muted">'+(fixedFromMom() ? 'المتاح لماما في الدورة (بعد الثابتة)' : 'اللي خصصته لماما في الدورة')+'</span><b class="num" style="font-size:20px">'+EG(al)+'</b></div>'+
-        '<div class="between" style="margin-top:6px"><span class="small muted">اتصرف</span><span class="num">'+EG(sp)+'</span></div>'+
-        '<div class="between" style="margin-top:6px"><span class="small muted">فاضل</span><b class="num bal" style="'+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</b></div>'+
-        '<div class="mini"><i class="'+(sp>al?'over':(pct(sp,al)>=80?'warn':''))+'" style="width:'+clamp(pct(sp,al),0,100)+'%"></i></div>'+
-        '<div class="tiny muted" style="margin-top:8px">'+Math.round(pct(sp,al))+'% من اللي خصصته · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+'</div>'+
+        '<div class="between"><span class="small muted">فاضل لماما في الدورة</span><b class="num bal" style="font-size:22px;'+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</b></div>'+
+        '<div class="mini" style="margin-top:8px"><i class="'+(sp>al?'over':(pct(sp,al)>=80?'warn':''))+'" style="width:'+clamp(pct(sp,al),0,100)+'%"></i></div>'+
+        '<div class="tiny muted" style="margin-top:6px">اتصرف '+EG(sp)+' من '+EG(al)+' · '+Math.round(pct(sp,al))+'% · يوم '+cycleDayIndex(mk)+' من '+cycleDayCount(mk)+'</div>'+
       '</div>'+
-      adviceCard(mk)+
+      adviceCard(mk, true)+
+      adviceRest(mk)+
       ratesCard()+
-      '<div class="sec"><h2>رايح فين</h2><span class="small muted num">'+perEnv.length+' باب</span></div>'+
-      (perEnv.length ? '<div class="card">'+perEnv.map(function(x){
-        return '<div class="barline"><div class="nm">'+esc(x.name)+'</div><div class="tr"><i style="width:'+clamp(pct(x.spent, sp || 1),0,100)+'%"></i></div>'+
-          '<div class="vl num">'+fmt(x.spent)+'</div></div>';
-      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📊</div><p>مفيش صرف في الدورة دي.</p></div></div>')+
-      '<div class="sec"><h2>الثابت الشهري</h2><span class="small muted num">'+EG(fixedTot)+'</span></div>'+
-      (fixed.length ? '<div class="card">'+fixed.map(function(x){
-        return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+esc(x.name)+'</div>'+
-          '<div class="d">يوم '+parseISO(x.date).getDate()+'</div></div>'+
-          '<div class="a num">'+EG(x.amount)+'</div></div>';
-      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة متسجلة.</p></div></div>')+
-      '<div class="sec"><h2>مصاريفك الشخصية</h2><span class="small muted num">'+EG(mySpent)+'</span></div>'+
-      '<div class="card"><div class="between"><span class="small muted">المتبقي معاك في الدورة</span>'+
-        '<b class="num" style="'+(myRest<0?'color:var(--danger)':'color:var(--emerald-d)')+'">'+EG(myRest)+'</b></div>'+
-        '<div class="between" style="margin-top:6px"><span class="small muted">عدد المصاريف</span><span class="num">'+myList.length+'</span></div></div>'+
-      (myOrder.length ? '<div class="card">'+myOrder.map(function(k){
-        return '<div class="barline"><div class="nm">'+esc(k)+'</div><div class="tr"><i style="width:'+clamp(pct(myCats[k], mySpent || 1),0,100)+'%"></i></div>'+
-          '<div class="vl num">'+fmt(myCats[k])+'</div></div>';
-      }).join('')+'</div>' : '<div class="card"><div class="empty"><div class="em">💼</div><p>مفيش صرف شخصي متسجل في الدورة دي.</p></div></div>')+
-      '<div class="sec" style="margin:14px 0 8px"><h2 style="font-size:15px">مصاريفك في الدورات</h2><span class="small muted">الأحدث أولاً</span></div>'+
-      '<div class="card">'+myPast.map(function(x){
-        var over = false;
-        return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+(x.cur?'الدورة الحالية — ':'')+cycleLabel(x.mk)+'</div>'+
-          '<div class="d">'+(x.total>0?'صرفت '+EG(x.total):'مفيش صرف')+'</div></div>'+
-          '<div class="a num" style="'+(over?'color:var(--danger)':'')+'">'+EG(x.total)+'</div></div>';
-      }).join('')+'</div>'+
-      '<div class="sec"><h2>الدورات اللي فاتت</h2></div>'+
-      '<div class="card">'+past.map(function(x){
-        var over = x.total > al;
-        return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+cycleLabel(x.mk)+'</div>'+
-          '<div class="d">من '+EG(al)+'</div></div>'+
-          '<div class="a num" style="'+(over?'color:var(--danger)':'')+'">'+EG(x.total)+'</div></div>';
-      }).join('')+'</div>'+
+      drawer('rwhere','رايح فين', perEnv.length+' باب',
+        (perEnv.length ? '<div class="card" style="margin-top:10px">'+perEnv.map(function(x){
+          return '<div class="barline"><div class="nm">'+esc(x.name)+'</div><div class="tr"><i style="width:'+clamp(pct(x.spent, sp || 1),0,100)+'%"></i></div>'+
+            '<div class="vl num">'+fmt(x.spent)+'</div></div>';
+        }).join('')+'</div>' : '<div class="card" style="margin-top:10px"><div class="empty"><div class="em">📊</div><p>مفيش صرف في الدورة دي.</p></div></div>'))+
+      drawer('rfixed','الثابت الشهري', EG(fixedTot),
+        (fixed.length ? '<div class="card" style="margin-top:10px">'+fixed.map(function(x){
+          return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+esc(x.name)+'</div>'+
+            '<div class="d">يوم '+parseISO(x.date).getDate()+'</div></div>'+
+            '<div class="a num">'+EG(x.amount)+'</div></div>';
+        }).join('')+'</div>' : '<div class="card" style="margin-top:10px"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة متسجلة.</p></div></div>'))+
+      drawer('rmine','مصاريفك الشخصية', EG(mySpent),
+        '<div class="card" style="margin-top:10px"><div class="between"><span class="small muted">المتبقي معاك في الدورة</span>'+
+          '<b class="num bal" style="'+(myRest<0?'color:var(--danger)':'color:var(--emerald-d)')+'">'+EG(myRest)+'</b></div>'+
+          '<div class="between" style="margin-top:6px"><span class="small muted">عدد المصاريف</span><span class="num">'+myList.length+'</span></div></div>'+
+        (myOrder.length ? '<div class="card" style="margin-top:10px">'+myOrder.map(function(k){
+          return '<div class="barline"><div class="nm">'+esc(k)+'</div><div class="tr"><i style="width:'+clamp(pct(myCats[k], mySpent || 1),0,100)+'%"></i></div>'+
+            '<div class="vl num">'+fmt(myCats[k])+'</div></div>';
+        }).join('')+'</div>' : ''))+
+      drawer('rpast','الدورات اللي فاتت', past.length+' دورة',
+        '<div class="card" style="margin-top:10px">'+past.map(function(x){
+          var over = x.total > al;
+          return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+cycleLabel(x.mk)+'</div>'+
+            '<div class="d">من '+EG(al)+'</div></div>'+
+            '<div class="a num" style="'+(over?'color:var(--danger)':'')+'">'+EG(x.total)+'</div></div>';
+        }).join('')+'</div>')+
       '<div class="note info" style="margin-top:14px">كل دورة بتبدأ يوم '+cycleStartDay()+' في الشهر، زي إعداد البيت. المصاريف القديمة مش بتتغير لما تغيّر اليوم.</div>'+
       '<div style="height:16px"></div>';
   }
