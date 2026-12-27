@@ -2059,7 +2059,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var u = found.unit || '';
     var lo = (typeof found.min === 'number') ? found.min : num(found.avg);
     var hi = (typeof found.max === 'number') ? found.max : num(found.avg);
-    if (u === 'كيلو' || u === 'لتر') return { lo:lo, hi:hi, base:u, known:true, pack:null };
+    if (u === 'كيلو' || u === 'لتر' || u === 'كرتونة' || u === 'كتكوت' || u === 'فردة' || u === 'زوج')
+      return { lo:lo, hi:hi, base:u, known:true, pack:null };
     var sz = essSizeOf(found.name);
     if (!sz || !sz.qty) return { lo:null, hi:null, base:u, known:false, pack:null };
     return { lo:lo/sz.qty, hi:hi/sz.qty, base:sz.base, known:true, pack:sz };
