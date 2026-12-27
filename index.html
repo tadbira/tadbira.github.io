@@ -1935,7 +1935,11 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
   /* ---------- فراخ وبيض / لحوم ومفروم: ملفين مستقلين، نفس العقد ---------- */
   var MORE_KEY = 'tadbira.prices.more.v1';
-  var MORE = { poultry:{ data:null, busy:false, err:'' }, meat:{ data:null, busy:false, err:'' } };
+  var MORE_KEYS = ['poultry','meat','basics-portal','basics-carrefour','basics-oil-ghee','obour-fruit'];
+  var MORE = {};
+  MORE_KEYS.forEach(function(k){ MORE[k] = { data:null, busy:false, err:'' }; });
+  var MORE_NAMES = { 'poultry':'المرشد للدواجن', 'meat':'بورصة لحوم مصر', 'basics-portal':'بوابة الأسعار',
+    'basics-carrefour':'كارفور أونلاين', 'basics-oil-ghee':'نشرة الزيت والسمنة', 'obour-fruit':'سوق العبور' };
   function moreKindLabel(k){
     return k === 'farm_gate' ? 'تسليم مزرعة' : (k === 'wholesale' ? 'سعر جملة (تسليم مزرعة)' : 'سعر تجزئة');
   }
@@ -1946,14 +1950,14 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function moreLoadCache(){
     try {
       var o = JSON.parse(localStorage.getItem(MORE_KEY) || '{}') || {};
-      ['poultry','meat'].forEach(function(k){
+      MORE_KEYS.forEach(function(k){
         var d = o[k];
         if (d && Array.isArray(d.items)) MORE[k].data = d;
       });
     } catch(e){}
   }
   function moreFetch(force){
-    ['poultry','meat'].forEach(function(k){
+    MORE_KEYS.forEach(function(k){
       var slot = MORE[k];
       if (slot.busy) return;
       if (slot.data && !force) return;
@@ -1984,7 +1988,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     }
     var items = (d.items || []).filter(function(x){ return x && x.name && (typeof x.min === 'number' || typeof x.avg === 'number'); });
     var when = d.bulletin_date || d.fetched_at || '';
-    var kind = moreKindLabel(d.kind);
+    var kind = (key === 'basics-portal' && d.kind === 'retail') ? 'متوسط مستهلك' : moreKindLabel(d.kind);
     var unitNote = d.unit_note ? '<div class="tiny muted" style="margin-top:4px">'+esc(d.unit_note)+'</div>' : '';
     var srcName = d.source || 'مصدر الأسعار';
     var href = /^https?:\/\//i.test(String(d.source_url || '')) ? '<a href="'+esc(d.source_url)+'" target="_blank" rel="noopener" style="color:#2C4560">'+esc(srcName)+'</a>' : esc(srcName);
@@ -2011,25 +2015,29 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   /* ---------- الأساسيات: قائمة واحدة مجمّعة من كل المصادر ---------- */
   var ESS = [
     { g:'بقالة', items:[
-      { n:'أرز', net:'الأرز المعبأ' },
-      { n:'أرز بسمتي', net:'أرز بسمتي' },
-      { n:'سكر', net:'السكر المعبأ' },
-      { n:'سمنة', net:'سمنة' },
-      { n:'زيت زجاجة', net:'زيت عباد الشمس (أصناف متنوعة)', show:'زيت عباد الشمس' },
-      { n:'فول', net:'الفول المعبأ' }
+      { n:'أرز', picks:[ {src:'basics-portal', name:'أرز معبأ'}, {src:'basics-carrefour', name:'أرز مصري الضحى 1 كجم'} ] },
+      { n:'أرز بسمتي', picks:[ {src:'basics-carrefour', name:'دراهم أرز بسمتي 1 كجم'} ] },
+      { n:'سكر', picks:[ {src:'basics-portal', name:'سكر معبأ'} ] },
+      { n:'سمنة', picks:[ {src:'basics-portal', name:'مسلى صناعي (سمنة نباتي)'}, {src:'basics-oil-ghee', name:'سمنة جنة نباتي 700 جم'} ] },
+      { n:'زيت زجاجة', picks:[ {src:'basics-portal', name:'زيت عباد الشمس'}, {src:'basics-oil-ghee', name:'زيت عباد الشمس كريستال 1 لتر'} ] },
+      { n:'فول', picks:[ {src:'basics-portal', name:'فول معبأ'} ] }
     ]},
     { g:'بروتين', items:[
-      { n:'بيض', p:'بيض ابيض', alt:{ net:'البيض' } },
-      { n:'فراخ بيضاء', p:'اللحم الابيض' },
-      { n:'لحمة', m:'اللحم الكندوز' }
+      { n:'بيض', picks:[ {src:'poultry', name:'بيض ابيض'}, {src:'net', name:'البيض'} ] },
+      { n:'فراخ بيضاء', picks:[ {src:'poultry', name:'اللحم الابيض'} ] },
+      { n:'لحمة', picks:[ {src:'meat', name:'اللحم الكندوز'} ] }
     ]},
     { g:'خضار أساسية', items:[
-      { n:'طماطم', w:'طماطم' }, { n:'بطاطس', w:'بطاطس' }, { n:'بصل أحمر', w:'بصل أحمر' },
-      { n:'خيار', w:'خيار بلدى' }, { n:'كوسة', w:'كوسة' }, { n:'جزر', w:'جزر بدون عروش' }
+      { n:'طماطم', picks:[{src:'w', name:'طماطم'}] }, { n:'بطاطس', picks:[{src:'w', name:'بطاطس'}] },
+      { n:'بصل أحمر', picks:[{src:'w', name:'بصل أحمر'}] }, { n:'خيار', picks:[{src:'w', name:'خيار بلدى'}] },
+      { n:'كوسة', picks:[{src:'w', name:'كوسة'}] }, { n:'جزر', picks:[{src:'w', name:'جزر بدون عروش'}] }
     ]},
     { g:'فاكهة موسمية', items:[
-      { n:'برتقال', w:'برتقال بلدى' }, { n:'موز', w:'موز بلدى' }, { n:'تفاح', w:'تفاح جولدن' },
-      { n:'بلح', w:'بلح زغلول' }, { n:'عنب', w:'عنب رومى احمر' }
+      { n:'برتقال', picks:[{src:'obour-fruit', name:'برتقال بلدى'}] },
+      { n:'موز', picks:[{src:'obour-fruit', name:'موز بلدى'}] },
+      { n:'تفاح', picks:[{src:'obour-fruit', name:'تفاح جولدن'}] },
+      { n:'بلح', picks:[{src:'obour-fruit', name:'بلح زغلول'}] },
+      { n:'عنب', picks:[{src:'obour-fruit', name:'عنب رومى احمر'}] }
     ]}
   ];
   function essFind(kind, name){
@@ -2043,8 +2051,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       if (!ws) return null;
       return ws.filter(function(x){ return x && x.name === name; })[0] || false;
     }
-    var slot = MORE[kind === 'p' ? 'poultry' : 'meat'];
-    if (!slot.data) return null;
+    var slot = MORE[kind];
+    if (!slot || !slot.data) return null;
     return (slot.data.items || []).filter(function(x){ return x && x.name === name; })[0] || false;
   }
   function essSourceOf(found, kind){
@@ -2056,12 +2064,11 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       var sw = ((NET.data && NET.data.sources) || []).filter(function(x){ return x && x.id === 'obour-wholesale'; })[0] || {};
       return { name:'سوق العبور', kind:'جملة', date: found.date || sw.date || '' };
     }
-    var d = MORE[kind === 'p' ? 'poultry' : 'meat'].data || {};
-    return {
-      name: d.source || (kind === 'p' ? 'المرشد للدواجن' : 'بورصة لحوم مصر'),
-      kind: kind === 'p' ? 'تسليم مزرعة' : 'تجزئة',
-      date: d.bulletin_date || d.fetched_at || ''
-    };
+    var d = (MORE[kind] && MORE[kind].data) || {};
+    var k = d.kind;
+    var label = (kind === 'basics-portal' && k === 'retail') ? 'متوسط مستهلك'
+      : (k === 'farm_gate' ? 'تسليم مزرعة' : (k === 'wholesale' ? 'جملة' : 'تجزئة'));
+    return { name: MORE_NAMES[kind] || d.source || 'مصدر', kind: label, date: d.bulletin_date || d.fetched_at || '' };
   }
   function essPriceOf(found, kind){
     var u = found.unit || '';
@@ -2069,31 +2076,37 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     if (typeof found.min === 'number' && typeof found.max === 'number') return { p: fmt(found.min)+'–'+fmt(found.max), u: u };
     return { p: fmt(num(found.avg)), u: u };
   }
+  function essLine(found, kind, small){
+    var src = essSourceOf(found, kind), pr = essPriceOf(found, kind);
+    return '<div class="d'+(small ? ' faint' : '')+'">'+esc(src.name)+' · '+esc(src.kind)+' · '+
+      esc(src.date ? fmtDay(String(src.date).slice(0,10)) : 'من غير تاريخ')+
+      ' — <span dir="ltr" style="display:inline-block">'+pr.p+'</span> جنيه / '+esc(pr.u||'كيلو')+'</div>';
+  }
   function essRow(it){
-    var key = it.p ? 'p' : (it.m ? 'm' : (it.w ? 'w' : 'net'));
-    var label = it.show || it.n;
-    var found = essFind(key, it[key]);
-    if (found === null){
-      return '<div class="item"><div class="grow"><div class="t">'+esc(label)+'</div><div class="d">بنجيب السعر…</div></div><div class="a"><span class="pill">…</span></div></div>';
+    var picks = it.picks || [];
+    var main = null, mainKind = null, pending = false;
+    for (var i=0;i<picks.length;i++){
+      var f = essFind(picks[i].src, picks[i].name);
+      if (f === null){ pending = true; continue; }
+      if (f){ main = f; mainKind = picks[i].src; break; }
     }
-    if (found === false){
-      return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(label)+'</div>'+
+    if (!main){
+      if (pending){
+        return '<div class="item"><div class="grow"><div class="t">'+esc(it.n)+'</div><div class="d">بنجيب السعر…</div></div><div class="a"><span class="pill">…</span></div></div>';
+      }
+      return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;color:#6E7C73">'+esc(it.n)+'</div>'+
         '<div class="d">مفيش سعر منشور للصنف ده في مصادرنا — مش بنكتب رقم تقديري مكانه</div></div>'+
         '<div class="a"><span class="pill">مش متاح</span></div></div>';
     }
-    var src = essSourceOf(found, key);
-    var pr = essPriceOf(found, key);
-    var alt = '';
-    if (it.alt){
-      var ak = it.alt.p ? 'p' : (it.alt.m ? 'm' : (it.alt.w ? 'w' : 'net'));
-      var af = essFind(ak, it.alt[ak]);
-      if (af){
-        var as = essSourceOf(af, ak), ap = essPriceOf(af, ak);
-        alt = '<div class="d faint">'+esc(as.name)+' ('+esc(as.kind)+'): <span dir="ltr" style="display:inline-block">'+ap.p+'</span> جنيه / '+esc(ap.u||'كيلو')+'</div>';
-      }
-    }
-    return '<div class="item"><div class="grow"><div class="t">'+esc(label)+' <span class="tag net">'+esc(src.kind)+'</span></div>'+
-      '<div class="d">'+esc(src.name)+' · '+esc(src.date ? fmtDay(String(src.date).slice(0,10)) : 'من غير تاريخ')+' · '+esc(pr.u)+'</div>'+alt+'</div>'+
+    var src = essSourceOf(main, mainKind), pr = essPriceOf(main, mainKind);
+    var extras = '', doneMain = false;
+    picks.forEach(function(pk){
+      if (!doneMain && pk.src === mainKind){ doneMain = true; return; }
+      var f2 = essFind(pk.src, pk.name);
+      if (f2) extras += essLine(f2, pk.src, true);
+    });
+    return '<div class="item"><div class="grow"><div class="t">'+esc(it.n)+' <span class="tag net">'+esc(src.kind)+'</span></div>'+
+      essLine(main, mainKind, false)+extras+'</div>'+
       '<div class="a num"><span dir="ltr" style="display:inline-block">'+pr.p+'</span><small>جنيه / '+esc(pr.u||'كيلو')+'</small></div></div>';
   }
   function essentialsSection(){
@@ -2205,6 +2218,10 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       essentialsSection()+
       moreSection('poultry','فراخ وبيض')+
       moreSection('meat','لحوم ومفروم')+
+      moreSection('obour-fruit','فواكه موسمية (جملة)')+
+      moreSection('basics-carrefour','ماركات الأرز والزيت (تجزئة)')+
+      moreSection('basics-oil-ghee','زيوت وسمنة بالعبوة')+
+      moreSection('basics-portal','متوسطات البوابة (بقالة)')+
       wholesaleMarketSection()+
       drawer('mk-net','أسعار من النت (تقريبي)', hasNet ? fmtDay(String(NET.data.updated_at||'').slice(0,10)) : 'مش متاحة', topCard)+
 
