@@ -2934,10 +2934,10 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
             ? ('الدخل '+fmt(inc)+' − ماما '+fmt(b)+(ffMom ? ' (الثابتة جوه ماما)' : ' − ثابتة '+fmt(fixedTot))+' − مستحق '+fmt(dueExtra)+' − مصاريفك '+fmt(mySpent))
             : 'حدّد دخلك الأول')+
         numCard('إجمالي الدخل', inc, 'bal', 'الشهر ده')+
-        numCard('إجمالي الالتزامات', oblig, 'gold', ffMom
+        numCard('إجمالي الالتزامات', oblig, 'gold bal', ffMom
             ? ('ماما '+fmt(b)+' + مستحق '+fmt(dueExtra)+' · الثابتة جوه ظرف ماما')
             : ('ماما '+fmt(b)+' + ثابتة '+fmt(fixedTot)+' + مستحق '+fmt(dueExtra)))+
-        numCard('ميزانية البيت', avail, '', ffMom ? ('من '+fmt(b)+' بعد الثابتة '+fmt(fixedTot)) : 'اللي بتصرفه ماما')+
+        numCard('ميزانية البيت', avail, 'bal', ffMom ? ('من '+fmt(b)+' بعد الثابتة '+fmt(fixedTot)) : 'اللي بتصرفه ماما')+
       '</div>'+
 
       (inc <= 0 ? '<div class="note warn" style="margin-top:12px">لسه مدخلتش دخلك الشهري.</div>' : '')+
