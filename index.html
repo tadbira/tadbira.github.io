@@ -1937,8 +1937,12 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   var MORE_KEY = 'tadbira.prices.more.v1';
   var MORE = { poultry:{ data:null, busy:false, err:'' }, meat:{ data:null, busy:false, err:'' } };
   function moreKindLabel(k){
-    return k === 'farm_gate' ? 'تسليم مزرعة' : (k === 'wholesale' ? 'سعر جملة' : 'سعر تجزئة');
+    return k === 'farm_gate' ? 'تسليم مزرعة' : (k === 'wholesale' ? 'سعر جملة (تسليم مزرعة)' : 'سعر تجزئة');
   }
+  var MORE_CATS = { poultry:'دواجن', chicks:'كتاكيت', eggs:'بيض', ducklings:'بط', breeders:'أمهات',
+    beef:'لحم بقري', lamb:'ضاني', camel:'جمل', minced:'مفروم', processed:'مصنعات',
+    offal:'أحشاء ومفروم', poultry_parts:'أجزاء فراخ', rabbit:'أرانب' };
+  function moreCatLabel(c){ return MORE_CATS[c] || ''; }
   function moreLoadCache(){
     try {
       var o = JSON.parse(localStorage.getItem(MORE_KEY) || '{}') || {};
@@ -1990,9 +1994,10 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       var range = (typeof x.min === 'number' && typeof x.max === 'number')
         ? fmt(x.min) + '–' + fmt(x.max)
         : fmt(num(x.avg));
+      var cat = moreCatLabel(x.category) || kind;
       return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+'</div>'+
-        '<div class="d">'+esc(x.category || kind)+' · '+esc(x.unit || '')+(x.note ? ' · '+esc(x.note) : '')+'</div></div>'+
-        '<div class="a num">'+range+'<small>جنيه / '+esc(x.unit || 'كيلو')+'</small></div></div>';
+        '<div class="d">'+esc(cat)+' · '+esc(x.unit || '')+(x.note ? ' · '+esc(x.note) : '')+'</div></div>'+
+        '<div class="a num"><span dir="ltr" style="display:inline-block">'+range+'</span><small>جنيه / '+esc(x.unit || 'كيلو')+'</small></div></div>';
     };
     return drawer('more-' + key, title, items.length ? items.length + ' صنف' : 'مفيش',
       '<div class="card" style="margin-top:10px;background:var(--cream-2)">'+
