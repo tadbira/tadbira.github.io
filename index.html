@@ -695,6 +695,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     s.fixedInst = s.fixedInst || [];
     s.stamps = s.stamps || { setup: 0, env: 0 };
     s.sync = s.sync || { code: '', rev: null, lastPull: 0, lastPush: 0, on: false };
+    s.security = s.security || { autoMin: 0, onResume: true };
     if (s.setup && !s.setup.cycleStart) s.setup.cycleStart = 1;
     s.kids = s.kids || []; s.expenses = s.expenses || []; s.lessons = s.lessons || [];
     s.prices = s.prices || []; s.env = s.env || {};
@@ -2559,6 +2560,50 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     return out;
   }
 
+  /* ---------- مركز الأمان ---------- */
+  function securityCard(){
+    var sec = S.security || { autoMin:0, onResume:true };
+    var opts = [[0,'مقفول'],[1,'دقيقة'],[5,'٥ دقايق'],[15,'١٥ دقيقة'],[30,'٣٠ دقيقة']];
+    return '<div class="card" style="margin-top:10px">'+
+      '<div class="between"><span class="small muted">كود بابا</span><b class="small">'+(hasCode('dad')?'مفعّل':'مفيش')+'</b></div>'+
+      '<div class="between" style="margin-top:6px"><span class="small muted">كود ماما</span><b class="small">'+(hasCode('mom')?'مفعّل':'مفيش')+'</b></div>'+
+      '<button class="btn ghost block" style="margin-top:10px" data-act="opencodes" data-val="'+mode()+'">تعيين أو تغيير الكود</button>'+
+      '<div class="between" style="margin-top:14px"><span class="small muted">البصمة / Face ID</span><b class="small muted">مش متاح بعد</b></div>'+
+      '<div class="tiny faint">مش بنقول إنها شغالة قبل ما تتجرب على جهاز بيدعمها.</div>'+
+      '<div class="sec"><h2 style="font-size:14px">القفل التلقائي</h2></div>'+
+      '<div class="row" style="flex-wrap:wrap;gap:6px">'+opts.map(function(o){
+        return '<button class="chip '+(num(sec.autoMin)===o[0]?'on':'')+'" data-act="secauto" data-val="'+o[0]+'">'+o[1]+'</button>';
+      }).join('')+'</div>'+
+      '<div class="between" style="margin-top:12px"><span class="small muted">اقفل عند الرجوع للتطبيق</span>'+
+        '<button class="chip '+(sec.onResume!==false?'on':'')+'" data-act="seconresume">'+(sec.onResume!==false?'مفعّل':'مقفول')+'</button></div>'+
+      '<div class="sec"><h2 style="font-size:14px">حماية البيانات</h2></div>'+
+      '<div class="between"><span class="small muted">تشفير البيانات على الجهاز</span><b class="small muted">مش متاح بعد</b></div>'+
+      '<div class="between" style="margin-top:6px"><span class="small muted">المزامنة</span><b class="small">'+(syncOn()?'مفعّلة':'مقفولة')+'</b></div>'+
+      '<div class="between" style="margin-top:6px"><span class="small muted">النسخ الاحتياطي</span><button class="link" data-act="backup">نزّل نسخة</button></div>'+
+      '<div class="tiny faint" style="margin-top:10px;line-height:1.7">سياسة الخصوصية: بياناتك محفوظة على جهازك، ومفيش أي رقم مالي بيتبعت لأي حد. لو المزامنة مفعّلة، نسخة بتتبعت لسيرفر Supabase بكود البيت، وتقدر تقفلها من درج المزامنة.</div>'+
+    '</div>';
+  }
+  /* قفل تلقائي + قفل عند الرجوع */
+  var secLastAct = Date.now(), secAwayAt = 0;
+  function secLockNow(){
+    if (!codesExist() || lockOpen) return;
+    lockWho = mode(); lockOpen = true; lockPin = ''; closeSheet(true); render();
+  }
+  function secTick(){
+    var m = num((S.security||{}).autoMin) || 0;
+    if (m > 0 && !lockOpen && Date.now() - secLastAct > m * 60000) secLockNow();
+  }
+  ['pointerdown','keydown','touchstart','focusin'].forEach(function(ev){
+    document.addEventListener(ev, function(){ secLastAct = Date.now(); }, true);
+  });
+  setInterval(secTick, 15000);
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden){ secAwayAt = Date.now(); return; }
+    var sec = S.security || {};
+    if (secAwayAt && sec.onResume !== false && Date.now() - secAwayAt > 30000) secLockNow();
+    secAwayAt = 0; secLastAct = Date.now();
+  });
+
   function screenSettings(){
     var s = S.setup;
     var commitments = s.commitments || [];
@@ -2597,6 +2642,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '</div>')+
       drawer('sfixed','المصاريف الثابتة', fixedFromMom() ? 'من ظرف ماما' : 'من الدخل', fixedFromCard(true))+
       drawer('shide','إخفاء الأرصدة', hideOn ? 'مفعّل' : 'مقفول', hideCard(true))+
+      drawer('ssecurity','مركز الأمان', (S.security&&num(S.security.autoMin))?('قفل بعد '+S.security.autoMin+' دقيقة'):'كود وقفل وخصوصية', securityCard())+
       drawer('sbackup','النسخ الاحتياطي','نسخة على جهازك',
         '<div class="card" style="margin-top:10px">'+
         '<div class="small muted" style="line-height:1.7">البيانات كلها محفوظة على الجهاز ده لوحده. لو مسحتي بيانات المتصفح أو غيرتي الموبايل، مش هتلاقيها — خدي نسخة كل فترة.</div>'+
@@ -3849,6 +3895,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         }
         break;
       case 'keypad': keypadPress(val); break;
+      case 'secauto': S.security = S.security || {}; S.security.autoMin = num(val)||0; persist(); render(); toast(S.security.autoMin ? ('هيقفل بعد '+S.security.autoMin+' دقيقة') : 'القفل التلقائي مقفول'); break;
+      case 'seconresume': S.security = S.security || {}; S.security.onResume = (S.security.onResume === false); persist(); render(); toast(S.security.onResume !== false ? 'هيقفل لما ترجع للتطبيق' : 'مش هيقفل لما ترجع'); break;
+      case 'opencodes': openCodes(val || mode()); break;
       case 'envpick':
         expDraft.env = val;
         $$('#sheet .chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-val')===val); });
