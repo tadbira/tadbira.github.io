@@ -2298,7 +2298,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     items.forEach(function(it){
       (it.offers || []).forEach(function(o){
         var unit = o.unit_price_unit || it.unit || 'كيلو';
-        var lab = basicsFamilyKey(it);
+        var lab = String(it.name || '').replace(/\s+/g, ' ').trim() || basicsFamilyKey(it);
         var key = lab + '|' + unit;
         if (!fams[key]){
           fams[key] = { key:key, label:lab, unit:unit, offers:[], items:{}, itemOrder:[] };
