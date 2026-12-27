@@ -300,6 +300,10 @@ def merge_data(
     return result, summary
 
 
+def _without_fetch_stamp(data: dict[str, Any]) -> dict[str, Any]:
+    return {key: value for key, value in data.items() if key != "fetched_at"}
+
+
 def write_if_changed(path: Path, data: dict[str, Any]) -> bool:
     serialized = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     try:
@@ -307,6 +311,15 @@ def write_if_changed(path: Path, data: dict[str, Any]) -> bool:
     except OSError as error:
         raise UpdateError(f"Could not read destination JSON: {error}.") from None
     if serialized == previous:
+        return False
+
+    # Only the fetch timestamp moved: no price, bulletin or retail change, so leave
+    # the file untouched and skip the commit entirely.
+    try:
+        previous_data = json.loads(previous)
+    except ValueError:
+        previous_data = None
+    if isinstance(previous_data, dict) and _without_fetch_stamp(previous_data) == _without_fetch_stamp(data):
         return False
 
     temporary_name: str | None = None
