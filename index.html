@@ -1933,6 +1933,76 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     return { count:S.prices.length, last:last || null, items:new Set(S.prices.map(function(p){ return p.item; })).size };
   }
 
+  /* ---------- فراخ وبيض / لحوم ومفروم: ملفين مستقلين، نفس العقد ---------- */
+  var MORE_KEY = 'tadbira.prices.more.v1';
+  var MORE = { poultry:{ data:null, busy:false, err:'' }, meat:{ data:null, busy:false, err:'' } };
+  function moreKindLabel(k){
+    return k === 'farm_gate' ? 'تسليم مزرعة' : (k === 'wholesale' ? 'سعر جملة' : 'سعر تجزئة');
+  }
+  function moreLoadCache(){
+    try {
+      var o = JSON.parse(localStorage.getItem(MORE_KEY) || '{}') || {};
+      ['poultry','meat'].forEach(function(k){
+        var d = o[k];
+        if (d && Array.isArray(d.items)) MORE[k].data = d;
+      });
+    } catch(e){}
+  }
+  function moreFetch(force){
+    ['poultry','meat'].forEach(function(k){
+      var slot = MORE[k];
+      if (slot.busy) return;
+      if (slot.data && !force) return;
+      slot.busy = true;
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 10000);
+      fetch('data/prices-' + k + '.json', { cache:'no-store', signal: ctrl ? ctrl.signal : undefined })
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(d){
+          if (!d || !Array.isArray(d.items)) throw new Error('bad shape');
+          slot.data = d; slot.err = '';
+          try {
+            var o = JSON.parse(localStorage.getItem(MORE_KEY) || '{}') || {};
+            o[k] = d;
+            localStorage.setItem(MORE_KEY, JSON.stringify(o));
+          } catch(e){}
+        })
+        .catch(function(e){ slot.err = String((e && e.message) || e || ''); })
+        .then(function(){ clearTimeout(timer); slot.busy = false; if (route.name === 'market' && !sheetOpen) render(); }, function(){ clearTimeout(timer); slot.busy = false; });
+    });
+  }
+  function moreSection(key, title){
+    var d = MORE[key].data;
+    if (!d){
+      return drawer('more-' + key, title, 'لسه مفيش نشرة',
+        '<div class="card" style="margin-top:10px"><div class="small muted" style="line-height:1.7">'+
+        'لسه مفيش نشرة منشورة للقسم ده. أول ما تنزل هتظهر هنا بتاريخها ومصدرها — ومش بنكتب أي سعر من عندنا.</div></div>');
+    }
+    var items = (d.items || []).filter(function(x){ return x && x.name && (typeof x.min === 'number' || typeof x.avg === 'number'); });
+    var when = d.bulletin_date || d.fetched_at || '';
+    var kind = moreKindLabel(d.kind);
+    var unitNote = d.unit_note ? '<div class="tiny muted" style="margin-top:4px">'+esc(d.unit_note)+'</div>' : '';
+    var srcName = d.source || 'مصدر الأسعار';
+    var href = /^https?:\/\//i.test(String(d.source_url || '')) ? '<a href="'+esc(d.source_url)+'" target="_blank" rel="noopener" style="color:#2C4560">'+esc(srcName)+'</a>' : esc(srcName);
+    var age = when ? Date.parse(String(when).slice(0,10)) : NaN;
+    var old = !isNaN(age) && ((Date.now()-age)/86400000) > 2;
+    var row = function(x){
+      var range = (typeof x.min === 'number' && typeof x.max === 'number')
+        ? fmt(x.min) + '–' + fmt(x.max)
+        : fmt(num(x.avg));
+      return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+'</div>'+
+        '<div class="d">'+esc(x.category || kind)+' · '+esc(x.unit || '')+(x.note ? ' · '+esc(x.note) : '')+'</div></div>'+
+        '<div class="a num">'+range+'<small>جنيه / '+esc(x.unit || 'كيلو')+'</small></div></div>';
+    };
+    return drawer('more-' + key, title, items.length ? items.length + ' صنف' : 'مفيش',
+      '<div class="card" style="margin-top:10px;background:var(--cream-2)">'+
+        '<div class="small" style="line-height:1.7">'+href+' · '+kind+' · نشرة '+esc(when ? fmtDay(String(when).slice(0,10)) : 'من غير تاريخ')+'</div>'+
+        (old ? '<div class="note warn" style="margin-top:8px">دي آخر نشرة متاحة بتاريخ '+esc(fmtDay(String(when).slice(0,10)))+'، مش أسعار النهاردة.</div>' : '')+
+        unitNote+
+      '</div>'+
+      (items.length ? '<div class="card" style="margin-top:10px">'+items.map(row).join('')+'</div>' : ''));
+  }
+
   function wholesaleMarketSection(){
     var all = NET.data && Array.isArray(NET.data.wholesale_items) ? NET.data.wholesale_items.filter(function(x){
       return x && x.date && x.source_id === 'obour-wholesale' && x.name && x.unit && typeof x.min === 'number' && typeof x.max === 'number';
@@ -1970,6 +2040,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var items = netItems();
     var hasNet = items.length > 0;
     if (!NET.busy && Date.now() - (NET.lastTry || 0) > 600000) setTimeout(fetchNet, 60);
+    setTimeout(function(){ moreFetch(false); }, 120);
 
     var mine = function(item){ return pricesFor(item)[0]; };
 
@@ -2033,6 +2104,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
       topCard+
       wholesaleMarketSection()+
+      moreSection('poultry','فراخ وبيض')+
+      moreSection('meat','لحوم ومفروم')+
 
       '<button class="btn primary block" style="margin-top:12px" data-act="newprice">'+icon('plus','sm')+' سجلي سعر من السوق</button>'+
 
@@ -4089,6 +4162,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     appEl = $('#app'); navEl = $('#nav'); ovEl = $('#overlay'); sheetEl = $('#sheet');
     load();
     loadNetCache();
+    moreLoadCache();
     photosLoad().then(function(){ if (route.name === 'expenses' || sheetOpen) render(); });
     if (!S.setup){ renderWizard(); }
     else {
