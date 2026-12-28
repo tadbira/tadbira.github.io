@@ -883,7 +883,15 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "من الشهر": "of the month",
  "الشهر ده": "this month",
  "مصروف جديد": "New expense",
- "ملاحظة": "Note"
+ "ملاحظة": "Note",
+ "ج.م": "EGP",
+ "6 أرقام": "6 digits",
+ "تفاصيل المصادر": "source details",
+ " يوم في الدورة": " days left in the cycle",
+ "استهلكتي ": "You've used ",
+ " من ": " of ",
+ "النهاردة ": "Today ",
+ "النهارده ": "Today "
 };
   var EN_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   var EN_DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -1029,6 +1037,10 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function nextCycle(startISO){ var e2 = parseISO(cycleEnd(startISO)); return cycleStartFor(iso(new Date(e2.getFullYear(), e2.getMonth(), e2.getDate()+1))); }
   function cycleLabel(startISO){
     var s2 = parseISO(startISO), e2 = parseISO(cycleEnd(startISO));
+    if (isEN()){
+      return EN_MONTHS[s2.getMonth()] + ' ' + s2.getDate() + ', ' + s2.getFullYear() +
+             ' to ' + EN_MONTHS[e2.getMonth()] + ' ' + e2.getDate() + ', ' + e2.getFullYear();
+    }
     var sameYear = s2.getFullYear() === e2.getFullYear();
     return T('من ') + s2.getDate() + ' ' + MONTHS[s2.getMonth()] + (sameYear ? '' : ' ' + s2.getFullYear()) +
            T(' لـ ') + e2.getDate() + ' ' + MONTHS[e2.getMonth()] + ' ' + e2.getFullYear();
