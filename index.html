@@ -2595,7 +2595,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     { n:T('برتقال'), pool:[{src:'obour-fruit', name:T('برتقال بلدى')}] },
     { n:T('موز'), pool:[{src:'obour-fruit', name:T('موز بلدى')}] },
     { n:T('تفاح'), pool:[{src:'obour-fruit', name:T('تفاح جولدن')}] },
-    { n:T('بلح'), pool:[{src:'obour-fruit', name:T('بلح زغلول')}] },
+    { n:T('بلح'), prefix:'بلح', pool:[{src:'obour-fruit', name:T('بلح زغلول')}] },
     { n:T('عنب'), pool:[{src:'obour-fruit', name:T('عنب رومى احمر')}] }
   ];
   function essFind(kind, name){
@@ -2662,6 +2662,15 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       if (!u.known){ unknown++; return; }
       out.push({ found:f, src:c.src, unit:u, name:c.name });
     });
+    if (!out.length && it.prefix){
+      var arr = (MORE['obour-fruit'] && MORE['obour-fruit'].data && MORE['obour-fruit'].data.items) || [];
+      var cands = arr.filter(function(x){ return x && typeof x.min === 'number' && String(x.name || '').indexOf(it.prefix) === 0; });
+      cands.sort(function(a,b){ return (a.min + (a.max || a.min)) - (b.min + (b.max || b.min)); });
+      if (cands[0]){
+        var u0 = essUnit(cands[0]);
+        if (u0.known) out.push({ found:cands[0], src:'obour-fruit', unit:u0, name:cands[0].name, auto:true });
+      }
+    }
     out.sort(function(a,b){ return a.unit.lo - b.unit.lo; });
     return { list:out, pending:pending, unknown:unknown };
   }
@@ -2677,10 +2686,11 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     }
     var best = c.list[0], src = essSourceOf(best.found, best.src);
     var note = '';
-    if (c.list.length > 1) note = T('<div class="d faint">أرخص من بين ')+c.list.length+T(' عرض · ')+esc(best.name)+'</div>';
+    if (best.auto) note = T('<div class="d faint">أرخص نوع متاح النهاردة · ')+esc(best.name)+'</div>';
+    else if (c.list.length > 1) note = T('<div class="d faint">أرخص من بين ')+c.list.length+T(' عرض · ')+esc(best.name)+'</div>';
     else if (best.name !== it.n) note = '<div class="d faint">'+esc(best.name)+'</div>';
     if (c.unknown) note += '<div class="tiny faint">'+c.unknown+T(' عرض تاني بحجم مش معروف، مستبعد من المقارنة</div>');
-    return '<div class="item"><div class="grow"><div class="t">'+esc(it.n)+' <span class="tag net">'+esc(src.kind)+'</span></div>'+
+    return '<div class="item"><div class="grow"><div class="t">'+esc(best.name || it.n)+' <span class="tag net">'+esc(src.kind)+'</span></div>'+
       '<div class="d">'+esc(src.b ? bulletinLine(src.name, src.date) : (src.article ? viaArticleLine(src.date, src.article) : observeLine(src.name, src.date)))+'</div>'+
       note+'</div>'+
       '<div class="a num"><span dir="ltr" style="display:inline-block">'+esc(moneyRange(best.unit.lo, best.unit.hi))+T('</span><small>جنيه / ')+esc(best.unit.base)+'</small></div></div>';
