@@ -1640,6 +1640,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "جرام": "g",
  "كجم": "kg",
  "كيلوجرام": "kg",
+ "أهلاً يا بابا": "Hello, dad",
+ "أهلاً يا ماما": "Hello, mom",
  " (الثابتة جوه ماما)": " (fixed inside mom's)",
  " (بعد استبعاد <b class=\"num\">": " (after excluding <b class=\"num\">",
  " + ثابتة ": " + Fixed ",
@@ -2926,7 +2928,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       : T('<div class="tiny muted center" style="margin-top:2px">اكتب ٦ أرقام</div>');
     var body = ''+
       T('<div class="top" style="padding-top:34px"><div class="grow"><div class="hello">تدبيرة</div>')+
-        '<h1>'+(who==='dad' ? 'أهلاً يا بابا' : 'أهلاً يا ماما')+'</h1>'+
+        '<h1>'+(who==='dad' ? T('أهلاً يا بابا') : T('أهلاً يا ماما'))+'</h1>'+
         '<div class="sub">'+(who==='dad' ? 'الكود بيفتح صفحتك انت بس' : 'الكود بيفتح واجهتك انتي بس')+'</div></div></div>'+
       '<div class="card" style="margin-top:6px">'+
         '<div class="modesw" style="margin:0 0 6px"><div class="in">'+
