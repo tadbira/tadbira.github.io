@@ -2,34 +2,34 @@
   "source": "سوق العبور (سوق الخضار)",
   "source_url": "https://www.souqkhodar.com/wp-content/uploads/taza-data/prices.json",
   "kind": "wholesale",
-  "bulletin_date": "2026-12-24",
-  "fetched_at": "2026-12-27T08:14:07Z",
+  "bulletin_date": "2026-12-29",
+  "fetched_at": "2026-12-29T07:51:40Z",
   "unit_note": "أسعار جملة بالكيلو من نشرة سوق العبور، والوحدة كما في النشرة. المتوسط محسوب من نصفي النطاق.",
   "items": [
     {
       "name": "برتقال بلدى",
       "category": "fruit",
-      "min": 8,
-      "max": 15,
-      "avg": 11.5,
+      "min": 9,
+      "max": 13,
+      "avg": 11,
       "unit": "كيلو",
       "note": "عبوة السوق: قفص - صندوق خشب"
     },
     {
       "name": "برتقال سكرى",
       "category": "fruit",
-      "min": 8,
-      "max": 14,
-      "avg": 11,
+      "min": 7,
+      "max": 13,
+      "avg": 10,
       "unit": "كيلو",
       "note": "عبوة السوق: قفص - صندوق خشب"
     },
     {
       "name": "برتقال ابو سرة",
       "category": "fruit",
-      "min": 8,
-      "max": 20,
-      "avg": 14,
+      "min": 9,
+      "max": 15,
+      "avg": 12,
       "unit": "كيلو",
       "note": "عبوة السوق: قفص - صندوق خشب"
     },
@@ -88,24 +88,6 @@
       "note": "عبوة السوق: شريحة - تكنة بلاستيك"
     },
     {
-      "name": "بلح سمانى",
-      "category": "fruit",
-      "min": 20,
-      "max": 28,
-      "avg": 24,
-      "unit": "كيلو",
-      "note": "عبوة السوق: تكنه بلاستيك - كرتونه"
-    },
-    {
-      "name": "بلح زغلول",
-      "category": "fruit",
-      "min": 30,
-      "max": 38,
-      "avg": 34,
-      "unit": "كيلو",
-      "note": "عبوة السوق: تكنه بلاستيك- كرتونه"
-    },
-    {
       "name": "بلح ام الفراخ",
       "category": "fruit",
       "min": 9,
@@ -135,36 +117,36 @@
     {
       "name": "موز وليم",
       "category": "fruit",
-      "min": 25,
-      "max": 35,
-      "avg": 30,
+      "min": 23,
+      "max": 28,
+      "avg": 25.5,
       "unit": "كيلو",
       "note": "عبوة السوق: سباطة"
     },
     {
       "name": "موز مغربي",
       "category": "fruit",
-      "min": 25,
-      "max": 35,
-      "avg": 30,
+      "min": 23,
+      "max": 28,
+      "avg": 25.5,
       "unit": "كيلو",
       "note": "عبوة السوق: سباطه"
     },
     {
       "name": "موز بلدى",
       "category": "fruit",
-      "min": 20,
-      "max": 30,
-      "avg": 25,
+      "min": 18,
+      "max": 24,
+      "avg": 21,
       "unit": "كيلو",
       "note": "عبوة السوق: سباطة"
     },
     {
       "name": "موز بيكو",
       "category": "fruit",
-      "min": 30,
-      "max": 40,
-      "avg": 35,
+      "min": 25,
+      "max": 35,
+      "avg": 30,
       "unit": "كيلو",
       "note": "عبوة السوق: سباطة"
     },
