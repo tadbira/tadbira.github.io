@@ -2482,6 +2482,35 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function moreKindLabel(k){
     return k === 'farm_gate' ? 'تسليم مزرعة' : (k === 'wholesale' ? 'سعر جملة (تسليم مزرعة)' : 'سعر تجزئة');
   }
+  /* نشرة رسمية مقابل رصد: النشرة مصدرها بيعلنها بتاريخها، والرصد إحنا اللي شفناه
+     في يوم معيّن (متجر/وسيط/خبر). خبر صحفي عمره ما يتسمى نشرة. */
+  function netStamp(obsISO){
+    var src = ((NET.data && NET.data.sources) || []).filter(function(x){ return x && x.id === 'cabinet-retail'; })[0] || {};
+    var art = articleDateFromLabel(src.label || '');
+    if (art) return viaArticleLine(obsISO || src.date, art);
+    return observeLine(src.name || T('بوابة الأسعار'), obsISO || src.date);
+  }
+  function stampDate(iso){ return iso ? fmtDay(String(iso).slice(0,10)) : T('من غير تاريخ'); }
+  function isBulletinKind(k){ return k === 'wholesale' || k === 'farm_gate' || k === 'bulletin'; }
+  function bulletinLine(name, iso){ return T('نشرة ') + (name || '') + ' — ' + stampDate(iso); }
+  function observeLine(name, iso){ return T('رصد ') + stampDate(iso) + ' — ' + (name || ''); }
+  function viaArticleLine(obsISO, articleISO){ return T('رصد ') + stampDate(obsISO) + T(' — نقلًا عن تقرير ') + stampDate(articleISO); }
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function latinDigits(str){ return String(str||'').replace(/[٠-٩]/g, function(d){ return String(AR_DIGITS.indexOf(d)); }); }
+  function monthFromArabicName(str){
+    var t = String(str||'');
+    for (var i = 0; i < MONTHS.length; i++){ if (t.indexOf(MONTHS[i]) >= 0) return i + 1; }
+    return 0;
+  }
+  /* «رصد 29 ديسمبر: تقرير منشور ٢٧ ديسمبر ٢٠٢٦» -> 2026-12-27 */
+  function articleDateFromLabel(label){
+    var t = latinDigits(label);
+    var m = /تقرير[^0-9]*([0-9]{1,2})\s*([\u0600-\u06FF]+)\s*([0-9]{4})?/.exec(t);
+    if (!m) return '';
+    var day = parseInt(m[1], 10), mon = monthFromArabicName(m[2]), year = m[3] ? parseInt(m[3], 10) : (new Date()).getFullYear();
+    if (!day || !mon) return '';
+    return year + '-' + (mon < 10 ? '0' : '') + mon + '-' + (day < 10 ? '0' : '') + day;
+  }
   var MORE_CATS = { poultry:T('دواجن'), chicks:T('كتاكيت'), eggs:T('بيض'), ducklings:T('بط'), breeders:T('أمهات'),
     beef:T('لحم بقري'), lamb:T('ضاني'), camel:T('جمل'), minced:T('مفروم'), processed:T('مصنعات'),
     offal:T('أحشاء ومفروم'), poultry_parts:T('أجزاء فراخ'), rabbit:T('أرانب') };
@@ -2544,7 +2573,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     };
     return drawer('more-' + key, title, items.length ? items.length + T(' صنف') : T('مفيش'),
       '<div class="card" style="margin-top:10px;background:var(--cream-2)">'+
-        '<div class="small" style="line-height:1.7">'+href+' · '+kind+T(' · نشرة ')+esc(when ? fmtDay(String(when).slice(0,10)) : T('من غير تاريخ'))+'</div>'+
+        '<div class="small" style="line-height:1.7">'+href+' · '+esc(isBulletinKind(d.kind) ? bulletinLine(srcName, when) : observeLine(srcName, when))+'</div>'+
         (old ? T('<div class="note warn" style="margin-top:8px">دي آخر نشرة متاحة بتاريخ ')+esc(fmtDay(String(when).slice(0,10)))+T('، مش أسعار النهاردة.</div>') : '')+
         unitNote+
       '</div>'+
@@ -2610,14 +2639,15 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function essSourceOf(found, kind){
     if (kind === 'net'){
       var s0 = ((NET.data && NET.data.sources) || []).filter(function(x){ return x && x.id === 'cabinet-retail'; })[0] || {};
-      return { name:T('بوابة الأسعار'), kind:T('تجزئة'), date: found.date || s0.date || '' };
+      return { name:T('بوابة الأسعار'), kind:T('تجزئة'), date: found.date || s0.date || '', b:false, article: articleDateFromLabel(s0.label) };
     }
     if (kind === 'w'){
       var sw = ((NET.data && NET.data.sources) || []).filter(function(x){ return x && x.id === 'obour-wholesale'; })[0] || {};
-      return { name:T('سوق العبور'), kind:T('جملة'), date: found.date || sw.date || '' };
+      return { name:T('سوق العبور'), kind:T('جملة'), date: found.date || sw.date || '', b:true };
     }
     var d = (MORE[kind] && MORE[kind].data) || {};
-    return { name: MORE_NAMES[kind] || d.source || T('مصدر'), kind: essKindLabel(d.kind), date: d.bulletin_date || d.fetched_at || '' };
+    return { name: MORE_NAMES[kind] || d.source || T('مصدر'), kind: essKindLabel(d.kind), date: d.bulletin_date || d.fetched_at || '',
+             b: isBulletinKind(d.kind) };
   }
   function essRangeText(lo, hi){
     return (typeof hi === 'number' && hi > lo) ? ('من ' + fmt(lo) + ' لـ ' + fmt(hi)) : fmt(lo);
@@ -2651,7 +2681,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     else if (best.name !== it.n) note = '<div class="d faint">'+esc(best.name)+'</div>';
     if (c.unknown) note += '<div class="tiny faint">'+c.unknown+T(' عرض تاني بحجم مش معروف، مستبعد من المقارنة</div>');
     return '<div class="item"><div class="grow"><div class="t">'+esc(it.n)+' <span class="tag net">'+esc(src.kind)+'</span></div>'+
-      '<div class="d">'+esc(src.name)+' · '+esc(src.date ? fmtDay(String(src.date).slice(0,10)) : T('من غير تاريخ'))+'</div>'+
+      '<div class="d">'+esc(src.b ? bulletinLine(src.name, src.date) : (src.article ? viaArticleLine(src.date, src.article) : observeLine(src.name, src.date)))+'</div>'+
       note+'</div>'+
       '<div class="a num"><span dir="ltr" style="display:inline-block">'+esc(moneyRange(best.unit.lo, best.unit.hi))+T('</span><small>جنيه / ')+esc(best.unit.base)+'</small></div></div>';
   }
@@ -2668,7 +2698,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       ? T('<div class="d faint">العبوة: <span dir="ltr" style="display:inline-block">')+fmt(o.price_min)+(o.price_max && o.price_max > o.price_min ? '–'+fmt(o.price_max) : '')+T('</span> جنيه')+(o.pack_text ? ' · '+esc(o.pack_text) : '')+'</div>'
       : '';
     return '<div class="item"><div class="grow"><div class="t" style="font-weight:600">'+esc(o.label || T('عرض'))+'</div>'+
-      '<div class="d">'+esc(o.source || '')+' · '+esc(o.bulletin_date ? fmtDay(String(o.bulletin_date).slice(0,10)) : T('من غير تاريخ'))+' · '+esc(essKindLabel(o.price_kind))+'</div>'+
+      '<div class="d">'+esc(isBulletinKind(o.price_kind) ? bulletinLine(o.source, o.bulletin_date) : observeLine(o.source, o.bulletin_date || o.fetched_at))+'</div>'+
       pack+(o.note ? '<div class="tiny faint">'+esc(o.note)+'</div>' : '')+
       (typeof o.unit_price_min !== 'number' && o.unit_price_reason ? '<div class="tiny faint">'+esc(o.unit_price_reason)+'</div>' : '')+
       '</div><div class="a num">'+up+'</div></div>';
@@ -2779,7 +2809,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var kinds = Object.keys(f.kinds);
     var tag = kinds.length === 1 ? '<span class="tag net">'+esc(essKindLabel(kinds[0]))+'</span>' : T('<span class="tag net">من مصادر مختلفة</span>');
     var head = '<div class="item" data-act="drw" data-val="'+id+'"><div class="grow"><div class="t">'+esc(f.label)+' '+tag+'</div>'+
-      '<div class="d">'+esc((f.cheap && f.cheap.source) || '')+' · '+esc(f.cheap && f.cheap.bulletin_date ? fmtDay(String(f.cheap.bulletin_date).slice(0,10)) : T('من غير تاريخ'))+'</div>'+
+      '<div class="d">'+esc(f.cheap ? (isBulletinKind(f.cheap.price_kind) ? bulletinLine(f.cheap.source, f.cheap.bulletin_date) : observeLine(f.cheap.source, f.cheap.bulletin_date || f.cheap.fetched_at)) : T('من غير تاريخ'))+'</div>'+
       '</div>'+
       '<div class="a num"><span dir="ltr" style="display:inline-block">'+esc(moneyRange(f.lo, f.hi))+T('</span><small>جنيه / ')+esc(f.unit)+'</small></div></div>';
     return head + drawer(id, T('عروض ') + f.label, n + T(' عرض من ') + f.itemOrder.length + T(' نوع'), '<div class="card">'+body+'</div>', true);
@@ -2821,14 +2851,14 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       var pct = typeof x.change_pct === 'number' ? x.change_pct : null;
       var color = pct === null ? '' : (pct > 0 ? 'var(--danger)' : (pct < 0 ? 'var(--emerald-d)' : 'var(--muted)'));
       var change = pct === null ? '' : T('<small title="التغير محسوب من منتصف النطاق مقارنة بالنشرة السابقة" style="color:')+color+'">'+(pct > 0 ? '▲ '+fmt(pct,0)+'%' : (pct < 0 ? '▼ '+fmt(Math.abs(pct),0)+'%' : T('ثابت')))+'</small>';
-      return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+T(' <span class="tag net">جملة</span></div><div class="d">')+esc(src.label||T('سعر الجملة في سوق العبور'))+' · '+esc(x.unit)+' · '+esc(fmtDay(x.date))+'</div></div><div class="a num">'+fmt(x.min)+'–'+fmt(x.max)+T('<small>جنيه / ')+esc(x.unit)+'</small>'+change+'</div></div>';
+      return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+T(' <span class="tag net">جملة</span></div><div class="d">')+esc(bulletinLine(T('سوق العبور'), x.date))+' · '+esc(x.unit)+'</div></div><div class="a num">'+fmt(x.min)+'–'+fmt(x.max)+T('<small>جنيه / ')+esc(x.unit)+'</small>'+change+'</div></div>';
     };
     var zeros = all.filter(function(x){ return x.min === 0 || x.max === 0; }).length;
     var zeroNote = zeros ? T('<div class="tiny faint" style="margin:8px 0">في ')+zeros+T(' صنفًا أحد طرفي النطاق فيها صفر كما ورد من المصدر؛ ده مش معناه إن الصنف مجاني.</div>') : '';
     var sourceHref = /^https?:\/\//i.test(String(src.url||'')) ? '<a href="'+esc(src.url)+'" target="_blank" rel="noopener" style="color:#2C4560">'+esc(src.name||'سوق العبور')+'</a>' : esc(src.name||'سوق العبور');
     var age = Date.parse(String(src.date||all[0].date).slice(0,10));
     var old = !isNaN(age) && ((Date.now()-age)/86400000)>2;
-    var body = '<div class="card" style="background:#EFF3F9;border-color:#D9E3F0"><div class="small" style="color:#3D5A7A;line-height:1.7">'+sourceHref+T(' · آخر نشرة ')+esc(fmtDay(src.date||all[0].date))+' · '+all.length+T(' صنف</div>')+
+    var body = '<div class="card" style="background:#EFF3F9;border-color:#D9E3F0"><div class="small" style="color:#3D5A7A;line-height:1.7">'+sourceHref+T(' · ')+esc(bulletinLine(T('سوق العبور'), src.date||all[0].date))+' · '+all.length+T(' صنف</div>')+
       (old ? T('<div class="note warn" style="margin-top:8px">دي آخر نشرة متاحة بتاريخ ')+esc(fmtDay(src.date||all[0].date))+T('، مش أسعار النهاردة.</div>') : '')+
       T('<div class="tiny faint" style="margin-top:6px">نطاقات جملة، مش أسعار تجزئة. التغير محسوب من منتصف النطاق مقارنة بالنشرة السابقة.</div></div>')+
       zeroNote+
@@ -2886,7 +2916,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           var day = String(NET.data.updated_at||'').slice(0,10);
           return '<div class="item" data-act="itemprices" data-val="'+esc(item)+'">'+
             '<div class="grow"><div class="t">'+esc(item)+T(' <span class="tag net">تقريبي</span></div>')+
-            T('<div class="d">من النت · ')+esc(on.unit||'')+' · '+esc(fmtDay(day))+'</div>'+
+            T('<div class="d">')+esc(netStamp(day))+' · '+esc(on.unit||'')+'</div>'+
             (on.low!=null&&on.high!=null?T('<div class="d faint">من ')+fmt(on.low)+T(' لـ ')+fmt(on.high)+'</div>':'')+'</div>'+
             '<div class="a num">'+EGp(on.avg)+(on.change!=null?'<small style="color:'+(on.change>0?'var(--danger)':'var(--emerald-d)')+'">'+(on.change>0?'▲ ':'▼ ')+fmt(Math.abs(on.change),1)+'%</small>':'')+'</div></div>';
         }
@@ -2910,7 +2940,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       moreSection('meat',T('لحوم ومفروم'))+
       moreSection('obour-fruit',T('فواكه موسمية (جملة)'))+
       wholesaleMarketSection()+
-      drawer('mk-net',T('أسعار من النت (تقريبي)'), hasNet ? fmtDay(String(NET.data.updated_at||'').slice(0,10)) : T('مش متاحة'), topCard)+
+      drawer('mk-net',T('أسعار من النت (تقريبي)'), hasNet ? netStamp(String(NET.data.updated_at||'').slice(0,10)) : T('مش متاحة'), topCard)+
 
       '<button class="btn primary block" style="margin-top:12px" data-act="newprice">'+icon('plus','sm')+T(' سجلي سعر من السوق</button>')+
 
@@ -2922,7 +2952,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         (extras.length ? T('<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">سلع تانية من النت</div><div class="card">')+
           extras.map(function(x){
             return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+'</div>'+
-              T('<div class="d">من النت · ')+esc(x.unit||'')+' · '+esc(fmtDay(String(NET.data.updated_at||'').slice(0,10)))+'</div></div>'+
+              T('<div class="d">')+esc(netStamp(String(NET.data.updated_at||'').slice(0,10)))+' · '+esc(x.unit||'')+'</div></div>'+
               '<div class="a num">'+EGp(x.avg)+T('<small>تقريبي</small></div></div>');
           }).join('')+'</div>' : ''))+
 
