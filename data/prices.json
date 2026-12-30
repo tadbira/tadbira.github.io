@@ -58,8 +58,8 @@
       "url": "http://www.oboormarket.org.eg/prices_today.aspx",
       "feed_url": "https://www.souqkhodar.com/wp-content/uploads/taza-data/prices.json",
       "history_url": "https://www.souqkhodar.com/wp-content/uploads/taza-data/history.json",
-      "date": "2026-12-29",
-      "fetched_at": "2026-12-29T07:51:40Z",
+      "date": "2026-12-30",
+      "fetched_at": "2026-12-30T07:51:58Z",
       "change_basis": "range_midpoint",
       "previous_data_dates": [
         "2026-12-10",
@@ -72,7 +72,8 @@
         "2026-12-24",
         "2026-12-27",
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ]
     }
   ],
@@ -271,18 +272,18 @@
       "name": "طماطم",
       "unit": "كيلو",
       "min": 17.5,
-      "max": 25,
+      "max": 22.5,
       "pack": "قفص - تكنة بلاستيك - صندوق خشب",
       "cat": "veg",
       "pic": 1,
       "id": "obour-3bb274809d43",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 6,
-      "change_from_date": "2026-12-28",
+      "change_pct": -6,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         17.5,
-        22.5
+        25
       ],
       "change_basis": "range_midpoint"
     },
@@ -295,31 +296,31 @@
       "cat": "veg",
       "pic": 2,
       "id": "obour-df8bc5579993",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        8,
-        18
+        9,
+        17
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "بصل أبيض",
       "unit": "كيلو",
-      "min": 18,
+      "min": 17,
       "max": 21,
       "pack": "جوال",
       "cat": "veg",
       "pic": 275,
       "id": "obour-46a92e5690db",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 3,
-      "change_from_date": "2026-12-28",
+      "change_pct": -3,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        17,
+        18,
         21
       ],
       "change_basis": "range_midpoint"
@@ -328,15 +329,15 @@
       "name": "بصل أحمر",
       "unit": "كيلو",
       "min": 17,
-      "max": 19,
+      "max": 20,
       "pack": "جوال",
       "cat": "veg",
       "pic": 276,
       "id": "obour-685660baae33",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_pct": 3,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         17,
         19
@@ -346,19 +347,19 @@
     {
       "name": "كوسة",
       "unit": "كيلو",
-      "min": 15,
-      "max": 20,
+      "min": 12,
+      "max": 17,
       "pack": "قفص",
       "cat": "veg",
       "pic": 4,
       "id": "obour-aedfd8f9b587",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_pct": -17,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        10,
-        25
+        15,
+        20
       ],
       "change_basis": "range_midpoint"
     },
@@ -371,13 +372,13 @@
       "cat": "veg",
       "pic": 6,
       "id": "obour-3ed26eb6e5b4",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -7,
-      "change_from_date": "2026-12-28",
+      "change_pct": 0,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         5,
-        9
+        8
       ],
       "change_basis": "range_midpoint"
     },
@@ -385,56 +386,56 @@
       "name": "فاصوليا",
       "unit": "كيلو",
       "min": 18,
-      "max": 24,
+      "max": 23,
       "pack": "جوال - تكنة بلاستيك",
       "cat": "veg",
       "pic": 7,
       "id": "obour-650f675f24fd",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -16,
-      "change_from_date": "2026-12-28",
+      "change_pct": -2,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        20,
-        30
+        18,
+        24
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "باذنجان بلدي",
       "unit": "كيلو",
-      "min": 9,
-      "max": 13,
+      "min": 8,
+      "max": 12,
       "pack": "شوال - كرتونة",
       "cat": "veg",
       "pic": 8,
       "id": "obour-e874bf0f658c",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -8,
-      "change_from_date": "2026-12-28",
+      "change_pct": -9,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         9,
-        15
+        13
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "باذنجان رومي",
       "unit": "كيلو",
-      "min": 9,
-      "max": 12,
+      "min": 7,
+      "max": 10,
       "pack": "شوال - قفص - كرتونه",
       "cat": "veg",
       "pic": 9,
       "id": "obour-77461e42f968",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 17,
-      "change_from_date": "2026-12-28",
+      "change_pct": -19,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        7,
-        11
+        9,
+        12
       ],
       "change_basis": "range_midpoint"
     },
@@ -442,56 +443,56 @@
       "name": "باذنجان ابيض",
       "unit": "كيلو",
       "min": 10,
-      "max": 24,
+      "max": 17,
       "pack": "شوال - قفص",
       "cat": "veg",
       "pic": 10,
       "id": "obour-44f90a8f0ca9",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -11,
-      "change_from_date": "2026-12-28",
+      "change_pct": -21,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        12,
-        26
+        10,
+        24
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "فلفل رومي بلدى",
       "unit": "كيلو",
-      "min": 8,
-      "max": 15,
+      "min": 13,
+      "max": 17,
       "pack": "شوال - قفص",
       "cat": "veg",
       "pic": 11,
       "id": "obour-1e9532a6efa5",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -4,
-      "change_from_date": "2026-12-28",
+      "change_pct": 30,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         8,
-        16
+        15
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "فلفل رومى صوب",
       "unit": "كيلو",
-      "min": 8,
-      "max": 15,
+      "min": 13,
+      "max": 17,
       "pack": "قفص - كرتونة",
       "cat": "veg",
       "pic": 269,
       "id": "obour-c372d96428ab",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -4,
-      "change_from_date": "2026-12-28",
+      "change_pct": 30,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         8,
-        16
+        15
       ],
       "change_basis": "range_midpoint"
     },
@@ -499,18 +500,18 @@
       "name": "فلفل حامى بلدي",
       "unit": "كيلو",
       "min": 7,
-      "max": 13,
+      "max": 15,
       "pack": "شوال - قفص",
       "cat": "veg",
       "pic": 12,
       "id": "obour-370de0b20bf0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -9,
-      "change_from_date": "2026-12-28",
+      "change_pct": 10,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         7,
-        15
+        13
       ],
       "change_basis": "range_midpoint"
     },
@@ -518,36 +519,36 @@
       "name": "فلفل حامى صوب",
       "unit": "كيلو",
       "min": 7,
-      "max": 13,
+      "max": 15,
       "pack": "قفص - كرتونة",
       "cat": "veg",
       "pic": null,
       "id": "obour-096afd28c5c1",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -9,
-      "change_from_date": "2026-12-28",
+      "change_pct": 10,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         7,
-        15
+        13
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "فلفل الوان (اصفر-احمر-برتقالى)",
       "unit": "كيلو",
-      "min": 32,
-      "max": 40,
+      "min": 30,
+      "max": 38,
       "pack": "قفص - كرتونة",
       "cat": "veg",
       "pic": 224,
       "id": "obour-e1c6ff5aaf61",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 11,
-      "change_from_date": "2026-12-28",
+      "change_pct": -6,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        25,
+        32,
         40
       ],
       "change_basis": "range_midpoint"
@@ -561,10 +562,10 @@
       "cat": "veg",
       "pic": 13,
       "id": "obour-592c08b4c3c4",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         20
@@ -574,38 +575,38 @@
     {
       "name": "خيار صوب",
       "unit": "كيلو",
-      "min": 17,
-      "max": 21,
+      "min": 13,
+      "max": 17,
       "pack": "قفص",
       "cat": "veg",
       "pic": 14,
       "id": "obour-683d23c01ae7",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_pct": -21,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        16,
-        22
+        17,
+        21
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "خيار بلدى",
       "unit": "كيلو",
-      "min": 12,
+      "min": 11,
       "max": 15,
       "pack": "شوال",
       "cat": "veg",
       "pic": 15,
       "id": "obour-da22a8aa07d8",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 23,
-      "change_from_date": "2026-12-28",
+      "change_pct": -4,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        10,
-        12
+        12,
+        15
       ],
       "change_basis": "range_midpoint"
     },
@@ -618,10 +619,10 @@
       "cat": "veg",
       "pic": 16,
       "id": "obour-bd47fde72ace",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         80
@@ -631,16 +632,16 @@
     {
       "name": "بسلة",
       "unit": "كيلو",
-      "min": 30,
+      "min": 27,
       "max": 35,
       "pack": "شوال",
       "cat": "veg",
       "pic": 17,
       "id": "obour-c1625f9f6cf3",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_pct": -5,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         35
@@ -650,37 +651,37 @@
     {
       "name": "سبانخ",
       "unit": "كيلو",
-      "min": 10,
-      "max": 13,
+      "min": 12,
+      "max": 16,
       "pack": "قفص - جنبه بالوزن",
       "cat": "veg",
       "pic": 18,
       "id": "obour-64ff650b2d88",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -18,
-      "change_from_date": "2026-12-28",
+      "change_pct": 22,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        12,
-        16
+        10,
+        13
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "قلقاس",
       "unit": "كيلو",
-      "min": 8,
-      "max": 12,
+      "min": 9,
+      "max": 13,
       "pack": "شوال",
       "cat": "veg",
       "pic": 19,
       "id": "obour-ddc095c04673",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -9,
-      "change_from_date": "2026-12-28",
+      "change_pct": 10,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        10,
+        8,
         12
       ],
       "change_basis": "range_midpoint"
@@ -694,10 +695,10 @@
       "cat": "veg",
       "pic": 20,
       "id": "obour-fcf48652a614",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         4,
         12
@@ -713,10 +714,10 @@
       "cat": "veg",
       "pic": 21,
       "id": "obour-685d4aac2a7f",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         20,
         35
@@ -732,10 +733,10 @@
       "cat": "veg",
       "pic": 225,
       "id": "obour-a1e76024fe8c",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         4,
         6
@@ -751,10 +752,10 @@
       "cat": "veg",
       "pic": 23,
       "id": "obour-c888f8f89374",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         5,
         8
@@ -770,10 +771,10 @@
       "cat": "veg",
       "pic": 43,
       "id": "obour-ea56d039c438",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         35
@@ -789,10 +790,10 @@
       "cat": "veg",
       "pic": 26,
       "id": "obour-b9eb5143eb90",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         10,
         15
@@ -808,10 +809,10 @@
       "cat": "veg",
       "pic": 25,
       "id": "obour-c2992cbf7434",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         10
@@ -827,10 +828,10 @@
       "cat": "veg",
       "pic": 27,
       "id": "obour-b4c0b76dd77f",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         6,
         8
@@ -846,10 +847,10 @@
       "cat": "veg",
       "pic": 228,
       "id": "obour-2261e9b3268e",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         5,
         10
@@ -865,10 +866,10 @@
       "cat": "veg",
       "pic": 229,
       "id": "obour-26b2abea93ca",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         5,
         10
@@ -884,10 +885,10 @@
       "cat": "veg",
       "pic": 230,
       "id": "obour-6b304b7dd1ca",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         5,
         10
@@ -903,10 +904,10 @@
       "cat": "veg",
       "pic": 231,
       "id": "obour-e891e6aabb21",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         6,
         12
@@ -922,10 +923,10 @@
       "cat": "veg",
       "pic": 28,
       "id": "obour-ead7e7263570",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         4,
         6
@@ -941,10 +942,10 @@
       "cat": "veg",
       "pic": 232,
       "id": "obour-078eac7e78c1",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         9,
         15
@@ -960,10 +961,10 @@
       "cat": "veg",
       "pic": 233,
       "id": "obour-d8b734cfade6",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         9,
         15
@@ -979,10 +980,10 @@
       "cat": "veg",
       "pic": 29,
       "id": "obour-f4b07581411a",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         3.5,
         6.5
@@ -998,10 +999,10 @@
       "cat": "veg",
       "pic": 235,
       "id": "obour-99e0bff0d8a6",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         15,
         25
@@ -1017,10 +1018,10 @@
       "cat": "veg",
       "pic": 30,
       "id": "obour-98d81e0730c8",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         12
@@ -1036,10 +1037,10 @@
       "cat": "veg",
       "pic": 236,
       "id": "obour-80b28ca091b5",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         15,
         25
@@ -1055,10 +1056,10 @@
       "cat": "veg",
       "pic": 237,
       "id": "obour-97e12949cb3c",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         4,
         6
@@ -1074,10 +1075,10 @@
       "cat": "veg",
       "pic": 238,
       "id": "obour-1753bb41821f",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         4,
         6
@@ -1093,10 +1094,10 @@
       "cat": "veg",
       "pic": 239,
       "id": "obour-90d713ef3514",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         4,
         6
@@ -1112,10 +1113,10 @@
       "cat": "veg",
       "pic": 31,
       "id": "obour-1581d8cf579e",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         150
@@ -1131,10 +1132,10 @@
       "cat": "veg",
       "pic": 32,
       "id": "obour-3450bad98fc8",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         150
@@ -1150,10 +1151,10 @@
       "cat": "veg",
       "pic": 33,
       "id": "obour-ff8222010421",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         150
@@ -1169,10 +1170,10 @@
       "cat": "veg",
       "pic": 34,
       "id": "obour-975102e7efd7",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         150
@@ -1188,10 +1189,10 @@
       "cat": "veg",
       "pic": 35,
       "id": "obour-fba9979240a7",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         10
@@ -1207,10 +1208,10 @@
       "cat": "veg",
       "pic": 40,
       "id": "obour-58faf0f6bf2e",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         10
@@ -1226,10 +1227,10 @@
       "cat": "veg",
       "pic": 36,
       "id": "obour-d221beb05378",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         120,
         150
@@ -1245,10 +1246,10 @@
       "cat": "veg",
       "pic": 240,
       "id": "obour-5811053e766c",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         45
@@ -1264,10 +1265,10 @@
       "cat": "veg",
       "pic": null,
       "id": "obour-cc3b1f36b6db",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         200
@@ -1283,10 +1284,10 @@
       "cat": "veg",
       "pic": 245,
       "id": "obour-1710fa03a83b",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         45
@@ -1302,10 +1303,10 @@
       "cat": "veg",
       "pic": 246,
       "id": "obour-55c7c1ab400a",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         45
@@ -1315,38 +1316,38 @@
     {
       "name": "برتقال بلدى",
       "unit": "كيلو",
-      "min": 9,
-      "max": 13,
+      "min": 8,
+      "max": 12,
       "pack": "قفص - صندوق خشب",
       "cat": "fruit",
       "pic": 46,
       "id": "obour-0484827cfed0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -8,
-      "change_from_date": "2026-12-28",
+      "change_pct": -9,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         9,
-        15
+        13
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "برتقال سكرى",
       "unit": "كيلو",
-      "min": 7,
-      "max": 13,
+      "min": 8,
+      "max": 12,
       "pack": "قفص - صندوق خشب",
       "cat": "fruit",
       "pic": 47,
       "id": "obour-bd40d29ed055",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -9,
-      "change_from_date": "2026-12-28",
+      "change_pct": 0,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        8,
-        14
+        7,
+        13
       ],
       "change_basis": "range_midpoint"
     },
@@ -1359,10 +1360,10 @@
       "cat": "fruit",
       "pic": 48,
       "id": "obour-ca2846543bd6",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         9,
         15
@@ -1378,10 +1379,10 @@
       "cat": "fruit",
       "pic": 50,
       "id": "obour-fcbf72e250e0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         6,
         9
@@ -1397,10 +1398,10 @@
       "cat": "fruit",
       "pic": 51,
       "id": "obour-c59de8711dfe",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         8,
         18
@@ -1416,10 +1417,10 @@
       "cat": "fruit",
       "pic": 52,
       "id": "obour-df5964960ef7",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         25,
         35
@@ -1435,10 +1436,10 @@
       "cat": "fruit",
       "pic": 53,
       "id": "obour-c1b0e5e43c49",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         6,
         12
@@ -1454,10 +1455,10 @@
       "cat": "fruit",
       "pic": 54,
       "id": "obour-a51830a32f10",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         20
@@ -1467,18 +1468,18 @@
     {
       "name": "ليمون بلدى",
       "unit": "كيلو",
-      "min": 15,
-      "max": 27,
+      "min": 17,
+      "max": 25,
       "pack": "شوال - قفص",
       "cat": "fruit",
       "pic": 55,
       "id": "obour-85ad47ae475e",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -5,
-      "change_from_date": "2026-12-28",
+      "change_pct": 0,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        17,
+        15,
         27
       ],
       "change_basis": "range_midpoint"
@@ -1492,10 +1493,10 @@
       "cat": "fruit",
       "pic": 56,
       "id": "obour-1873c5421c4f",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         6,
         12
@@ -1511,10 +1512,10 @@
       "cat": "fruit",
       "pic": 60,
       "id": "obour-9ce5265a4485",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         20,
         30
@@ -1530,10 +1531,10 @@
       "cat": "fruit",
       "pic": 63,
       "id": "obour-aa1c6d9acbee",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         120,
         150
@@ -1549,10 +1550,10 @@
       "cat": "fruit",
       "pic": 64,
       "id": "obour-5b957d8ccc90",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         120,
         150
@@ -1568,10 +1569,10 @@
       "cat": "fruit",
       "pic": 67,
       "id": "obour-51b2a4b7639d",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         50,
         100
@@ -1587,10 +1588,10 @@
       "cat": "fruit",
       "pic": 68,
       "id": "obour-211d6c6c1277",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         50,
         80
@@ -1606,10 +1607,10 @@
       "cat": "fruit",
       "pic": 69,
       "id": "obour-dcd1b4ac4bcf",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         50,
         80
@@ -1625,10 +1626,10 @@
       "cat": "fruit",
       "pic": null,
       "id": "obour-c3eb9366065d",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         9,
         13
@@ -1644,10 +1645,10 @@
       "cat": "fruit",
       "pic": 74,
       "id": "obour-7674ac4d70da",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         20,
         35
@@ -1663,10 +1664,10 @@
       "cat": "fruit",
       "pic": 75,
       "id": "obour-b5532dcb0415",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         40,
         70
@@ -1676,16 +1677,16 @@
     {
       "name": "تين برشومى",
       "unit": "كيلو",
-      "min": 20,
-      "max": 35,
+      "min": 17,
+      "max": 27,
       "pack": "تكنه بلاستيك",
       "cat": "fruit",
       "pic": null,
       "id": "obour-e94817750c79",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_pct": -20,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         20,
         35
@@ -1695,19 +1696,19 @@
     {
       "name": "جوافة",
       "unit": "كيلو",
-      "min": 7,
-      "max": 17,
+      "min": 8,
+      "max": 18,
       "pack": "كرتونة - تكنة بلاستيك",
       "cat": "fruit",
       "pic": 92,
       "id": "obour-474dc19ba21c",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_pct": 8,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        8,
-        16
+        7,
+        17
       ],
       "change_basis": "range_midpoint"
     },
@@ -1720,10 +1721,10 @@
       "cat": "fruit",
       "pic": null,
       "id": "obour-9f84dbf17cda",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         20,
         35
@@ -1739,32 +1740,32 @@
       "cat": "fruit",
       "pic": 94,
       "id": "obour-0ecde56d8032",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 2,
-      "change_from_date": "2026-12-28",
+      "change_pct": 0,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        22,
-        32
+        25,
+        30
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "كانتلوب",
       "unit": "كيلو",
-      "min": 12,
-      "max": 16,
+      "min": 11,
+      "max": 15,
       "pack": "كرتونة بالوزن",
       "cat": "fruit",
       "pic": 95,
       "id": "obour-a4117e6cc9fc",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_pct": -7,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        11,
-        17
+        12,
+        16
       ],
       "change_basis": "range_midpoint"
     },
@@ -1777,13 +1778,13 @@
       "cat": "fruit",
       "pic": null,
       "id": "obour-f4f2c311a226",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -3,
-      "change_from_date": "2026-12-28",
+      "change_pct": 0,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         25,
-        37
+        35
       ],
       "change_basis": "range_midpoint"
     },
@@ -1791,18 +1792,18 @@
       "name": "مانجو كيت",
       "unit": "كيلو",
       "min": 30,
-      "max": 40,
+      "max": 50,
       "pack": "كرتونة",
       "cat": "fruit",
       "pic": 111,
       "id": "obour-907450821cf8",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -13,
-      "change_from_date": "2026-12-28",
+      "change_pct": 14,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
-        50
+        40
       ],
       "change_basis": "range_midpoint"
     },
@@ -1815,10 +1816,10 @@
       "cat": "fruit",
       "pic": 112,
       "id": "obour-fff7d0afd130",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         80,
         100
@@ -1834,10 +1835,10 @@
       "cat": "fruit",
       "pic": 113,
       "id": "obour-7a495c1ef004",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         48,
         64
@@ -1853,10 +1854,10 @@
       "cat": "fruit",
       "pic": 114,
       "id": "obour-a3722e3ff247",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         24,
         36
@@ -1872,10 +1873,10 @@
       "cat": "fruit",
       "pic": 117,
       "id": "obour-b95a00aa1dcf",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         75
@@ -1891,10 +1892,10 @@
       "cat": "fruit",
       "pic": 258,
       "id": "obour-fcfa993ef1b2",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         75
@@ -1910,10 +1911,10 @@
       "cat": "fruit",
       "pic": 123,
       "id": "obour-da7a088fffb8",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         75
@@ -1929,10 +1930,10 @@
       "cat": "fruit",
       "pic": 125,
       "id": "obour-c4435c220ec0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         70,
         80
@@ -1948,10 +1949,10 @@
       "cat": "fruit",
       "pic": 132,
       "id": "obour-2bba76a8e716",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         150
@@ -1967,10 +1968,10 @@
       "cat": "fruit",
       "pic": 133,
       "id": "obour-ac4b105fa438",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         75
@@ -1986,10 +1987,10 @@
       "cat": "fruit",
       "pic": 134,
       "id": "obour-285b54894f09",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         50
@@ -2005,10 +2006,10 @@
       "cat": "fruit",
       "pic": 135,
       "id": "obour-c2ea20168d90",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         20
@@ -2024,10 +2025,10 @@
       "cat": "fruit",
       "pic": 136,
       "id": "obour-fd363223383f",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         20,
         40
@@ -2043,10 +2044,10 @@
       "cat": "fruit",
       "pic": 266,
       "id": "obour-35f0a51b4d45",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         60,
         90
@@ -2062,10 +2063,10 @@
       "cat": "fruit",
       "pic": 138,
       "id": "obour-c8d8ba0dee3d",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         50,
         200
@@ -2081,10 +2082,10 @@
       "cat": "fruit",
       "pic": 139,
       "id": "obour-cd04024422f5",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         110
@@ -2100,10 +2101,10 @@
       "cat": "fruit",
       "pic": 140,
       "id": "obour-42f7e84e5a79",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         20
@@ -2119,10 +2120,10 @@
       "cat": "fruit",
       "pic": 267,
       "id": "obour-a1fdc56728c0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         100,
         200
@@ -2138,10 +2139,10 @@
       "cat": "fruit",
       "pic": 268,
       "id": "obour-213c55e1dac9",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         0,
         150
@@ -2151,57 +2152,57 @@
     {
       "name": "موز وليم",
       "unit": "كيلو",
-      "min": 23,
+      "min": 24,
       "max": 28,
       "pack": "سباطة",
       "cat": "banana",
       "pic": 141,
       "id": "obour-9fcb6afafdcf",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -2,
-      "change_from_date": "2026-12-28",
+      "change_pct": 2,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        22,
-        30
+        23,
+        28
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "موز مغربي",
       "unit": "كيلو",
-      "min": 23,
+      "min": 24,
       "max": 28,
       "pack": "سباطه",
       "cat": "banana",
       "pic": 142,
       "id": "obour-d355c796c6eb",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -2,
-      "change_from_date": "2026-12-28",
+      "change_pct": 2,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        22,
-        30
+        23,
+        28
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "موز بلدى",
       "unit": "كيلو",
-      "min": 18,
-      "max": 24,
+      "min": 17,
+      "max": 25,
       "pack": "سباطة",
       "cat": "banana",
       "pic": 143,
       "id": "obour-394dc254d441",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        17,
-        25
+        18,
+        24
       ],
       "change_basis": "range_midpoint"
     },
@@ -2214,12 +2215,12 @@
       "cat": "banana",
       "pic": 144,
       "id": "obour-a15ee3ae99e7",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -3,
-      "change_from_date": "2026-12-28",
+      "change_pct": 0,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        27,
+        25,
         35
       ],
       "change_basis": "range_midpoint"
@@ -2233,10 +2234,10 @@
       "cat": "banana",
       "pic": 145,
       "id": "obour-4fdc29a58992",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         40,
         70
@@ -2246,38 +2247,38 @@
     {
       "name": "بلطى 1",
       "unit": "كيلو",
-      "min": 71,
-      "max": 75,
+      "min": 72,
+      "max": 76,
       "pack": "تكنا بلاستيك",
       "cat": "fish",
       "pic": 149,
       "id": "obour-87ae7cfb433f",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -3,
-      "change_from_date": "2026-12-28",
+      "change_pct": 1,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        73,
-        77
+        71,
+        75
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "بلطى 2",
       "unit": "كيلو",
-      "min": 66,
-      "max": 70,
+      "min": 69,
+      "max": 71,
       "pack": "تكنا بلاستيك",
       "cat": "fish",
       "pic": 150,
       "id": "obour-2e658d795c01",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -3,
-      "change_from_date": "2026-12-28",
+      "change_pct": 3,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        68,
-        72
+        66,
+        70
       ],
       "change_basis": "range_midpoint"
     },
@@ -2290,10 +2291,10 @@
       "cat": "fish",
       "pic": 152,
       "id": "obour-06460f3aeaf3",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         100
@@ -2309,10 +2310,10 @@
       "cat": "fish",
       "pic": 153,
       "id": "obour-478201e621ec",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         100,
         300
@@ -2322,19 +2323,19 @@
     {
       "name": "قشر بياض",
       "unit": "كيلو",
-      "min": 220,
+      "min": 200,
       "max": 350,
       "pack": "تكنا بلاستيك",
       "cat": "fish",
       "pic": 154,
       "id": "obour-d330612b5fc8",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 2,
-      "change_from_date": "2026-12-28",
+      "change_pct": -4,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        230,
-        330
+        220,
+        350
       ],
       "change_basis": "range_midpoint"
     },
@@ -2347,10 +2348,10 @@
       "cat": "fish",
       "pic": 155,
       "id": "obour-a69b23ac2794",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         150,
         250
@@ -2366,10 +2367,10 @@
       "cat": "fish",
       "pic": 156,
       "id": "obour-0e3c5efee16f",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         80,
         140
@@ -2385,10 +2386,10 @@
       "cat": "fish",
       "pic": 157,
       "id": "obour-a9656cb57b70",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         70
@@ -2404,10 +2405,10 @@
       "cat": "fish",
       "pic": 158,
       "id": "obour-9643461f14d2",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         100,
         600
@@ -2417,19 +2418,19 @@
     {
       "name": "مكرونة خليجى",
       "unit": "كيلو",
-      "min": 80,
-      "max": 150,
+      "min": 75,
+      "max": 145,
       "pack": "طاولة خشب",
       "cat": "fish",
       "pic": 160,
       "id": "obour-dd0433b2b8ed",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 5,
-      "change_from_date": "2026-12-28",
+      "change_pct": -4,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         80,
-        140
+        150
       ],
       "change_basis": "range_midpoint"
     },
@@ -2437,18 +2438,18 @@
       "name": "مكرونة سويسي",
       "unit": "كيلو",
       "min": 90,
-      "max": 180,
+      "max": 190,
       "pack": "طاولة خشب",
       "cat": "fish",
       "pic": 161,
       "id": "obour-6b3df7922c37",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 4,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         90,
-        170
+        180
       ],
       "change_basis": "range_midpoint"
     },
@@ -2456,18 +2457,18 @@
       "name": "برانيس اسكندرانى",
       "unit": "كيلو",
       "min": 90,
-      "max": 180,
+      "max": 190,
       "pack": "طاولة خشب",
       "cat": "fish",
       "pic": 226,
       "id": "obour-82259b9bf7e5",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 4,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         90,
-        170
+        180
       ],
       "change_basis": "range_midpoint"
     },
@@ -2480,10 +2481,10 @@
       "cat": "fish",
       "pic": 223,
       "id": "obour-9a83c09c07e5",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         60
@@ -2499,10 +2500,10 @@
       "cat": "fish",
       "pic": 162,
       "id": "obour-8c345ba3341d",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         250,
         550
@@ -2518,10 +2519,10 @@
       "cat": "fish",
       "pic": 163,
       "id": "obour-79d94f8da32d",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         250,
         550
@@ -2537,10 +2538,10 @@
       "cat": "fish",
       "pic": 164,
       "id": "obour-38b4a930d60d",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         100,
         150
@@ -2556,10 +2557,10 @@
       "cat": "fish",
       "pic": 165,
       "id": "obour-27764eaffa2e",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         60
@@ -2570,15 +2571,15 @@
       "name": "كابوريا",
       "unit": "كيلو",
       "min": 70,
-      "max": 250,
+      "max": 270,
       "pack": "طاولة خشب - صندوق فوم - تكنة بلاستيك",
       "cat": "fish",
       "pic": 166,
       "id": "obour-b05d390d92df",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_pct": 6,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         70,
         250
@@ -2594,10 +2595,10 @@
       "cat": "fish",
       "pic": 199,
       "id": "obour-68ee93055f44",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         225,
         275
@@ -2613,13 +2614,13 @@
       "cat": "fish",
       "pic": 200,
       "id": "obour-0672d7db1a2d",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -4,
-      "change_from_date": "2026-12-28",
+      "change_pct": 0,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         100,
-        170
+        160
       ],
       "change_basis": "range_midpoint"
     },
@@ -2632,10 +2633,10 @@
       "cat": "fish",
       "pic": 201,
       "id": "obour-520f2feef791",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         60
@@ -2646,18 +2647,18 @@
       "name": "بربون 1",
       "unit": "كيلو",
       "min": 250,
-      "max": 330,
+      "max": 310,
       "pack": "طاولة خشب",
       "cat": "fish",
       "pic": 202,
       "id": "obour-f0a37f72146b",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": -3,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         250,
-        350
+        330
       ],
       "change_basis": "range_midpoint"
     },
@@ -2670,10 +2671,10 @@
       "cat": "fish",
       "pic": 203,
       "id": "obour-5b7155e58e31",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         170,
         210
@@ -2689,10 +2690,10 @@
       "cat": "fish",
       "pic": 204,
       "id": "obour-7e383aa1aec1",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         60
@@ -2708,10 +2709,10 @@
       "cat": "fish",
       "pic": 205,
       "id": "obour-d713b5cdd664",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         275,
         575
@@ -2722,37 +2723,37 @@
       "name": "جمبري جامبو",
       "unit": "كيلو",
       "min": 1000,
-      "max": 1150,
+      "max": 1200,
       "pack": "طاولة خشب",
       "cat": "fish",
       "pic": 206,
       "id": "obour-3c46d6bc76b6",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 2,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         1000,
-        1100
+        1150
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "جمبري 1",
       "unit": "كيلو",
-      "min": 860,
-      "max": 960,
+      "min": 875,
+      "max": 975,
       "pack": "طاولة خشب",
       "cat": "fish",
       "pic": 207,
       "id": "obour-75bf18969efe",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -2,
-      "change_from_date": "2026-12-28",
+      "change_pct": 2,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        875,
-        975
+        860,
+        960
       ],
       "change_basis": "range_midpoint"
     },
@@ -2765,13 +2766,13 @@
       "cat": "fish",
       "pic": 208,
       "id": "obour-f51da3b587b5",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": 1,
-      "change_from_date": "2026-12-28",
+      "change_pct": 0,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        740,
-        840
+        750,
+        850
       ],
       "change_basis": "range_midpoint"
     },
@@ -2784,10 +2785,10 @@
       "cat": "fish",
       "pic": 209,
       "id": "obour-6f1d8b9909b6",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         175,
         525
@@ -2803,10 +2804,10 @@
       "cat": "fish",
       "pic": 210,
       "id": "obour-e4e1b9e1a7d0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         200,
         400
@@ -2817,36 +2818,36 @@
       "name": "بوري 1",
       "unit": "كيلو",
       "min": 160,
-      "max": 200,
+      "max": 210,
       "pack": "تكنا بلاستيك",
       "cat": "fish",
       "pic": 211,
       "id": "obour-e4446f5ac5b6",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -5,
-      "change_from_date": "2026-12-28",
+      "change_pct": 3,
+      "change_from_date": "2026-12-29",
       "previous_range": [
         160,
-        220
+        200
       ],
       "change_basis": "range_midpoint"
     },
     {
       "name": "بوري 2",
       "unit": "كيلو",
-      "min": 100,
+      "min": 110,
       "max": 150,
       "pack": "تكنا بلاستيك",
       "cat": "fish",
       "pic": 212,
       "id": "obour-2136ca137b2d",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
-      "change_pct": -4,
-      "change_from_date": "2026-12-28",
+      "change_pct": 4,
+      "change_from_date": "2026-12-29",
       "previous_range": [
-        110,
+        100,
         150
       ],
       "change_basis": "range_midpoint"
@@ -2860,10 +2861,10 @@
       "cat": "fish",
       "pic": 213,
       "id": "obour-c9cdb97f51a8",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         100,
         300
@@ -2879,10 +2880,10 @@
       "cat": "fish",
       "pic": 214,
       "id": "obour-2821b370571b",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         100,
         300
@@ -2898,10 +2899,10 @@
       "cat": "fish",
       "pic": 215,
       "id": "obour-4e5427d2d31f",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         150,
         350
@@ -2917,10 +2918,10 @@
       "cat": "fish",
       "pic": 216,
       "id": "obour-78c3b9a49868",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         150,
         350
@@ -2936,10 +2937,10 @@
       "cat": "fish",
       "pic": 217,
       "id": "obour-e85e9d573ac5",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         40,
         100
@@ -2955,10 +2956,10 @@
       "cat": "fish",
       "pic": 218,
       "id": "obour-efe7af935157",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         25,
         45
@@ -2974,10 +2975,10 @@
       "cat": "fish",
       "pic": 219,
       "id": "obour-b87a750f3d30",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         90
@@ -2993,10 +2994,10 @@
       "cat": "fish",
       "pic": 220,
       "id": "obour-73932df11f6e",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         30,
         70
@@ -3012,10 +3013,10 @@
       "cat": "fish",
       "pic": 221,
       "id": "obour-3cd9e773e133",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         25,
         45
@@ -3031,10 +3032,10 @@
       "cat": "fish",
       "pic": 222,
       "id": "obour-95813fcab0b0",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "source_id": "obour-wholesale",
       "change_pct": 0,
-      "change_from_date": "2026-12-28",
+      "change_from_date": "2026-12-29",
       "previous_range": [
         150,
         250
