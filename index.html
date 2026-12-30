@@ -1695,6 +1695,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "استعادة نسخة احتياطية": "Restore a backup",
  "استعادتها بترجّع كل حاجة: الاسم والدخل والأظرف والأولاد والمصاريف. اختاري ملف النسخة (JSON) اللي نزّلتيه قبل كده.": "Restoring brings everything back: name, income, envelopes, kids and expenses. Choose the backup file (JSON) you downloaded before.",
  "عندك نسخة احتياطية من قبل؟": "Have a backup from before?",
+ "عندك نسخة احتياطية؟ استعادتها": "Have a backup? Restore it",
+ "الكود بيفتح واجهتك انتي بس": "This code opens your screen only",
+ "الكود بيفتح صفحتك انت بس": "This code opens your page only",
  " (الثابتة جوه ماما)": " (fixed inside mom's)",
  " (بعد استبعاد <b class=\"num\">": " (after excluding <b class=\"num\">",
  " + ثابتة ": " + Fixed ",
@@ -1790,6 +1793,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  " عرض تاني بحجم مش معروف، مستبعد من المقارنة</div>": " another offer with an unknown size, left out of the comparison</div>",
  " عرض من ": " Offer from ",
  " عرض</div>": " Offer</div>",
+ " عندك نسخة احتياطية؟ استعادتها": " Have a backup? Restore it",
  " فعّلي المزامنة</button>": " Turn sync on</button>",
  " في ": " in ",
  " في الدورة · فاضل من متبقيك ": " this cycle · left from what's left for you ",
@@ -2983,7 +2987,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     var body = ''+
       T('<div class="top" style="padding-top:34px"><div class="grow"><div class="hello">تدبيرة</div>')+
         '<h1>'+(who==='dad' ? T('أهلاً يا بابا') : T('أهلاً يا ماما'))+'</h1>'+
-        '<div class="sub">'+(who==='dad' ? 'الكود بيفتح صفحتك انت بس' : 'الكود بيفتح واجهتك انتي بس')+'</div></div></div>'+
+        '<div class="sub">'+(who==='dad' ? T('الكود بيفتح صفحتك انت بس') : T('الكود بيفتح واجهتك انتي بس'))+'</div></div></div>'+
       '<div class="card" style="margin-top:6px">'+
         '<div class="modesw" style="margin:0 0 6px"><div class="in">'+
           '<button data-act="lockwho" data-val="mom" class="'+(who==='mom'?'on':'')+'">'+icon('users')+' أنا</button>'+
@@ -3110,6 +3114,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
 
   function wizStepHTML(){
     var s = wiz.step, body = '';
+    var restoreLink = '<div style="display:flex;justify-content:flex-start;margin:2px 0 10px">'+
+      '<button class="btn ghost" style="padding:7px 12px;font-size:13px;border-radius:12px" data-act="restore">'+
+        icon('up','sm')+T(' عندك نسخة احتياطية؟ استعادتها')+'</button></div>';
     var titles = [
       { q:T('أهلاً بيكي في تدبيرة'), s:T('برنامج بيتك وميزانيتك في مكان واحد. خلينا نعرف بعض الأول.') },
       { q:T('مين ساكن في البيت؟'), s:T('عشان نحسب مصاريف كل واحد فيهم صح.') },
@@ -3194,6 +3201,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     return ''+
       '<div class="brand"><div class="logo">'+logoSVG()+T('</div><div><div class="nm">تدبيرة</div><div class="sl">كل جنيه محسوب</div></div></div>')+
       '<div class="steps">'+[0,1,2,3].map(function(i){ return '<i class="'+(i<=s?'on':'')+'"></i>'; }).join('')+'</div>'+
+      restoreLink+
       '<div class="q">'+t.q+'</div><div class="qs">'+t.s+'</div>'+
       body+
       '<div class="foot">'+
