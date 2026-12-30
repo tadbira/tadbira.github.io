@@ -1,16 +1,53 @@
 {
-  "updated_at": "2026-12-29T09:45:15+02:00",
-  "source_name": "المصري اليوم (ينقل عن بوابة الأسعار المحلية والعالمية)",
-  "source_url": "https://www.almasryalyoum.com/news/details/4449390",
-  "note": "التجزئة هنا رصد بتاريخ 29 ديسمبر لتقرير المصري اليوم المنشور ٢٧ ديسمبر ٢٠٢٦، وهو ينقل عن بوابة الأسعار. الأرقام تعكس التقرير السابق، وليست أسعارًا مباشرة محدثة اليوم أو نشرة رسمية مباشرة. الأسعار تختلف حسب المصدر والمكان.",
+  "updated_at": "2026-12-30T09:57:37+02:00",
+  "source_name": "بوابة الأسعار المحلية والعالمية - مركز المعلومات ودعم اتخاذ القرار",
+  "source_url": "https://www.mubasher.info/news/21595667/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B3%D9%84%D8%B9-%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%B2%D9%8A%D8%AA",
+  "note": "متوسطات التجزئة بتاريخ 30 ديسمبر من تقارير صحفية تنقل عن بوابة الأسعار. الصفحة المباشرة للبوابة عند الفحص كانت تعرض بيانات 29 ديسمبر. السكر تُرك خارج القائمة لاختلاف تقارير اليوم، والفاكهة والسمك العام لم يظهر لهما متوسط منشور متحقق لليوم. بيانات سوق العبور للجملة ما زالت بتاريخ 29 ديسمبر. الأسعار تختلف حسب المصدر والمكان.",
   "sources": [
     {
       "id": "cabinet-retail",
-      "name": "المصري اليوم (ينقل عن بوابة الأسعار المحلية والعالمية)",
-      "label": "رصد 29 ديسمبر: تقرير منشور ٢٧ ديسمبر ٢٠٢٦",
+      "name": "بوابة الأسعار المحلية والعالمية - مركز المعلومات ودعم اتخاذ القرار",
+      "publisher": "مباشر",
+      "label": "تقرير 30 ديسمبر 2026، متوسطات السلع الأساسية المنقولة عن البوابة",
       "type": "retail",
-      "url": "https://www.almasryalyoum.com/news/details/4449390",
-      "date": "2026-12-29"
+      "url": "https://www.mubasher.info/news/21595667/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B3%D9%84%D8%B9-%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%B2%D9%8A%D8%AA",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "cabinet-retail-mubasher-meat",
+      "name": "بوابة الأسعار المحلية والعالمية - مركز المعلومات ودعم اتخاذ القرار",
+      "publisher": "مباشر",
+      "label": "تقرير 30 ديسمبر 2026، متوسط اللحوم وفق بيانات البوابة",
+      "type": "retail",
+      "url": "https://www.mubasher.info/news/21595662/%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D9%88%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A7%D9%84%D9%84%D8%AD%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "cabinet-retail-almasry-basic",
+      "name": "بوابة الأسعار المحلية والعالمية - مركز المعلومات ودعم اتخاذ القرار",
+      "publisher": "المصري اليوم",
+      "label": "تقرير 30 ديسمبر 2026، متوسطات السلع الأساسية المنقولة عن البوابة",
+      "type": "retail",
+      "url": "https://www.almasryalyoum.com/news/details/4452333",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "cabinet-retail-almasry-vegetables",
+      "name": "بوابة الأسعار المحلية والعالمية - مركز المعلومات ودعم اتخاذ القرار",
+      "publisher": "المصري اليوم",
+      "label": "تقرير 30 ديسمبر 2026، متوسطات الخضروات المنقولة عن البوابة",
+      "type": "retail",
+      "url": "https://www.almasryalyoum.com/news/details/4452334",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "cabinet-retail-veto-poultry",
+      "name": "بوابة الأسعار المحلية والعالمية - مركز المعلومات ودعم اتخاذ القرار",
+      "publisher": "فيتو",
+      "label": "تقرير 30 ديسمبر 2026، أسعار المستهلك وفق رصد البوابة الحكومية",
+      "type": "retail",
+      "url": "https://www.vetogate.com/5801559",
+      "date": "2026-12-30"
     },
     {
       "id": "obour-wholesale",
@@ -41,59 +78,99 @@
   ],
   "items": [
     {
-      "id": "item-c234dc4f18ed",
-      "name": "الأرز المعبأ",
+      "id": "item-d1dd4cd543a2",
+      "name": "الأرز السائب",
       "unit": "كيلو",
-      "avg": 35.12,
-      "date": "2026-12-29",
+      "avg": 28.14,
+      "date": "2026-12-30",
       "source_id": "cabinet-retail"
     },
     {
-      "id": "item-64c2156d28d1",
-      "name": "الفول المعبأ",
+      "id": "item-c234dc4f18ed",
+      "name": "الأرز المعبأ",
       "unit": "كيلو",
-      "avg": 63.46,
-      "date": "2026-12-29",
+      "avg": 35.09,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail"
+    },
+    {
+      "id": "item-689b8d5beab9",
+      "name": "الجبن الأبيض",
+      "unit": "كيلو",
+      "avg": 161.0,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail"
+    },
+    {
+      "id": "item-0d1ef218226f",
+      "name": "الجبن الرومي",
+      "unit": "كيلو",
+      "avg": 337.47,
+      "date": "2026-12-30",
       "source_id": "cabinet-retail"
     },
     {
       "id": "item-5e4d0f71d416",
       "name": "الدقيق المعبأ",
       "unit": "كيلو",
-      "avg": 28.45,
-      "date": "2026-12-29",
+      "avg": 27.75,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail"
+    },
+    {
+      "id": "item-45462cecafac",
+      "name": "العدس المعبأ",
+      "unit": "كيلو",
+      "avg": 68.7,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail"
+    },
+    {
+      "id": "item-c9ee7bc4d096",
+      "name": "الفول السائب",
+      "unit": "كيلو",
+      "avg": 54.66,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail"
+    },
+    {
+      "id": "item-64c2156d28d1",
+      "name": "الفول المعبأ",
+      "unit": "كيلو",
+      "avg": 63.25,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail"
+    },
+    {
+      "id": "item-aceb345ec6e8",
+      "name": "اللبن السائب",
+      "unit": "كيلو",
+      "avg": 35.02,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail"
+    },
+    {
+      "id": "item-1fa58c8ef21a",
+      "name": "المسلى الصناعي",
+      "unit": "كيلو",
+      "avg": 117.53,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail"
+    },
+    {
+      "id": "item-d25636415817",
+      "name": "زيت ذرة (أصناف متنوعة)",
+      "unit": "لتر",
+      "avg": 132.68,
+      "date": "2026-12-30",
       "source_id": "cabinet-retail"
     },
     {
       "id": "item-88ec00895b11",
       "name": "زيت عباد الشمس (أصناف متنوعة)",
       "unit": "لتر",
-      "avg": 112.37,
-      "date": "2026-12-29",
-      "source_id": "cabinet-retail"
-    },
-    {
-      "id": "item-e59f90f10a47",
-      "name": "السكر المعبأ",
-      "unit": "كيلو",
-      "avg": 34.27,
-      "date": "2026-12-29",
-      "source_id": "cabinet-retail"
-    },
-    {
-      "id": "item-4fe430337df1",
-      "name": "المكرونة السائبة",
-      "unit": "كيلو",
-      "avg": 28.4,
-      "date": "2026-12-29",
-      "source_id": "cabinet-retail"
-    },
-    {
-      "id": "item-5c33d05ac151",
-      "name": "الشاي",
-      "unit": "كيلو",
-      "avg": 239.05,
-      "date": "2026-12-29",
+      "avg": 111.68,
+      "date": "2026-12-30",
       "source_id": "cabinet-retail"
     },
     {
@@ -101,24 +178,92 @@
       "name": "البيض",
       "unit": "كرتونة",
       "avg": 125.52,
-      "date": "2026-12-29",
-      "source_id": "cabinet-retail"
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-almasry-basic"
+    },
+    {
+      "id": "item-5c33d05ac151",
+      "name": "الشاي",
+      "unit": "كيلو",
+      "avg": 239.05,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-almasry-basic"
     },
     {
       "id": "item-da05db647873",
       "name": "الفول المعبأ (مجروش)",
       "unit": "كيلو",
       "avg": 62.83,
-      "date": "2026-12-29",
-      "source_id": "cabinet-retail"
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-almasry-basic"
     },
     {
-      "id": "item-d25636415817",
-      "name": "زيت ذرة (أصناف متنوعة)",
-      "unit": "لتر",
-      "avg": 134.49,
-      "date": "2026-12-29",
-      "source_id": "cabinet-retail"
+      "id": "item-4fe430337df1",
+      "name": "المكرونة السائبة",
+      "unit": "كيلو",
+      "avg": 28.4,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-almasry-basic"
+    },
+    {
+      "id": "item-b174659ca31b",
+      "name": "البطاطس",
+      "unit": "كيلو",
+      "avg": 29.66,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-almasry-vegetables"
+    },
+    {
+      "id": "item-99a19e1536e2",
+      "name": "الكوسة",
+      "unit": "كيلو",
+      "avg": 26.82,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-almasry-vegetables"
+    },
+    {
+      "id": "item-5b2e34240c59",
+      "name": "الليمون البلدي",
+      "unit": "كيلو",
+      "avg": 32.64,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-almasry-vegetables"
+    },
+    {
+      "id": "item-5207cfd477b1",
+      "name": "خيار الصوب",
+      "unit": "كيلو",
+      "avg": 23.48,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-almasry-vegetables"
+    },
+    {
+      "id": "item-89acbea28e9c",
+      "name": "اللحوم الطازجة",
+      "unit": "كيلو",
+      "avg": 438.86,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-mubasher-meat"
+    },
+    {
+      "id": "item-2397d6bf9abc",
+      "name": "الفراخ البلدي",
+      "unit": "كيلو",
+      "avg": 122.0,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-veto-poultry",
+      "low": 88,
+      "high": 150
+    },
+    {
+      "id": "item-c012241761d8",
+      "name": "الفراخ البيضاء الحية",
+      "unit": "كيلو",
+      "avg": 81.0,
+      "date": "2026-12-30",
+      "source_id": "cabinet-retail-veto-poultry",
+      "low": 74,
+      "high": 100
     }
   ],
   "wholesale_items": [
