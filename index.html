@@ -1814,6 +1814,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "مفيش مبلغ مكتوب": "no amount written",
  "الإشعار فاضي": "the notification was empty",
  "النص مش مفهوم": "the text wasn't understood",
+ "تحويل إنستا باي": "InstaPay transfer",
+ "تحويل بنكي": "Bank transfer",
  " (الثابتة جوه ماما)": " (fixed inside mom's)",
  " (بعد استبعاد <b class=\"num\">": " (after excluding <b class=\"num\">",
  " + ثابتة ": " + Fixed ",
@@ -3749,27 +3751,53 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   var capShownAt = 0;
   function arDigits(t){
     var map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
-    return String(t||'').replace(/[٠-٩۰-۹]/g, function(c){ return map[c] || c; });
+    return String(t||'').replace(/[٠-٩۰-۹]/g, function(c){ return map[c] || c; }).replace(/\u066B/g,'.').replace(/\u066C/g,',');
   }
   var CAP_OUT = /(خصم|تم الخصم|مدين|دفع|تم الدفع|مدفوع|شراء|مشتريات|سحب|مسحوب|فاتورة|تحويل صادر|حوالة|انستا|إنستا|انستاباي|إنستاباي|instapay|فيزا|ماستر|بطاقة|كارت|كارد|atm|pos|debit|deduct|purchase|payment|paid|charged|withdraw|transfer out|spent)/i;
   var CAP_IN  = /(ايداع|إيداع|اضافة|إضافة|دائن|استلام|وارد|تحويل وارد|رصيد متاح|رصيدك|كاش باك|cashback|credit|deposit|received|refund|استرداد)/i;
+  /* صيغ التحويل البنكي/إنستا باي: EGP قبل المبلغ، وتاريخ ووقت ومرجع */
+  var CAP_TRANSFER = /(instapay|ipn|انستا|إنستا|انستاباي|إنستاباي|تحويل|transfer)/i;
+  var CAP_REF = /\bRef\.?\s*[:#]?\s*([A-Za-z0-9]{4,})/i;
+  var CAP_STAMP = /\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})\b(?:\s+|T)(\d{1,2}):(\d{2})/;
   function capParse(text){
     var t = arDigits(String(text||'')).replace(/\s+/g, ' ').trim();
     if (!t) return null;
-    if (CAP_IN.test(t) && !CAP_OUT.test(t)) return null;
-    var m = t.match(/([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(?:جنيه|جنية|ج\.م|EGP|LE)/i);
+    var out = CAP_OUT.test(t), inc = CAP_IN.test(t);
+    if (inc && !out) return null;              // credited / إيداع — دخل مش مصروف
+    if (!out && !inc) return null;
+    var m = t.match(/([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(?:جنيه|جنية|ج\.م|EGP|LE)/i);       // 62.50 EGP / 45.00 ج.م
+    if (!m) m = t.match(/(?:EGP|LE|USD|SAR|AED)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);        // EGP 62.50
     if (!m) m = t.match(/(?:بمبلغ|مبلغ|amount of)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);
     if (!m) return null;
     var amt = num(String(m[1]).replace(/,/g, ''));
     if (!(amt > 0)) return null;
+    /* تاريخ ووقت العملية لو مكتوبين في النص */
+    var dateISO = '', timeTxt = '';
+    var sm = t.match(CAP_STAMP);
+    if (sm){
+      var dd = +sm[1], mo = +sm[2], yy = +sm[3];
+      if (yy < 100) yy += 2000;
+      if (dd >= 1 && dd <= 31 && mo >= 1 && mo <= 12 && yy >= 2000){
+        dateISO = yy + '-' + (mo<10?'0':'') + mo + '-' + (dd<10?'0':'') + dd;
+        timeTxt = (sm[4].length===1?'0'+sm[4]:sm[4]) + ':' + sm[5];
+      }
+    }
+    var ref = '';
+    var rm = t.match(CAP_REF);
+    if (rm) ref = rm[1];
+    var isTransfer = CAP_TRANSFER.test(t);
     var merchant = '';
-    var mm = t.match(/(?:لدى|من متجر|من|at|merchant[:\s]+)\s*([^\n،,.]{2,40})/i);
-    if (mm) merchant = String(mm[1]).trim();
-    if (!merchant){
+    if (!isTransfer){
+      var mm = t.match(/(?:لدى|من متجر|من|at|merchant[:\s]+)\s*([^\n،,.]{2,40})/i);
+      if (mm) merchant = String(mm[1]).replace(/\s+(?:on|بتاريخ|في)\s+\d.*$/i,'').trim();
+    }
+    var note = '';
+    if (isTransfer) note = t.match(/ipn|instapay|انستا|إنستا/i) ? T('تحويل إنستا باي') : T('تحويل بنكي');
+    if (!merchant && !note){
       var cut = t.replace(m[0], ' ').replace(/\s+/g,' ').trim();
       merchant = cut.slice(0, 40);
     }
-    return { amount: amt, merchant: merchant, raw: t.slice(0, 220), at: Date.now() };
+    return { amount: amt, merchant: merchant, note: note, date: dateISO, time: timeTxt, ref: ref, raw: t.slice(0, 220), at: Date.now() };
   }
   function capPush(o){ if (o && o.amount > 0) capQueue.push(o); }
   function capPoll(){
@@ -3778,6 +3806,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         var raw = window.TadbiraNative.pendingTx();
         if (raw && raw !== '[]'){
           JSON.parse(raw).forEach(function(x){
+            var re = capParse(x.raw || '');
+            if (re){ re.at = x.at || Date.now(); capPush(re); return; }
             capPush({ amount: num(x.amount), merchant: x.merchant || '', raw: x.raw || '', at: x.at || Date.now() });
           });
         }
@@ -3800,8 +3830,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     }).join('');
     openSheet(T('صرفت كذا في إيه؟'),
       T('<div class="center" style="padding:6px 0 2px"><div class="small muted">صرفت</div>'+
-        '<div style="font-weight:800;font-size:34px" class="num">')+EG(it.amount)+'</div>'+
-      (it.merchant ? '<div class="small" style="margin-top:4px">'+esc(it.merchant)+'</div>' : '')+
+        '<div style="font-weight:800;font-size:34px" class="num">')+EGp(it.amount)+'</div>'+
+      (it.note || it.merchant ? '<div class="small" style="margin-top:4px">'+esc(it.note || it.merchant)+'</div>' : '')+
+      (it.date ? '<div class="tiny muted" style="margin-top:2px" class="num">'+esc(fmtDay(it.date))+(it.time?' · '+esc(it.time):'')+'</div>' : '')+
       (it.raw ? '<div class="tiny faint" style="margin-top:8px;line-height:1.6">'+esc(it.raw)+'</div>' : '')+
       T('<div class="tiny muted" style="margin-top:10px">دي تبع إيه؟ دوسة واحدة وبتتسجل.</div></div>')+
       '<div class="grid2" style="margin-top:10px;gap:8px">'+chips+'</div>',
@@ -3811,13 +3842,15 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function capApply(env){
     var it = capQueue.shift();
     if (!it) return;
+    var noteTxt = (it.note || it.merchant || '').slice(0, 60);
+    if (it.ref) noteTxt = (noteTxt ? noteTxt + ' · ' : '') + 'Ref ' + it.ref;
     S.expenses.push({
-      id: uid('e'), amount: it.amount, env: env, note: (it.merchant || '').slice(0, 60),
-      date: todayISO(), status:'paid', kidId:'', cat:'', created: Date.now(), upd: Date.now(),
+      id: uid('e'), amount: it.amount, env: env, note: noteTxt.slice(0, 90),
+      date: it.date || todayISO(), status:'paid', kidId:'', cat:'', created: Date.now(), upd: Date.now(),
       src: 'notif'
     });
     persist(); queueSync(); closeSheet(true); render();
-    toast(T('اتسجل ')+EG(it.amount)+T(' على ')+T((ENVMAP[env]||ENVMAP.home).name));
+    toast(T('اتسجل ')+EGp(it.amount)+T(' على ')+T((ENVMAP[env]||ENVMAP.home).name));
     setTimeout(capPoll, 600);
   }
 
