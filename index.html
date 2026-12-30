@@ -2537,9 +2537,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function reportList(mk){
     var base = expIn(mk);
     var withDad = dadShareOn();
+    /* بنخفي بس «ظرف بابا الشخصي» — مش أي مصروف بابا كتبه في ظرف البيت */
     return base.filter(function(e){
-      var isDad = (e.env === 'dad' || e.by === 'dad');
-      if (isDad && !withDad) return false;
+      if (!withDad && e.env === 'dad') return false;
       return true;
     });
   }
