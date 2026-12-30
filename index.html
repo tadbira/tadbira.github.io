@@ -1735,6 +1735,20 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "مصاريفك اتقفلت على ماما": "Your spending is locked from mom",
  "لما يبقى مقفول، ماما بتشوف مصاريف البيت بس": "While it's locked, mom sees household spending only",
  "مش مصاريفك الشخصية ولا إجمالي دخلك.": "not your personal spending and not your total income.",
+ "صرفت كذا في إيه؟": "What did you spend that on?",
+ "دي تبع إيه؟ دوسة واحدة وبتتسجل.": "Which envelope? One tap and it's recorded.",
+ "مش مصروف — تجاهل": "Not an expense — ignore",
+ "مش مصروف": "Not an expense",
+ "اتجاهل": "Ignored",
+ "بعدين": "Later",
+ " على ": " on ",
+ "على": "on",
+ "التقاط المصروف": "Expense capture",
+ "التقاط المصروف من إشعارات البنك": "Capture expenses from bank notifications",
+ "لما يوصلك إشعار بخصم أو دفع، التطبيق يسألك «صرفت كذا في إيه؟» وتختار الظرف بضغطة. الإشعارات بتتقرا على جهازك بس ومفيش حاجة بتطلع منه.": "When a debit or payment notification arrives, the app asks “What did you spend that on?” and you pick the envelope with one tap. Notifications are read on your device only and nothing leaves it.",
+ "افتح إعدادات الوصول للإشعارات": "Open notification access settings",
+ "كمان تقدر تشارك رسالة البنك للتطبيق من أي تطبيق تاني، وهيسألك برضه.": "You can also share the bank message to the app from any other app, and it will ask too.",
+ "ده بيشتغل في تطبيق الأندرويد بس": "This works in the Android app only",
  " (الثابتة جوه ماما)": " (fixed inside mom's)",
  " (بعد استبعاد <b class=\"num\">": " (after excluding <b class=\"num\">",
  " + ثابتة ": " + Fixed ",
@@ -1976,6 +1990,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "<button class=\"btn primary block\" data-act=\"vadone\">حفظته في مكان آمن</button>": "<button class=\"btn primary block\" data-act=\"vadone\">I saved it somewhere safe</button>",
  "<button class=\"btn primary block\" data-act=\"vaexport\">نسخة مشفرة (ملف .tadbira)</button>": "<button class=\"btn primary block\" data-act=\"vaexport\">encrypted backup (a .tadbira)</button>",
  "<button class=\"btn primary block\" data-act=\"waregister\">سجّل البصمة على الجهاز ده</button>": "<button class=\"btn primary block\" data-act=\"waregister\">Register the fingerprint on this device</button>",
+ "<button class=\"btn primary block\" style=\"margin-top:10px\" data-act=\"notifsettings\">افتح إعدادات الوصول للإشعارات</button>": "<button class=\"btn primary block\" style=\"margin-top:10px\" data-act=\"notifsettings\">Open notification access settings</button>",
  "<button class=\"btn primary block\" style=\"margin-top:12px\" data-act=\"invpick\">صوّر الفاتورة</button>": "<button class=\"btn primary block\" style=\"margin-top:12px\" data-act=\"invpick\">Photograph the receipt</button>",
  "<button class=\"link\" data-act=\"drw\" data-val=\"allu\">كل الالتزامات ": "<button class=\"link\" data-act=\"drw\" data-val=\"allu\">All bills ",
  "<button class=\"rbtn\" data-act=\"rates\" aria-label=\"تحديث الأسعار\">": "<button class=\"rbtn\" data-act=\"rates\" aria-label=\"Update prices\">",
@@ -2026,6 +2041,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📊</div><p>لسه مفيش صرف متسجل في الدورة دي.</p></div></div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📊</div><p>no spending recorded in this cycle yet.</p></div></div>",
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📊</div><p>مفيش صرف في الدورة دي.</p></div></div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📊</div><p>no spending in this cycle.</p></div></div>",
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">🧾</div><p>مفيش مصروف بيت متسجل في الدورة دي.</p></div></div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">🧾</div><p>no household spending recorded in this cycle.</p></div></div>",
+ "<div class=\"card\" style=\"margin-top:10px\"><div class=\"small\" style=\"font-weight:700\">التقاط المصروف من إشعارات البنك</div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"small\" style=\"font-weight:700\">Capture expenses from bank notifications</div>",
  "<div class=\"card\"><div class=\"between\"><div><div class=\"small muted\">ميزانية الشهر</div>": "<div class=\"card\"><div class=\"between\"><div><div class=\"small muted\">The month's budget</div>",
  "<div class=\"card\"><div class=\"between\"><span class=\"small muted\">هدف التحويش الشهري</span><b class=\"num\">": "<div class=\"card\"><div class=\"between\"><span class=\"small muted\">Monthly saving target</span><b class=\"num\">",
  "<div class=\"card\"><div class=\"empty\"><div class=\"em\">📅</div><p>مفيش التزامات قادمة في الدورة دي.</p></div></div>": "<div class=\"card\"><div class=\"empty\"><div class=\"em\">📅</div><p>no upcoming bills in this cycle.</p></div></div>",
@@ -2228,6 +2244,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "<div class=\"tiny faint\" style=\"margin-top:6px\">كود الاستعادة اتعرّض مرة واحدة وقت التفعيل. لو ضاع الكود والـPIN، البيانات المشفرة مش هتتفتح — مفيش طريق تاني.</div>": "<div class=\"tiny faint\" style=\"margin-top:6px\">the recovery code showed once when you turned it on. If the code is lost and thePIN, the encrypted data won't open — there's no other way.</div>",
  "<div class=\"tiny faint\" style=\"margin-top:6px\">نطاقات جملة، مش أسعار تجزئة. التغير محسوب من منتصف النطاق مقارنة بالنشرة السابقة.</div></div>": "<div class=\"tiny faint\" style=\"margin-top:6px\">Wholesale ranges, not retail prices. The change is calculated from the middle of the range compared with the previous bulletin.</div></div>",
  "<div class=\"tiny faint\" style=\"margin-top:8px\">سعرك انت اللي بتسجليه بيفضل هو الأول، وأسعار النت جنبه للمقارنة.</div>": "<div class=\"tiny faint\" style=\"margin-top:8px\">The price you record stays first, and online prices sit next to it for comparison.</div>",
+ "<div class=\"tiny faint\" style=\"margin-top:8px\">كمان تقدر تشارك رسالة البنك للتطبيق من أي تطبيق تاني، وهيسألك برضه.</div>": "<div class=\"tiny faint\" style=\"margin-top:8px\">You can also share the bank message to the app from any other app, and it will ask too.</div>",
  "<div class=\"tiny faint\" style=\"margin-top:8px\">لو الكود غلط، الملف مش هيتفتح وبياناتك ما بتتغيرش.</div>": "<div class=\"tiny faint\" style=\"margin-top:8px\">if the code is wrong the file won't open and your data won't change.</div>",
  "<div class=\"tiny faint\" style=\"margin-top:8px\">لو ضاع الكود والـPIN، البيانات المشفرة مش هتتفتح.</div>": "<div class=\"tiny faint\" style=\"margin-top:8px\">if the code is lost and thePIN, the encrypted data won't open.</div>",
  "<div class=\"tiny faint\" style=\"margin:2px 2px 0\">الأسعار محسوبة للوحدة (": "<div class=\"tiny faint\" style=\"margin:2px 2px 0\">Prices are calculated per unit (",
@@ -2241,6 +2258,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "<div class=\"tiny muted center\" style=\"margin-top:14px\">نسيت الكود؟ بابا يقدر يغيّره من إعداداته.</div>": "<div class=\"tiny muted center\" style=\"margin-top:14px\">Forgot the code? Dad can change it from his settings.</div>",
  "<div class=\"tiny muted center\" style=\"margin-top:2px\">اكتب ٦ أرقام</div>": "<div class=\"tiny muted center\" style=\"margin-top:2px\">Enter 6 digits</div>",
  "<div class=\"tiny muted\" style=\"line-height:1.7\">مقفول افتراضيًا. وهي مقفولة كمان على شاشتك: مامش هتقدر تفتح تبويب «بابا» من غير كودك.</div></div>": "<div class=\"tiny muted\" style=\"line-height:1.7\">Locked by default. It's also locked on your own screen: she can't open the “Dad” tab without your code.</div></div>",
+ "<div class=\"tiny muted\" style=\"line-height:1.8;margin-top:4px\">لما يوصلك إشعار بخصم أو دفع، التطبيق يسألك «صرفت كذا في إيه؟» وتختار الظرف بضغطة. الإشعارات بتتقرا على جهازك بس ومفيش حاجة بتطلع منه.</div>": "<div class=\"tiny muted\" style=\"line-height:1.8;margin-top:4px\">When a debit or payment notification arrives, the app asks “What did you spend that on?” and you pick the envelope with one tap. Notifications are read on your device only and nothing leaves it.</div>",
+ "<div class=\"tiny muted\" style=\"margin-top:10px\">دي تبع إيه؟ دوسة واحدة وبتتسجل.</div></div>": "<div class=\"tiny muted\" style=\"margin-top:10px\">Which envelope? One tap and it's recorded.</div></div>",
  "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">انت اللي بتحدد الأكواد وتغيّرها. الكود بيتحفظ بصمة مشفّرة، ومحدش يقدر يقراه من الملف.</div>": "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">You set and change the codes. The code is saved as an encrypted fingerprint, and nobody can read it from the file.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">لما يبقى مقفول، ماما بتشوف مصاريف البيت بس — مش مصاريفك الشخصية ولا إجمالي دخلك.</div>": "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">While it's locked, mom sees household spending only — not your personal spending and not your total income.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:6px\">اتصرف ": "<div class=\"tiny muted\" style=\"margin-top:6px\">Spent ",
@@ -3600,6 +3619,83 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         T('<div><div class="small muted">متوقع (لسه)</div><div style="font-weight:800;font-size:19px;color:var(--orange-d)" class="num">')+EG(expd)+'</div></div>'+
       '</div></div>'+
       body;
+  }
+
+  /* ---------- التقاط المصروف من إشعار البنك / إنستا باي / رسالة مشتركة ---------- */
+  var capQueue = [];
+  var capShownAt = 0;
+  function arDigits(t){
+    var map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+    return String(t||'').replace(/[٠-٩۰-۹]/g, function(c){ return map[c] || c; });
+  }
+  var CAP_OUT = /(خصم|شراء|دفع|سحب|مدين|مشتريات|دُفع|تم الدفع|deduct|purchase|payment|paid|withdraw|debit)/i;
+  var CAP_IN  = /(ايداع|إيداع|اضافة|إضافة|دائن|استلام|تحويل وارد|رصيد متاح|credit|deposit|received|refund|استرداد)/i;
+  function capParse(text){
+    var t = arDigits(String(text||'')).replace(/\s+/g, ' ').trim();
+    if (!t) return null;
+    if (CAP_IN.test(t) && !CAP_OUT.test(t)) return null;
+    var m = t.match(/([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(?:جنيه|جنية|ج\.م|EGP|LE)/i);
+    if (!m) m = t.match(/(?:بمبلغ|مبلغ|amount of)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);
+    if (!m) return null;
+    var amt = num(String(m[1]).replace(/,/g, ''));
+    if (!(amt > 0)) return null;
+    var merchant = '';
+    var mm = t.match(/(?:لدى|من متجر|من|at|merchant[:\s]+)\s*([^\n،,.]{2,40})/i);
+    if (mm) merchant = String(mm[1]).trim();
+    if (!merchant){
+      var cut = t.replace(m[0], ' ').replace(/\s+/g,' ').trim();
+      merchant = cut.slice(0, 40);
+    }
+    return { amount: amt, merchant: merchant, raw: t.slice(0, 220), at: Date.now() };
+  }
+  function capPush(o){ if (o && o.amount > 0) capQueue.push(o); }
+  function capPoll(){
+    try {
+      if (window.TadbiraNative && window.TadbiraNative.pendingTx){
+        var raw = window.TadbiraNative.pendingTx();
+        if (raw && raw !== '[]'){
+          JSON.parse(raw).forEach(function(x){
+            capPush({ amount: num(x.amount), merchant: x.merchant || '', raw: x.raw || '', at: x.at || Date.now() });
+          });
+        }
+        if (window.TadbiraNative.takeShare){
+          var sh = window.TadbiraNative.takeShare();
+          if (sh) capPush(capParse(sh));
+        }
+      }
+    } catch(e){}
+    if (capQueue.length && !sheetOpen && Date.now() - capShownAt > 800) capShow();
+  }
+  function capShow(){
+    if (!capQueue.length) return;
+    var it = capQueue[0];
+    capShownAt = Date.now();
+    var chips = ['food','home','kids','transport','bills','mom'].map(function(k){
+      var e = ENVMAP[k];
+      return '<button class="btn ghost" style="justify-content:flex-start;gap:8px" data-act="capenv" data-val="'+k+'">'+
+        icon(e.icon,'sm')+'<span>'+esc(T(e.name))+'</span></button>';
+    }).join('');
+    openSheet(T('صرفت كذا في إيه؟'),
+      T('<div class="center" style="padding:6px 0 2px"><div class="small muted">صرفت</div>'+
+        '<div style="font-weight:800;font-size:34px" class="num">')+EG(it.amount)+'</div>'+
+      (it.merchant ? '<div class="small" style="margin-top:4px">'+esc(it.merchant)+'</div>' : '')+
+      (it.raw ? '<div class="tiny faint" style="margin-top:8px;line-height:1.6">'+esc(it.raw)+'</div>' : '')+
+      T('<div class="tiny muted" style="margin-top:10px">دي تبع إيه؟ دوسة واحدة وبتتسجل.</div></div>')+
+      '<div class="grid2" style="margin-top:10px;gap:8px">'+chips+'</div>',
+      '<button class="btn ghost block" data-act="capskip">'+T('مش مصروف — تجاهل')+'</button>'+
+      '<button class="btn ghost block" style="margin-top:8px" data-act="caplater">'+T('بعدين')+'</button>');
+  }
+  function capApply(env){
+    var it = capQueue.shift();
+    if (!it) return;
+    S.expenses.push({
+      id: uid('e'), amount: it.amount, env: env, note: (it.merchant || '').slice(0, 60),
+      date: todayISO(), status:'paid', kidId:'', cat:'', created: Date.now(), upd: Date.now(),
+      src: 'notif'
+    });
+    persist(); queueSync(); closeSheet(true); render();
+    toast(T('اتسجل ')+EG(it.amount)+T(' على ')+T((ENVMAP[env]||ENVMAP.home).name));
+    setTimeout(capPoll, 600);
   }
 
   function codesCard(){
@@ -5021,6 +5117,7 @@ async function rewrapForPin(header, dek, newPin){
     if (hasCode(mode())) unlocked[mode()] = false;
   };
   window.__tadbiraResume = function(){
+    setTimeout(capPoll, 400);
     if (!codesExist()) return;
     var sec = S.security || {};
     if (sec.onResume === false){ secAwayAt = 0; secLastAct = Date.now(); return; }
@@ -5073,6 +5170,12 @@ async function rewrapForPin(header, dek, newPin){
         '</div>')+
       drawer('sfixed',T('المصاريف الثابتة'), fixedFromMom() ? T('من ظرف ماما') : T('من الدخل'), fixedFromCard(true))+
       drawer('shide',T('إخفاء الأرصدة'), hideOn ? T('مفعّل') : T('مقفول'), hideCard(true))+
+      drawer('scapture',T('التقاط المصروف'), (function(){ try { return (window.TadbiraNative && window.TadbiraNative.notifAccess && window.TadbiraNative.notifAccess()) ? T('مفعّل') : T('مقفول'); } catch(e){ return T('مقفول'); } })(),
+        T('<div class="card" style="margin-top:10px"><div class="small" style="font-weight:700">التقاط المصروف من إشعارات البنك</div>')+
+        T('<div class="tiny muted" style="line-height:1.8;margin-top:4px">لما يوصلك إشعار بخصم أو دفع، التطبيق يسألك «صرفت كذا في إيه؟» وتختار الظرف بضغطة. الإشعارات بتتقرا على جهازك بس ومفيش حاجة بتطلع منه.</div>')+
+        T('<button class="btn primary block" style="margin-top:10px" data-act="notifsettings">افتح إعدادات الوصول للإشعارات</button>')+
+        T('<div class="tiny faint" style="margin-top:8px">كمان تقدر تشارك رسالة البنك للتطبيق من أي تطبيق تاني، وهيسألك برضه.</div>')+
+        '</div>')+
       drawer('ssecurity',T('مركز الأمان'), (S.security&&num(S.security.autoMin))?(T('قفل بعد ')+S.security.autoMin+T(' دقيقة')):T('كود وقفل وخصوصية'), securityCard())+
       drawer('slang',T('اللغة / Language'), isEN() ? 'English' : 'العربي', langCard())+
       drawer('sbackup',T('النسخ الاحتياطي'),T('نسخة على جهازك'),
@@ -6603,6 +6706,16 @@ async function rewrapForPin(header, dek, newPin){
         persist(); queueSync(); render();
         toast(dadShareOn() ? T('ماما بقت شايفة مصاريفك') : T('مصاريفك اتقفلت على ماما'));
         break;
+      case 'notifsettings':
+        try { if (window.TadbiraNative && window.TadbiraNative.openNotifSettings) window.TadbiraNative.openNotifSettings(); else toast(T('ده بيشتغل في تطبيق الأندرويد بس')); } catch(e){ toast(T('ده بيشتغل في تطبيق الأندرويد بس')); }
+        break;
+      case 'capenv': capApply(val); break;
+      case 'capskip':
+        capQueue.shift(); closeSheet(true); render();
+        setTimeout(capPoll, 500);
+        toast(T('اتجاهل'));
+        break;
+      case 'caplater': closeSheet(true); render(); break;
       case 'mreport': mreportMonth = curCycle(); route = { name:'mreport', params:{} }; render(); break;
       case 'mreportmonth':
         var cur = mreportCycle();
@@ -7164,6 +7277,8 @@ async function rewrapForPin(header, dek, newPin){
       if (codesExist()) armIdleCfg();
       if (document.visibilityState !== 'visible'){ peekUntil = 0; applyMask(); }
     });
+    setTimeout(capPoll, 900);
+    setInterval(function(){ if (!sheetOpen && document.visibilityState === 'visible') capPoll(); }, 20000);
     if (syncOn()) setTimeout(function(){ syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); }); }, 1200);
     window.addEventListener('online', function(){ if (syncOn()) syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); }); });
     document.addEventListener('visibilitychange', function(){
