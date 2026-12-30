@@ -1816,6 +1816,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "النص مش مفهوم": "the text wasn't understood",
  "تحويل إنستا باي": "InstaPay transfer",
  "تحويل بنكي": "Bank transfer",
+ "مصاريف البنك مش هتتلتقط لوحدها لحد ما تفتح «الوصول للإشعارات» لتدبيرة. لحد ساعتها سجّل المصروف بإيدك أو الصق الإشعار.": "Bank expenses won't be captured on their own until you give Tadbira notification access. Until then, record the expense by hand or paste the notification.",
  " (الثابتة جوه ماما)": " (fixed inside mom's)",
  " (بعد استبعاد <b class=\"num\">": " (after excluding <b class=\"num\">",
  " + ثابتة ": " + Fixed ",
@@ -2334,7 +2335,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "<div class=\"tiny muted center\" style=\"margin-top:14px\">نسيت الكود؟ بابا يقدر يغيّره من إعداداته.</div>": "<div class=\"tiny muted center\" style=\"margin-top:14px\">Forgot the code? Dad can change it from his settings.</div>",
  "<div class=\"tiny muted center\" style=\"margin-top:2px\">اكتب ٦ أرقام</div>": "<div class=\"tiny muted center\" style=\"margin-top:2px\">Enter 6 digits</div>",
  "<div class=\"tiny muted\" style=\"line-height:1.7\">مقفول افتراضيًا. وهي مقفولة كمان على شاشتك: مامش هتقدر تفتح تبويب «بابا» من غير كودك.</div></div>": "<div class=\"tiny muted\" style=\"line-height:1.7\">Locked by default. It's also locked on your own screen: she can't open the “Dad” tab without your code.</div></div>",
- "<div class=\"tiny muted\" style=\"line-height:1.7;margin-top:2px\">مصاريف البنك مش هتتلتقط لوحدها لحد ما تفتح «الوصول للإشعارات» لتدبيرة. لحد ساعتها سجّلي المصروف بإيدك أو الصقي الإشعار.</div></div></div>": "<div class=\"tiny muted\" style=\"line-height:1.7;margin-top:2px\">Bank expenses won't be captured on their own until you give Tadbira notification access. Until then, record the expense by hand or paste the notification.</div></div></div>",
+ "<div class=\"tiny muted\" style=\"line-height:1.7;margin-top:2px\">مصاريف البنك مش هتتلتقط لوحدها لحد ما تفتح «الوصول للإشعارات» لتدبيرة. لحد ساعتها سجّل المصروف بإيدك أو الصق الإشعار.</div></div></div>": "<div class=\"tiny muted\" style=\"line-height:1.7;margin-top:2px\">Bank expenses won't be captured on their own until you give Tadbira notification access. Until then, record the expense by hand or paste the notification.</div></div></div>",
  "<div class=\"tiny muted\" style=\"line-height:1.8;margin-top:4px\">لما يوصلك إشعار بخصم أو دفع، التطبيق يسألك «صرفت كذا في إيه؟» وتختار الظرف بضغطة. الإشعارات بتتقرا على جهازك بس ومفيش حاجة بتطلع منه.</div>": "<div class=\"tiny muted\" style=\"line-height:1.8;margin-top:4px\">When a debit or payment notification arrives, the app asks “What did you spend that on?” and you pick the envelope with one tap. Notifications are read on your device only and nothing leaves it.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:10px\">دي تبع إيه؟ دوسة واحدة وبتتسجل.</div></div>": "<div class=\"tiny muted\" style=\"margin-top:10px\">Which envelope? One tap and it's recorded.</div></div>",
  "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">انت اللي بتحدد الأكواد وتغيّرها. الكود بيتحفظ بصمة مشفّرة، ومحدش يقدر يقراه من الملف.</div>": "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">You set and change the codes. The code is saved as an encrypted fingerprint, and nobody can read it from the file.</div>",
@@ -2886,7 +2887,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     { key:'dreports',  label:T('التقارير'),  icon:'chart' },
     { key:'dsettings', label:T('الإعدادات'), icon:'gear' }
   ];
-  function mode(){ return (S && S.meta && S.meta.mode === 'dad') ? 'dad' : 'mom'; }
+  /* الافتراضي على الجهاز: بابا — الاختيار الصريح لماما محفوظ ومحترم */
+  function mode(){ return (S && S.meta && S.meta.mode === 'mom') ? 'mom' : 'dad'; }
   /* مصروف بابا مقفول على ماما إلا لو بابا سمح (القرار: مقفول افتراضيًا) */
   function dadShareOn(){ return !!(S && S.dadShare && S.dadShare.on === true); }
   function dadPrivate(){ return !dadShareOn(); }
@@ -3507,19 +3509,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
       '</div>';
     }).join('');
 
-    var capWarn = (function(){
-      try {
-        if (!window.TadbiraNative || !window.TadbiraNative.notifAccess) return '';
-        if (window.TadbiraNative.notifAccess()) return '';
-      } catch(e){ return ''; }
-      return T('<div class="card" style="border:1.5px solid var(--orange);margin-top:12px">'+
-        '<div class="row"><div class="eicon bills">')+icon('bell','sm')+T('</div><div class="grow"><div style="font-weight:800;font-size:14px">التقاط الإشعارات مقفول</div>')+
-        T('<div class="tiny muted" style="line-height:1.7;margin-top:2px">مصاريف البنك مش هتتلتقط لوحدها لحد ما تفتح «الوصول للإشعارات» لتدبيرة. لحد ساعتها سجّلي المصروف بإيدك أو الصقي الإشعار.</div></div></div>')+
-        '<button class="btn primary block" style="margin-top:10px" data-act="notifsettings">افتح إعدادات الوصول للإشعارات</button></div>';
-    })();
-
     return ''+
-      capWarn+
       '<div class="top">'+
         '<div class="grow"><div class="hello">'+greet()+'</div>'+
           '<h1>'+esc(name || T('أهلاً بيكي'))+'</h1>'+
@@ -3823,7 +3813,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     if (!capQueue.length) return;
     var it = capQueue[0];
     capShownAt = Date.now();
-    var chips = ['food','home','kids','transport','bills','mom'].map(function(k){
+    var chips = ['dad','food','home','kids','transport','bills'].map(function(k){
       var e = ENVMAP[k];
       return '<button class="btn ghost" style="justify-content:flex-start;gap:8px" data-act="capenv" data-val="'+k+'">'+
         icon(e.icon,'sm')+'<span>'+esc(T(e.name))+'</span></button>';
@@ -3847,11 +3837,23 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
     S.expenses.push({
       id: uid('e'), amount: it.amount, env: env, note: noteTxt.slice(0, 90),
       date: it.date || todayISO(), status:'paid', kidId:'', cat:'', created: Date.now(), upd: Date.now(),
-      src: 'notif'
+      by: 'dad', src: 'notif'
     });
     persist(); queueSync(); closeSheet(true); render();
     toast(T('اتسجل ')+EGp(it.amount)+T(' على ')+T((ENVMAP[env]||ENVMAP.home).name));
     setTimeout(capPoll, 600);
+  }
+
+  /* تحذير الصلاحية — بيظهر في وضع بابا بس، لأن اللي بيلتقط إشعاراته هو */
+  function capWarnCard(){
+    try {
+      if (!window.TadbiraNative || !window.TadbiraNative.notifAccess) return '';
+      if (window.TadbiraNative.notifAccess()) return '';
+    } catch(e){ return ''; }
+    return T('<div class="card" style="border:1.5px solid var(--orange);margin-top:12px">'+
+      '<div class="row"><div class="eicon bills">')+icon('bell','sm')+T('</div><div class="grow"><div style="font-weight:800;font-size:14px">التقاط الإشعارات مقفول</div>')+
+      T('<div class="tiny muted" style="line-height:1.7;margin-top:2px">مصاريف البنك مش هتتلتقط لوحدها لحد ما تفتح «الوصول للإشعارات» لتدبيرة. لحد ساعتها سجّل المصروف بإيدك أو الصق الإشعار.</div></div></div>')+
+      '<button class="btn primary block" style="margin-top:10px" data-act="notifsettings">افتح إعدادات الوصول للإشعارات</button></div>';
   }
 
   function capLogRaw(){
@@ -5372,12 +5374,6 @@ async function rewrapForPin(header, dek, newPin){
         T('<button class="btn primary block" style="margin-top:10px" data-act="notifsettings">افتح إعدادات الوصول للإشعارات</button>')+
         T('<div class="tiny faint" style="margin-top:8px">كمان تقدر تشارك رسالة البنك للتطبيق من أي تطبيق تاني، وهيسألك برضه.</div>')+
         '</div>')+
-      drawer('caplog',T('آخر الإشعارات'), caplogNote(),
-        '<div class="card" style="margin-top:10px">'+caplogBody()+'</div>'+
-        '<div class="row" style="gap:8px;margin-top:8px">'+
-          '<button class="btn ghost sm" style="flex:1" data-act="cappaste">'+icon('plus','sm')+T(' الصق إشعار')+'</button>'+
-          '<button class="btn ghost sm" style="flex:1" data-act="caplogclear">'+T('امسح السجل')+'</button>'+
-        '</div>')+
       drawer('ssecurity',T('مركز الأمان'), (S.security&&num(S.security.autoMin))?(T('قفل بعد ')+S.security.autoMin+T(' دقيقة')):T('كود وقفل وخصوصية'), securityCard())+
       drawer('slang',T('اللغة / Language'), isEN() ? 'English' : 'العربي', langCard())+
       drawer('sbackup',T('النسخ الاحتياطي'),T('نسخة على جهازك'),
@@ -5522,6 +5518,7 @@ async function rewrapForPin(header, dek, newPin){
     };
 
     return ''+
+      capWarnCard()+
       '<div class="dadbrand"><div class="logo" style="width:46px;height:46px;border-radius:15px">'+logoSVG()+'</div>'+
         T('<div><div class="nm">شيّال الحمول</div><div class="sl">عشان كل مسؤولية تبقى محسوبة</div></div></div>')+
 
@@ -5933,6 +5930,12 @@ async function rewrapForPin(header, dek, newPin){
         T('<div class="between"><span class="small muted">المتبقي معاك في الدورة</span><b class="num bal" style="font-size:19px">')+EG(dadRestNow())+'</b></div>'+
         T('<div class="between" style="margin-top:6px"><span class="small muted">الشهر بيبدأ يوم</span><b>')+cycleStartDay()+'</b></div>'+
       '</div>'+
+      drawer('caplog',T('آخر الإشعارات'), caplogNote(),
+        '<div class="card" style="margin-top:10px">'+caplogBody()+'</div>'+
+        '<div class="row" style="gap:8px;margin-top:8px">'+
+          '<button class="btn ghost sm" style="flex:1" data-act="cappaste">'+icon('plus','sm')+T(' الصق إشعار')+'</button>'+
+          '<button class="btn ghost sm" style="flex:1" data-act="caplogclear">'+T('امسح السجل')+'</button>'+
+        '</div>')+
       drawer('daprivacy',T('خصوصية مصاريفي'), dadShareOn() ? T('ماما شايفة مصاريفي') : T('مقفول على ماما'),
         T('<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:14px">اسمح لماما تشوف مصاريفي</div>')+
           T('<div class="tiny muted" style="line-height:1.7">مقفول افتراضيًا. وهي مقفولة كمان على شاشتك: مامش هتقدر تفتح تبويب «بابا» من غير كودك.</div></div>')+
