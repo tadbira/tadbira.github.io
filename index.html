@@ -5110,6 +5110,8 @@ async function rewrapForPin(header, dek, newPin){
     document.addEventListener(ev, function(){ secLastAct = Date.now(); }, true);
   });
   setInterval(secTick, 15000);
+  /* التقاط الإشعارات: بيسأل الجسر كل ٥ ثواني وهو مفتوح، مش بس عند الرجوع */
+  setInterval(function(){ try { if (!document.hidden && !sheetOpen) capPoll(); } catch(e){} }, 5000);
   /* القفل لما التطبيق يخرج من المقدمة: بيتنادى من visibilitychange ومن الـWebView نفسه */
   window.__tadbiraPause = function(){
     if (!codesExist()) return;
