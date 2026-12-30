@@ -2171,8 +2171,6 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "<div class=\"lbl\">تكلفة ": "<div class=\"lbl\">Cost ",
  "<div class=\"lbl\">فاضل من مصروفك اللي حدده بابا</div>": "<div class=\"lbl\">Left of the allowance Dad set</div>",
  "<div class=\"note info\" style=\"margin-top:10px\"><b>الملف ده بيتعمل على جهازك:</b> انت اللي بتختار تبعته فين — واتساب أو أي حاجة تانية. (المزامنة بين الموبايلين حاجة تانية، بتشتغل من إعدادات المزامنة.)</div>": "<div class=\"note info\" style=\"margin-top:10px\"><b>This file is made on your device:</b> You choose where it goes — WhatsApp or anything else. (Syncing between the two phones is something else, it works from the sync settings.)</div>",
- "<div class=\"note info\" style=\"margin-top:10px\">مصاريف بابا الشخصية مش داخلة في الرقم ده ومش ظاهرة — بتظهر بس بإذنه.</div>": "<div class=\"note info\" style=\"margin-top:10px\">Dad's personal spending isn't in this number and isn't shown — appears only with his permission.</div>",
- "<div class=\"note info\" style=\"margin-top:10px\">مصاريف بابا الشخصية مش محسوبة هنا ومش ظاهرة — بتظهر بس لما يسمح من إعداداته.</div>": "<div class=\"note info\" style=\"margin-top:10px\">Dad's personal spending isn't counted or shown here — appears only when he allows it from his settings.</div>",
  "<div class=\"note info\" style=\"margin-top:12px\">فحص التكرار: <b>": "<div class=\"note info\" style=\"margin-top:12px\">Duplicate check: <b>",
  "<div class=\"note info\" style=\"margin-top:12px\">لو «مشاركة» مش شغالة على المتصفح ده، اضغط «حفظ على الجهاز» وبعدين ابعت الملف من واتساب.</div>": "<div class=\"note info\" style=\"margin-top:12px\">If “Share” doesn't work in this browser, tap “Save on the device” and then send the file from WhatsApp.</div>",
  "<div class=\"note info\" style=\"margin-top:14px\">كل دورة بتبدأ يوم ": "<div class=\"note info\" style=\"margin-top:14px\">every cycle starts on day ",
@@ -2741,6 +2739,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function envPaid(key, mk){ return sum(expIn(mk), function(e){ return (e.status!=='expected' && e.env===key && e.by!=='dad') ? e.amount : 0; }); }
   function envAlloc(key){ return num((S.env[key]||{}).alloc); }
   function envTotalAlloc(){ return sum(ENV, function(e){ return envAlloc(e.key); }); }
+  /* اللي ماما بتشوفه: ظرف بابا الشخصي مش موجود خالص إلا لو بابا سمح */
+  function visibleEnvs(){ return dadShareOn() ? ENV : ENV.filter(function(e){ return e.key !== 'dad'; }); }
+  function hiddenDadAlloc(){ return dadShareOn() ? 0 : envAlloc('dad'); }
 
   function lessonMonthly(l){
     if (l.mode === 'monthly') return num(l.monthly);
@@ -3625,7 +3626,6 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         '</div>'+
         (expd>0 ? T('<div class="between" style="margin-top:10px"><span class="small muted">متوقع لسه (مسجل ومتدفعش)</span><b class="num" style="color:var(--orange-d)">')+EG(expd)+'</b></div>' : '')+
       '</div>'+
-      (dadShareOn() ? '' : T('<div class="note info" style="margin-top:10px">مصاريف بابا الشخصية مش داخلة في الرقم ده ومش ظاهرة — بتظهر بس بإذنه.</div>'))+
       (function(){
         var prev = prevCycle(mk);
         var out = expIn(prev).filter(function(e){ return e.status !== 'expected'; });
@@ -3793,7 +3793,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
      ENVELOPES
      ============================================================ */
   function screenEnvelopes(){
-    var mk = curCycle(), b = momAvail(), alloc = envTotalAlloc();
+    var mk = curCycle(), b = momAvail() - hiddenDadAlloc(), alloc = sum(visibleEnvs(), function(e){ return envAlloc(e.key); });
     var diff = b - alloc;
     var fixedInside = fixedFromMom() ? fixedTotNow() : 0;
     return ''+
@@ -3815,7 +3815,7 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
         T('<button class="btn ghost sm" data-act="autosplit">توزيع مقترح</button>')+
       '</div>'+
 
-      ENV.map(function(e){
+      visibleEnvs().map(function(e){
         var al = envAlloc(e.key), sp = envPaid(e.key, mk), rest = al - sp, p = pct(sp, al);
         var eact = (e.key === 'mom' || e.key === 'dad') ? 'person' : 'openenv';
         return '<div class="card" style="margin-top:10px" data-act="'+eact+'" data-val="'+e.key+'">'+
@@ -4926,7 +4926,6 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
           '<div class="vl num">'+EG(v)+'</div></div>';
       }).join('') : T('<div class="empty" style="padding:12px"><p>مفيش مصاريف في الدورة دي.</p></div>'))+'</div>'+
       T('<div class="tiny muted" style="margin-top:6px;text-align:center">مجموع الظروف = إجمالي المصروف بالظبط.</div>')+
-      (dadShareOn() ? '' : T('<div class="note info" style="margin-top:10px">مصاريف بابا الشخصية مش محسوبة هنا ومش ظاهرة — بتظهر بس لما يسمح من إعداداته.</div>'))+
 
       (S.kids.length ? T('<div class="sec"><h2>تكلفة كل طفل</h2></div><div class="card">')+kidsRows.map(function(r){
         return '<div class="item"><div class="grow"><div class="t">'+esc(r.k.name)+T('</div><div class="d">مصروف مسجل الشهر ده: ')+EG(r.direct)+'</div></div>'+
@@ -6254,7 +6253,7 @@ async function rewrapForPin(header, dek, newPin){
       (expDraft.fromInvoice ? T('<div class="note warn" style="margin-bottom:10px">الرقم ده اتقرا من الفاتورة — راجعه قبل الحفظ.</div>') : '')+
       '<div class="amountbox"><div class="val num" id="amtval">'+amtDisplay(expDraft.amount)+T('<span>ج.م</span></div>')+
         '<div class="cur">'+(e?T('المبلغ المسجل'):T('المبلغ اللي صرفتيه'))+'</div></div>'+
-      (expDraft.dadMode ? '' : '<div class="chips" style="justify-content:center">'+ENV.map(function(en){
+      (expDraft.dadMode ? '' : '<div class="chips" style="justify-content:center">'+visibleEnvs().map(function(en){
         return '<button class="chip '+(expDraft.env===en.key?'on':'')+'" data-act="envpick" data-val="'+en.key+'">'+en.name+'</button>';
       }).join('')+'</div>')+
       '<div class="keypad" style="margin-top:14px">'+
@@ -6345,9 +6344,9 @@ async function rewrapForPin(header, dek, newPin){
 
   /* ---------- transfer ---------- */
   function openTransfer(){
-    var body = T('<div class="field"><label>من ظرف</label><select class="input" id="t-from">')+ENV.map(function(e){
+    var body = T('<div class="field"><label>من ظرف</label><select class="input" id="t-from">')+visibleEnvs().map(function(e){
         return '<option value="'+e.key+'">'+e.name+' ('+EG(envAlloc(e.key))+')</option>'; }).join('')+'</select></div>'+
-      T('<div class="field"><label>لظرف</label><select class="input" id="t-to">')+ENV.map(function(e,i){
+      T('<div class="field"><label>لظرف</label><select class="input" id="t-to">')+visibleEnvs().map(function(e,i){
         return '<option value="'+e.key+'" '+(i===1?'selected':'')+'>'+e.name+' ('+EG(envAlloc(e.key))+')</option>'; }).join('')+'</select></div>'+
       T('<div class="field"><label>المبلغ</label><input class="input num" id="t-amt" inputmode="decimal" placeholder="0"></div>')+
       T('<div class="note info">النقل بين الأظرف مش بيغير إجمالي ميزانية الشهر، بس بيغيّر مكان الفلوس.</div>');
