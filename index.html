@@ -1692,6 +1692,9 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  "كيلوجرام": "kg",
  "أهلاً يا بابا": "Hello, dad",
  "أهلاً يا ماما": "Hello, mom",
+ "استعادة نسخة احتياطية": "Restore a backup",
+ "استعادتها بترجّع كل حاجة: الاسم والدخل والأظرف والأولاد والمصاريف. اختاري ملف النسخة (JSON) اللي نزّلتيه قبل كده.": "Restoring brings everything back: name, income, envelopes, kids and expenses. Choose the backup file (JSON) you downloaded before.",
+ "عندك نسخة احتياطية من قبل؟": "Have a backup from before?",
  " (الثابتة جوه ماما)": " (fixed inside mom's)",
  " (بعد استبعاد <b class=\"num\">": " (after excluding <b class=\"num\">",
  " + ثابتة ": " + Fixed ",
@@ -1711,7 +1714,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
  " اتعدى": " Exceeded",
  " اربط بالكود</button>": " Link with the code</button>",
  " ارجع لشاشة البيت (أنا)</button>": " Back to home (Me)</button>",
- " استعادة</button>": " Restore</button>",
+ " استعادة نسخة احتياطية": " Restore a backup",
+ " استعادة نسخة احتياطية</button>": " Restore a backup</button>",
  " استقبل مصاريف بابا</button>": " Receive dad's spending</button>",
  " افتحي الملف من الجهاز</button>": " Open the file from the device</button>",
  " البيانات محفوظة على الجهاز ده بس. خدي نسخة احتياطية من الإعدادات كل فترة.</div>": " Your data is on this device only. Take a backup from Settings now and then.</div>",
@@ -3094,7 +3098,13 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E3EAE7;color:#153C33}
   function renderWizard(){
     document.body.classList.remove('dad-mode');
     navEl.innerHTML = '';
-    appEl.innerHTML = '<div class="screen wiz">' + wizStepHTML() + '</div>';
+    appEl.innerHTML = '<div class="screen wiz">' + wizStepHTML() +
+      '<div class="card" style="margin-top:14px;background:#F7FCF9;border:1.5px dashed var(--emerald-mid);box-shadow:none">'+
+        '<div class="small" style="font-weight:800">'+T('عندك نسخة احتياطية من قبل؟')+'</div>'+
+        '<div class="tiny muted" style="line-height:1.7;margin-top:2px">'+T('استعادتها بترجّع كل حاجة: الاسم والدخل والأظرف والأولاد والمصاريف. اختاري ملف النسخة (JSON) اللي نزّلتيه قبل كده.')+'</div>'+
+        '<button class="btn ghost block" style="margin-top:10px" data-act="restore">'+icon('up','sm')+T(' استعادة نسخة احتياطية')+'</button>'+
+        '<input type="file" id="restorefile" accept="application/json,.json" class="hide">'+
+      '</div></div>';
     var f = $('.wiz input, .wiz select'); if (f) f.focus({ preventScroll:true });
   }
 
@@ -4902,7 +4912,7 @@ async function rewrapForPin(header, dek, newPin){
         T('<div class="small muted" style="line-height:1.7">البيانات كلها محفوظة على الجهاز ده لوحده. لو مسحتي بيانات المتصفح أو غيرتي الموبايل، مش هتلاقيها — خدي نسخة كل فترة.</div>')+
         '<div class="two" style="margin-top:12px">'+
           '<button class="btn ghost" data-act="backup">'+icon('down','sm')+T(' نسخة احتياطية</button>')+
-          '<button class="btn ghost" data-act="restore">'+icon('up','sm')+T(' استعادة</button>')+
+          '<button class="btn ghost" data-act="restore">'+icon('up','sm')+T(' استعادة نسخة احتياطية</button>')+
         '</div>'+
         '<input type="file" id="restorefile" accept="application/json,.json" class="hide">'+
         '</div>')+
@@ -6463,7 +6473,9 @@ async function rewrapForPin(header, dek, newPin){
         try {
           var data = JSON.parse(fr.result);
           if (!data || !data.setup) throw new Error('bad');
-          S = normalize(data); persist(); go('home'); toast(T('رجعت البيانات'));
+          S = normalize(data);
+          unlocked = { mom:true, dad:true }; wiz.step = 0;
+          persist(); go('home'); render(); toast(T('رجعت البيانات'));
         } catch(e){ toast(T('الملف مش سليم')); }
       };
       fr.readAsText(t.files[0]);
