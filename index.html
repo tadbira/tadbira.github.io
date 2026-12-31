@@ -5305,9 +5305,11 @@ async function rewrapForPin(header, dek, newPin){
   ['pointerdown','keydown','touchstart','focusin'].forEach(function(ev){
     document.addEventListener(ev, function(){ secLastAct = Date.now(); }, true);
   });
-  setInterval(secTick, 15000);
+  setInterval(function(){ if (!document.hidden) secTick(); }, 15000);
   /* التقاط الإشعارات: بيسأل الجسر كل ٥ ثواني وهو مفتوح، مش بس عند الرجوع */
-  setInterval(function(){ try { if (!document.hidden && !sheetOpen) capPoll(); } catch(e){} }, 5000);
+  /* الالتقاط بقى حدث من الأندرويد (__tadbiraCapNow). الفحص الدوري شبكة أمان بس، وكل ٣٠ ثانية */
+  window.__tadbiraCapNow = function(){ try { capPoll(); } catch(e){} };
+  setInterval(function(){ try { if (!document.hidden && !sheetOpen) capPoll(); } catch(e){} }, 30000);
   /* القفل لما التطبيق يخرج من المقدمة: بيتنادى من visibilitychange ومن الـWebView نفسه */
   window.__tadbiraPause = function(){
     if (!codesExist()) return;
@@ -7498,7 +7500,6 @@ async function rewrapForPin(header, dek, newPin){
       if (document.visibilityState !== 'visible'){ peekUntil = 0; applyMask(); }
     });
     setTimeout(capPoll, 900);
-    setInterval(function(){ if (!sheetOpen && document.visibilityState === 'visible') capPoll(); }, 20000);
     if (syncOn()) setTimeout(function(){ syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); }); }, 1200);
     window.addEventListener('online', function(){ if (syncOn()) syncNow({ quiet:true }).then(function(ch){ if (ch && !sheetOpen) render(); }); });
     document.addEventListener('visibilitychange', function(){
