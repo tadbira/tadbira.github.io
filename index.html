@@ -30,7 +30,7 @@
   --sh-1:0 1px 2px rgba(13,23,21,.05);
   --sh-2:0 2px 8px rgba(13,23,21,.06), 0 8px 20px rgba(13,23,21,.05);
   --sh-3:0 8px 28px rgba(13,23,21,.10);
-  --fs-hero:32px; --fs-h1:23px; --fs-h2:17px; --fs-body:15px; --fs-sm:13.5px; --fs-xs:12px;
+  --fs-hero:29px; --fs-h1:21px; --fs-h2:15.5px; --fs-body:14px; --fs-sm:12.5px; --fs-xs:11px;
   --hair:rgba(227,234,230,.75);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -38,7 +38,7 @@ html,body{margin:0;padding:0}
 body{
   background:radial-gradient(1200px 600px at 100% -10%, #ECFDF5 0%, transparent 55%), var(--cream);
   color:var(--ink); font-family:'Alexandria',system-ui,-apple-system,'Segoe UI',sans-serif;
-  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  font-size:14.5px; line-height:1.55; -webkit-font-smoothing:antialiased;
 }
 body.locked{overflow:hidden}
 #app{max-width:480px;margin:0 auto;padding:0 16px 108px;min-height:100vh;position:relative}
@@ -53,22 +53,22 @@ body.locked{overflow:hidden}
   .card{padding:18px 20px}
   .item{padding:13px 0}
   .hero{padding:26px}
-  .hero .big{font-size:46px}
-  .top h1{font-size:26px}
-  .sec h2{font-size:19px}
+  .hero .big{font-size:42.5px}
+  .top h1{font-size:24px}
+  .sec h2{font-size:17.5px}
 }
 h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.2px}
 p{margin:0}
 button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer}
-input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{font-family:inherit;font-size:14.5px;color:var(--ink)}
 .ic{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic.sm{width:18px;height:18px}
 .ic.lg{width:26px;height:26px}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 .muted{color:var(--muted)}
 .faint{color:var(--faint)}
-.small{font-size:14px}
-.tiny{font-size:12.5px}
+.small{font-size:13px}
+.tiny{font-size:11.5px}
 .center{text-align:center}
 .row{display:flex;align-items:center;gap:10px}
 .between{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -77,18 +77,18 @@ input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
 
 /* ---------- header ---------- */
 .top{padding:22px 2px 14px;display:flex;align-items:flex-start;gap:12px}
-.top .hello{font-size:14px;color:var(--muted);font-weight:600}
-.top h1{font-size:23px;margin-top:2px;line-height:1.3}
-.top .sub{font-size:13.5px;color:var(--muted);margin-top:2px}
+.top .hello{font-size:13px;color:var(--muted);font-weight:600}
+.top h1{font-size:21px;margin-top:2px;line-height:1.3}
+.top .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
 .avatar{width:46px;height:46px;border-radius:16px;background:var(--emerald-l);color:var(--emerald-d);
-  display:grid;place-items:center;font-weight:800;font-size:19px;border:1px solid var(--emerald-mid);flex:0 0 auto}
+  display:grid;place-items:center;font-weight:800;font-size:17.5px;border:1px solid var(--emerald-mid);flex:0 0 auto}
 
 /* ---------- المستشار المالي ---------- */
 .advice{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
   border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:10px;border-inline-start-width:4px}
 .advice .aic{flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
-.advice .at{font-weight:800;font-size:14.5px;line-height:1.4}
-.advice .ab{font-size:13px;line-height:1.85;color:var(--muted);margin-top:4px}
+.advice .at{font-weight:800;font-size:13.5px;line-height:1.4}
+.advice .ab{font-size:12px;line-height:1.85;color:var(--muted);margin-top:4px}
 .advice .ab b.num{color:var(--ink);font-weight:800}
 .advice.bad{border-inline-start-color:#B23A2C}
 .advice.bad .aic{background:#FAEBE8;color:#B23A2C}
@@ -108,8 +108,8 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
 .advhero .bic{flex:0 0 auto;width:62px;height:62px;border-radius:20px;display:grid;place-items:center;
   background:radial-gradient(circle at 30% 25%,rgba(230,172,85,.55),rgba(230,172,85,.15));color:#F5D9A2}
 .advhero .bic .ic{width:34px;height:34px}
-.advhero .bt{font-size:17px;font-weight:800;line-height:1.35;color:#fff}
-.advhero .bb{font-size:13px;line-height:1.9;color:rgba(255,255,255,.86);margin-top:4px}
+.advhero .bt{font-size:15.5px;font-weight:800;line-height:1.35;color:#fff}
+.advhero .bb{font-size:12px;line-height:1.9;color:rgba(255,255,255,.86);margin-top:4px}
 .advhero .bb b.num{color:#F5D9A2;font-weight:800}
 .advhero .bgo{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
   background:rgba(255,255,255,.14);color:#fff}
@@ -119,8 +119,8 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
   background:linear-gradient(140deg,#047857 0%,#065F46 60%,#0D1715 100%);color:#fff;
   box-shadow:0 10px 26px rgba(4,120,87,.22)}
 .rateswrap .rh{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.rateswrap .rh h3{margin:0;font-size:17px;font-weight:800;color:#fff}
-.rateswrap .rf{font-size:12px;color:rgba(255,255,255,.75);margin-top:10px;text-align:center}
+.rateswrap .rh h3{margin:0;font-size:15.5px;font-weight:800;color:#fff}
+.rateswrap .rf{font-size:11px;color:rgba(255,255,255,.75);margin-top:10px;text-align:center}
 .rateswrap .rbtn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
 .rateswrap .rbtn .ic{width:18px;height:18px}
 .rateswrap .deco{position:absolute;inset-inline-start:-6px;bottom:-4px;opacity:.5;display:flex;gap:2px;pointer-events:none}
@@ -131,10 +131,10 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
 .rate{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px;text-align:center;backdrop-filter:blur(2px)}
 .rate .ic2{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin:0 auto 6px;background:rgba(255,255,255,.16);color:#F5D9A2}
 .rate.usd .ic2{color:#9FE3C2}
-.rate .rl{font-size:12px;color:rgba(255,255,255,.85);font-weight:700}
-.rate .rv{font-size:19px;font-weight:800;margin-top:2px;color:#fff}
-.rate .rd{font-size:11px;color:rgba(255,255,255,.7)}
-.rate .chg{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px}
+.rate .rl{font-size:11px;color:rgba(255,255,255,.85);font-weight:700}
+.rate .rv{font-size:17.5px;font-weight:800;margin-top:2px;color:#fff}
+.rate .rd{font-size:10px;color:rgba(255,255,255,.7)}
+.rate .chg{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px}
 .rate .chg.up{background:rgba(159,227,194,.18);color:#9FE3C2}
 .rate .chg.down{background:rgba(255,160,140,.18);color:#FFA08C}
 .rate .chg.flat{background:rgba(255,255,255,.16);color:#fff}
@@ -143,10 +143,10 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
 .rate .ic2{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin:0 auto 8px}
 .rate.gold .ic2{background:#FBF1DC;color:#A9791F}
 .rate.usd .ic2{background:#E6F7F0;color:#047857}
-.rate .rl{font-size:12.5px;color:var(--muted);font-weight:700}
-.rate .rv{font-size:20px;font-weight:800;margin-top:4px;letter-spacing:-.4px}
-.rate .rd{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
-.rate .chg{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+.rate .rl{font-size:11.5px;color:var(--muted);font-weight:700}
+.rate .rv{font-size:18.5px;font-weight:800;margin-top:4px;letter-spacing:-.4px}
+.rate .rd{font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.rate .chg{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
 .rate .chg.up{background:#FAEBE8;color:#B23A2C}
 .rate .chg.down{background:#E6F7F0;color:#047857}
 .rate .chg.flat{background:var(--cream-2);color:var(--muted)}
@@ -155,7 +155,7 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
 /* ---------- الدولار والذهب: بطاقة أفقية صغيرة (Minimal Fintech) ---------- */
 .ratescard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:none}
 .ratescard .rc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ratescard .rc-top h3{margin:0;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:0}
+.ratescard .rc-top h3{margin:0;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:0}
 .ratescard .rbtn{width:28px;height:28px;border-radius:9px;background:var(--cream-2);color:var(--emerald);display:grid;place-items:center}
 .ratescard .rbtn .ic{width:15px;height:15px}
 .ratescard .rc-row{display:flex;align-items:center;gap:10px;margin-top:10px}
@@ -165,30 +165,30 @@ body.dad-mode .advice.warn .aic{background:#F7EEDD;color:#8A5F1F}
 .ratescard .rc-ic.gold{background:#FBF1DC;color:#A9791F}
 .ratescard .rc-ic.usd{background:#E6F7F0;color:#047857}
 .ratescard .rc-txt{min-width:0}
-.ratescard .rc-l{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
-.ratescard .rc-v{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.3px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
-.ratescard .rc-v i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted)}
-.ratescard .rc-v.muted2{font-size:12px;font-weight:600;color:var(--muted)}
-.ratescard .rc-chg{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px}
+.ratescard .rc-l{font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap}
+.ratescard .rc-v{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.3px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.ratescard .rc-v i{font-style:normal;font-size:10px;font-weight:700;color:var(--muted)}
+.ratescard .rc-v.muted2{font-size:11px;font-weight:600;color:var(--muted)}
+.ratescard .rc-chg{font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px}
 .ratescard .rc-chg.up{background:#E6F7F0;color:#047857}
 .ratescard .rc-chg.down{background:#FAEBE8;color:#B23A2C}
 .ratescard .rc-div{width:1px;height:30px;background:var(--line);flex:none}
-.ratescard .rc-foot{display:block;width:100%;text-align:start;margin-top:9px;padding:0;background:none;border:0;font:inherit;font-size:10.5px;color:var(--muted);cursor:pointer}
-.ratescard .rc-err{margin-top:5px;font-size:10.5px;color:#B23A2C;line-height:1.5}
+.ratescard .rc-foot{display:block;width:100%;text-align:start;margin-top:9px;padding:0;background:none;border:0;font:inherit;font-size:10px;color:var(--muted);cursor:pointer}
+.ratescard .rc-err{margin-top:5px;font-size:10px;color:#B23A2C;line-height:1.5}
 
 
 /* PIN dots: fixed size so the screen never jumps while typing */
 .lockdots i{display:block;width:11px;height:11px;border-radius:50%;background:#D8D2C4;transition:background .12s ease}
 .lockdots i.on{background:#047857}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.keypad button{height:52px;font-size:20px;font-weight:700}
+.keypad button{height:52px;font-size:18.5px;font-weight:700}
 
 
 /* ---------- أدراج الرئيسية (Minimal Fintech) ---------- */
 .drw{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
 .drw-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:13px 14px;font:inherit;cursor:pointer;text-align:start}
-.drw-t{flex:1;font-size:13.5px;font-weight:800;color:var(--ink)}
-.drw-n{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.drw-t{flex:1;font-size:12.5px;font-weight:800;color:var(--ink)}
+.drw-n{font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap}
 .drw-c{display:grid;place-items:center;color:var(--muted);transition:transform .18s ease}
 .drw-c .ic{width:14px;height:14px}
 .drw.open .drw-c{transform:rotate(180deg)}
@@ -261,8 +261,8 @@ body.dark .empty .em{opacity:.9}
 .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid rgba(237,228,212,.7)}
 .card+.card{margin-top:12px}
 .sec{margin:22px 0 10px;display:flex;align-items:center;justify-content:space-between}
-.sec h2{font-size:17px}
-.sec a,.sec button.link{font-size:13px;color:var(--emerald);font-weight:700;display:flex;align-items:center;gap:4px}
+.sec h2{font-size:15.5px}
+.sec a,.sec button.link{font-size:12px;color:var(--emerald);font-weight:700;display:flex;align-items:center;gap:4px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:20px;color:#fff;
@@ -270,18 +270,18 @@ body.dark .empty .em{opacity:.9}
   box-shadow:0 10px 28px rgba(14,124,90,.28)}
 .hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);top:-90px;left:-60px}
-.hero .lbl{font-size:14px;opacity:.95;font-weight:600}
-.hero .big{font-size:40px;font-weight:800;line-height:1.15;margin:6px 0 2px;letter-spacing:-1px}
-.hero .big span{font-size:17px;font-weight:700;opacity:.9;margin-inline-start:4px}
-.hero .split{display:flex;gap:14px;margin-top:12px;font-size:13px;opacity:.95;flex-wrap:wrap}
+.hero .lbl{font-size:13px;opacity:.95;font-weight:600}
+.hero .big{font-size:37px;font-weight:800;line-height:1.15;margin:6px 0 2px;letter-spacing:-1px}
+.hero .big span{font-size:15.5px;font-weight:700;opacity:.9;margin-inline-start:4px}
+.hero .split{display:flex;gap:14px;margin-top:12px;font-size:12px;opacity:.95;flex-wrap:wrap}
 .hero .split b{font-weight:800}
 .track{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:14px}
 .track>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFD9A8,#FFC078)}
-.hero .foot{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;opacity:.9}
+.hero .foot{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;opacity:.9}
 
 /* ---------- quick add ---------- */
 .addbtn{margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
-  background:linear-gradient(180deg,#EE9A50,#E0863C);color:#fff;font-weight:800;font-size:17px;
+  background:linear-gradient(180deg,#EE9A50,#E0863C);color:#fff;font-weight:800;font-size:15.5px;
   padding:16px;border-radius:18px;box-shadow:0 8px 18px rgba(224,134,60,.32)}
 .addbtn:active{transform:translateY(1px)}
 .addbtn .ic{stroke-width:2.6}
@@ -289,10 +289,10 @@ body.dark .empty .em{opacity:.9}
 /* ---------- stats ---------- */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{background:var(--card);border-radius:18px;padding:14px;border:1px solid rgba(237,228,212,.7);box-shadow:var(--shadow)}
-.stat .k{font-size:13.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
-.stat .v{font-size:21px;font-weight:800;margin-top:4px}
-.stat .v span{font-size:12px;font-weight:700;color:var(--muted);margin-inline-start:3px}
-.stat .h{font-size:12.5px;color:var(--muted);margin-top:3px}
+.stat .k{font-size:12.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+.stat .v{font-size:19.5px;font-weight:800;margin-top:4px}
+.stat .v span{font-size:11px;font-weight:700;color:var(--muted);margin-inline-start:3px}
+.stat .h{font-size:11.5px;color:var(--muted);margin-top:3px}
 .stat.orange .v{color:var(--orange-d)}
 .stat.green .v{color:var(--emerald-d)}
 
@@ -311,10 +311,10 @@ body.dark .empty .em{opacity:.9}
 .eicon.dad{background:#E8EEF9;color:#3D5A8A}
 .eicon.emergency{background:#FBF0DC;color:#A97C24}
 .eicon.savings{background:#E5F4EA;color:#2F7D4F}
-.envrow .nm{font-weight:700;font-size:14.5px}
-.envrow .amt{font-size:13px;color:var(--muted);margin-top:1px}
+.envrow .nm{font-weight:700;font-size:13.5px}
+.envrow .amt{font-size:12px;color:var(--muted);margin-top:1px}
 .envrow .right{text-align:left;flex:0 0 auto}
-.envrow .rest{font-weight:800;font-size:15px}
+.envrow .rest{font-weight:800;font-size:14px}
 .envrow .rest.neg{color:var(--danger)}
 .mini{height:5px;border-radius:99px;background:var(--cream-2);overflow:hidden;margin-top:6px}
 .mini>i{display:block;height:100%;border-radius:99px;background:var(--emerald)}
@@ -324,48 +324,48 @@ body.dark .empty .em{opacity:.9}
 /* ---------- lists ---------- */
 .item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #F4EDE0}
 .item:last-child{border-bottom:0}
-.item .t{font-weight:700;font-size:14.5px}
-.item .d{font-size:13px;color:var(--muted)}
-.item .a{font-weight:800;font-size:15px;text-align:left;white-space:nowrap}
-.item .a small{display:block;font-weight:600;font-size:11px;color:var(--faint)}
-.tag{font-size:11.5px;padding:2px 8px;border-radius:99px;font-weight:700;display:inline-block}
+.item .t{font-weight:700;font-size:13.5px}
+.item .d{font-size:12px;color:var(--muted)}
+.item .a{font-weight:800;font-size:14px;text-align:left;white-space:nowrap}
+.item .a small{display:block;font-weight:600;font-size:10px;color:var(--faint)}
+.tag{font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:700;display:inline-block}
 .tag.exp{background:var(--orange-l);color:var(--orange-ink)}
 .tag.paid{background:var(--emerald-l);color:var(--emerald-d)}
 .tag.net{background:#EFF3F9;color:#3D5A7A}
 
 /* ---------- empty ---------- */
 .empty{text-align:center;padding:26px 14px;color:var(--muted)}
-.empty .em{font-size:34px;margin-bottom:6px}
-.empty p{font-size:13.5px;line-height:1.6}
+.empty .em{font-size:31.5px;margin-bottom:6px}
+.empty p{font-size:12.5px;line-height:1.6}
 
 /* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14px;
   padding:13px 18px;border-radius:15px;background:var(--cream-2);color:var(--ink)}
 .btn.primary{background:var(--emerald);color:#fff;box-shadow:0 6px 16px rgba(14,124,90,.22)}
 .btn.orange{background:var(--orange);color:#fff;box-shadow:0 6px 16px rgba(224,134,60,.25)}
 .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .btn.danger{background:var(--danger-l);color:var(--danger)}
 .btn.block{width:100%}
-.btn.sm{padding:9px 13px;font-size:13.5px;border-radius:12px}
+.btn.sm{padding:9px 13px;font-size:12.5px;border-radius:12px}
 .btn:active{transform:translateY(1px)}
 
 /* ---------- fields ---------- */
 .field{margin-bottom:14px}
-.field>label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px;color:#3B4A42}
-.field .hint{font-size:11.5px;color:var(--faint);margin-top:4px;line-height:1.5}
+.field>label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:#3B4A42}
+.field .hint{font-size:10.5px;color:var(--faint);margin-top:4px;line-height:1.5}
 .input,select.input,textarea.input{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);
   background:#fff;outline:none;transition:border-color .15s}
 .input:focus{border-color:var(--emerald-mid);box-shadow:0 0 0 4px rgba(14,124,90,.08)}
 .input.err{border-color:#E2A79F;background:#FFFAF9}
-.errmsg{color:var(--danger);font-size:12px;margin-top:5px;font-weight:600}
+.errmsg{color:var(--danger);font-size:11px;margin-top:5px;font-weight:600}
 select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236E7C73' stroke-width='2.2' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:left 14px center;padding-left:40px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:9px 13px;border-radius:13px;background:#fff;border:1.5px solid var(--line);font-size:13.5px;font-weight:700;color:#3B4A42}
+.chip{padding:9px 13px;border-radius:13px;background:#fff;border:1.5px solid var(--line);font-size:12.5px;font-weight:700;color:#3B4A42}
 .chip.on{background:var(--emerald-l);border-color:var(--emerald-mid);color:var(--emerald-d)}
 .seg{display:flex;background:var(--cream-2);border-radius:14px;padding:4px;gap:4px}
-.seg button{flex:1;padding:9px;border-radius:11px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.seg button{flex:1;padding:9px;border-radius:11px;font-size:12.5px;font-weight:700;color:var(--muted)}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 
 /* ---------- sheet ---------- */
@@ -377,20 +377,20 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 .sheet.on{transform:translateY(0)}
 .sheet .grab{width:42px;height:5px;border-radius:99px;background:#DED3BE;margin:10px auto 4px;flex:0 0 auto}
 .sheet .sh{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 10px;flex:0 0 auto}
-.sheet .sh h3{font-size:18px}
+.sheet .sh h3{font-size:16.5px}
 .sheet .sb{padding:0 18px 18px;overflow-y:auto;overscroll-behavior:contain}
 .sheet .sf{padding:12px 18px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--cream);flex:0 0 auto}
 .iconbtn{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--cream-2);color:var(--muted)}
 
 /* ---------- amount keypad ---------- */
 .amountbox{text-align:center;padding:10px 0 6px}
-.amountbox .val{font-size:42px;font-weight:800;letter-spacing:-1px;line-height:1.1}
-.amountbox .val span{font-size:16px;color:var(--muted);font-weight:700;margin-inline-start:4px}
-.amountbox .cur{font-size:12.5px;color:var(--faint)}
+.amountbox .val{font-size:38.5px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.amountbox .val span{font-size:14.5px;color:var(--muted);font-weight:700;margin-inline-start:4px}
+.amountbox .cur{font-size:11.5px;color:var(--faint)}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;direction:ltr}
-.keypad button{padding:15px 0;border-radius:15px;background:#fff;font-size:21px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.keypad button{padding:15px 0;border-radius:15px;background:#fff;font-size:19.5px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 .keypad button:active{background:var(--emerald-l)}
-.keypad button.fn{font-size:15px;color:var(--muted);background:var(--cream-2);box-shadow:none}
+.keypad button.fn{font-size:14px;color:var(--muted);background:var(--cream-2);box-shadow:none}
 
 /* ---------- bottom nav ---------- */
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
@@ -464,13 +464,13 @@ body.dad-mode .mini>i,body.dad-mode .barline .tr>i{background:#047857}
 body.dad-mode .sec a,body.dad-mode .sec button.link{color:#047857}
 body.dad-mode .tag.paid{background:#E6F7F0;color:#047857}
 .dadbrand{display:flex;align-items:center;gap:12px;margin:6px 0 2px}
-.dadbrand .nm{font-size:22px;font-weight:800;line-height:1.15;color:#047857}
-.dadbrand .sl{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.dadbrand .nm{font-size:20px;font-weight:800;line-height:1.15;color:#047857}
+.dadbrand .sl{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
 .dadnums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .dadnums .n{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
-.dadnums .n .k{font-size:13px;color:var(--muted);font-weight:700}
-.dadnums .n .v{font-size:23px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
-.dadnums .n .h{font-size:12px;color:var(--muted);margin-top:4px}
+.dadnums .n .k{font-size:12px;color:var(--muted);font-weight:700}
+.dadnums .n .v{font-size:21px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
+.dadnums .n .h{font-size:11px;color:var(--muted);margin-top:4px}
 x;border:0;color:#fff}
 .dadnums .n.hero-n .k,.dadnums .n.hero-n .h{color:rgba(255,255,255,.82)}
 .dadnums .n.hero-n .v{color:#fff}
@@ -480,18 +480,18 @@ x;border:0;color:#fff}
 
 /* ---------- his file ---------- */
 .sendbig{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:#fff;
-  font-weight:800;font-size:16.5px;border-radius:18px;padding:16px;box-shadow:0 10px 22px rgba(224,134,60,.3)}
+  font-weight:800;font-size:15px;border-radius:18px;padding:16px;box-shadow:0 10px 22px rgba(224,134,60,.3)}
 .sendbig .ic{width:22px;height:22px;stroke-width:2.4}
 .filecard{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--emerald-mid);background:#F7FCF9;border-radius:16px;padding:13px}
-.filecard .fn{font-weight:800;font-size:13px;direction:ltr;text-align:right;word-break:break-all}
-.filecard .fs{font-size:11.5px;color:var(--muted);margin-top:2px}
+.filecard .fn{font-weight:800;font-size:12px;direction:ltr;text-align:right;word-break:break-all}
+.filecard .fs{font-size:10.5px;color:var(--muted);margin-top:2px}
 
 /* ---------- mode switch: أنا / بابا ---------- */
 .modesw{position:sticky;top:0;z-index:24;padding:10px 0 8px;margin:0 -2px;
   background:linear-gradient(180deg,var(--cream) 72%,rgba(250,245,234,0))}
 .modesw .in{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:4px;box-shadow:var(--shadow)}
 .modesw button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:12px;
-  font-weight:800;font-size:13.5px;color:var(--muted)}
+  font-weight:800;font-size:12.5px;color:var(--muted)}
 .modesw button.on{background:var(--emerald);color:#fff;box-shadow:0 4px 12px rgba(14,124,90,.22)}
 .modesw .ic{width:17px;height:17px;stroke-width:2.2}
 .modesw .row{display:flex;align-items:stretch;gap:8px}
@@ -509,31 +509,31 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E6F7F0;color:#047857}
 .logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(140deg,#11875F,#065F46);display:grid;place-items:center;
   box-shadow:0 8px 20px rgba(14,124,90,.28);flex:0 0 auto}
 .logo svg{width:30px;height:30px}
-.brand .nm{font-size:24px;font-weight:800;line-height:1.1}
-.brand .sl{font-size:12px;color:var(--muted);font-weight:600}
+.brand .nm{font-size:22px;font-weight:800;line-height:1.1}
+.brand .sl{font-size:11px;color:var(--muted);font-weight:600}
 .steps{display:flex;gap:5px;margin:18px 0 16px}
 .steps i{height:5px;border-radius:99px;background:#E8DCC6;flex:1}
 .steps i.on{background:var(--emerald)}
-.wiz .q{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:4px}
-.wiz .qs{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.6}
+.wiz .q{font-size:18.5px;font-weight:800;line-height:1.4;margin-bottom:4px}
+.wiz .qs{font-size:12px;color:var(--muted);margin-bottom:18px;line-height:1.6}
 .wiz .foot{margin-top:auto;padding:16px 0 26px;display:flex;gap:10px}
 .wiz .foot .btn{flex:1}
 
 /* ---------- kid card ---------- */
 .kidcard{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:18px;border:1px solid rgba(237,228,212,.7);box-shadow:var(--shadow)}
-.kidav{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:18px;flex:0 0 auto}
+.kidav{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:16.5px;flex:0 0 auto}
 
 /* ---------- misc ---------- */
 .barline{display:flex;align-items:center;gap:10px;margin:9px 0}
-.barline .nm{width:120px;font-size:13px;font-weight:700;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barline .nm{width:120px;font-size:12px;font-weight:700;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .barline .tr{flex:1;height:9px;background:var(--cream-2);border-radius:99px;overflow:hidden}
 .barline .tr>i{display:block;height:100%;background:var(--emerald);border-radius:99px}
-.barline .vl{width:78px;text-align:left;font-size:13px;font-weight:800;flex:0 0 auto}
-.note{background:var(--emerald-l);border:1px solid var(--emerald-mid);color:#1B5340;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.7}
+.barline .vl{width:78px;text-align:left;font-size:12px;font-weight:800;flex:0 0 auto}
+.note{background:var(--emerald-l);border:1px solid var(--emerald-mid);color:#1B5340;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.7}
 .note.warn{background:var(--orange-l);border-color:#F3D6B4;color:#8A5520}
 .note.info{background:#EFF3F9;border-color:#D9E3F0;color:#3D5A7A}
 .divider{height:1px;background:var(--line);margin:14px 0}
-.pill{display:inline-flex;align-items:center;gap:5px;background:var(--cream-2);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--cream-2);border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:700;color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .fab{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:16px;z-index:39;
   width:54px;height:54px;border-radius:50%;justify-content:center;
@@ -559,8 +559,8 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E6F7F0;color:#047857}
 #splash .sp{position:relative;width:100%;max-width:430px;padding:0 26px;display:flex;flex-direction:column;align-items:center}
 #splash .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 #splash .brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 6px 16px rgba(14,124,90,.18)}
-#splash .brand .nm{font-size:30px;font-weight:800;color:#047857;letter-spacing:-.5px}
-#splash .slg{font-size:14px;color:#6E7C73;letter-spacing:.5px;margin:2px 0 22px}
+#splash .brand .nm{font-size:27.5px;font-weight:800;color:#047857;letter-spacing:-.5px}
+#splash .slg{font-size:13px;color:#6E7C73;letter-spacing:.5px;margin:2px 0 22px}
 #splash .ph{width:100%;aspect-ratio:760/563;border-radius:24px;overflow:hidden;position:relative;
   background:linear-gradient(140deg,#E8EFE9,#F3E9D9);
   box-shadow:0 18px 40px rgba(31,58,46,.16),0 2px 6px rgba(31,58,46,.08);
@@ -572,18 +572,18 @@ body.dad-mode .modesw .eyebtn.eyeo{background:#E6F7F0;color:#047857}
 #splash .dots i:nth-child(2){animation-delay:.15s}
 #splash .dots i:nth-child(3){animation-delay:.3s}
 @keyframes spb{0%,80%,100%{opacity:.22;transform:scale(.85)}40%{opacity:1;transform:scale(1)}}
-#splash .ft{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:11px;color:#9AA79F;letter-spacing:.3px}
+#splash .ft{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:10px;color:#9AA79F;letter-spacing:.3px}
 @media (prefers-reduced-motion:reduce){#splash .dots i{animation:none;opacity:.6}}
 
 /* ================= المرحلة ٠: طبقة المكونات ================= */
 .card{background:var(--card);border:1px solid var(--hair);border-radius:var(--r-lg);padding:var(--s4);box-shadow:var(--sh-2)}
 .card+.card{margin-top:var(--s3)}
 .item{border-bottom:1px solid var(--hair)}
-.item .t{font-size:14.5px}
+.item .t{font-size:13.5px}
 .item .d{font-size:var(--fs-xs);color:var(--muted)}
 .sec{margin:var(--s5) 0 var(--s2)}
 .sec h2{font-size:var(--fs-h2);letter-spacing:-.2px}
-.tag{border-radius:var(--r-pill);font-size:11.5px;padding:2px 9px}
+.tag{border-radius:var(--r-pill);font-size:10.5px;padding:2px 9px}
 .btn{border-radius:var(--r-sm)}
 .btn.primary{background:var(--emerald);color:#fff;box-shadow:0 4px 14px rgba(14,124,90,.18)}
 body.dark .btn.primary{background:var(--emerald);color:#06140F;box-shadow:none}
@@ -616,7 +616,7 @@ body.dark .tag.gold{color:var(--gold)}
 body.dark .nav{background:rgba(11,21,19,.97)}
 .nav .in{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:0 8px;background:transparent}
 body.dark .nav .in{background:transparent}
-.nav button{position:relative;min-height:54px;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:0;
+.nav button{position:relative;min-height:54px;gap:3px;font-size:10px;font-weight:700;letter-spacing:0;
   border-radius:14px;color:var(--muted);transition:background .16s ease,color .16s ease}
 .nav button .ic{width:21px;height:21px;stroke-width:1.9}
 .nav button.on{color:var(--emerald-d);background:var(--emerald-l)}
@@ -636,13 +636,13 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
 .tb-logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#10B981,#047857);
   display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(14,124,90,.22);flex:0 0 auto}
 .tb-logo svg{width:24px;height:24px}
-.tb-name{font-size:19px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+.tb-name{font-size:17.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
 .tb-bell{position:relative;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;
   background:var(--card);border:1px solid var(--hair);color:var(--ink);box-shadow:var(--sh-1);flex:0 0 auto}
 .tb-bell:active{transform:scale(.96)}
 .tb-bell .ic{width:21px;height:21px}
 .tb-badge{position:absolute;top:-5px;left:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;
-  background:var(--danger);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  background:var(--danger);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;
   font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 body.dark .tb-logo{background:linear-gradient(145deg,#34D399,#10B981);box-shadow:none}
 body.dark .tb-bell{background:var(--card);border-color:var(--line);color:var(--ink)}
@@ -653,23 +653,53 @@ body.dark .tb-badge{color:#1A0A0A}
 .acc{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--hair);
   border-radius:var(--r-lg);padding:14px;box-shadow:var(--sh-2);margin-top:6px}
 .acc-av{width:52px;height:52px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-  font-weight:800;font-size:20px;color:#fff;background:linear-gradient(145deg,#10B981,#047857)}
+  font-weight:800;font-size:18.5px;color:#fff;background:linear-gradient(145deg,#10B981,#047857)}
 body.dark .acc-av{background:linear-gradient(145deg,#34D399,#10B981);color:#06140F}
 .acc-txt{flex:1;min-width:0}
-.acc-nm{font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acc-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
-.acc-role{font-size:11px;font-weight:700;color:var(--emerald-d);background:var(--emerald-l);
+.acc-nm{font-weight:800;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.acc-role{font-size:10px;font-weight:700;color:var(--emerald-d);background:var(--emerald-l);
   padding:3px 9px;border-radius:99px;flex:0 0 auto}
 .drw{margin-top:10px;border-radius:var(--r-md);overflow:hidden}
 .drw-h{width:100%;display:flex;align-items:center;gap:10px;padding:14px 12px;text-align:right;background:transparent}
 .drw-h .drw-ic{width:34px;height:34px;border-radius:11px;background:var(--emerald-l);color:var(--emerald-d);
   display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
-.drw-h .drw-t{font-weight:700;font-size:14.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.drw-h .drw-n{font-size:12px;color:var(--muted);flex:0 0 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drw-h .drw-t{font-weight:700;font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drw-h .drw-n{font-size:11px;color:var(--muted);flex:0 0 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .drw-h .drw-c{color:var(--faint);flex:0 0 auto;transform:rotate(0)}
 .drw.open .drw-h .drw-c{transform:rotate(90deg)}
 .drw-b{padding:0 12px 12px}
+
+/* ---------- عروض ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r-pill);padding:7px 13px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.offgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.offrow{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.offrow::-webkit-scrollbar{display:none}
+.offcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-1)}
+.offcard.wide{flex:0 0 150px}
+.offthumb{height:120px;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px}
+.offbody{padding:9px 10px 10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.offnm{font-size:11.5px;line-height:1.45;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.offpr{font-size:14.5px;font-weight:800;color:var(--emerald-d)}
+.offst{align-self:flex-start;font-size:10px;font-weight:700;color:var(--muted);background:var(--cream);border:1px solid var(--line);border-radius:var(--r-pill);padding:2px 8px}
+body.dark .offthumb{background:#fff}
+body.dark .offpr{color:#34D399}
+
+@media(min-width:900px){.offgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.offcard.wide{flex:0 0 auto}}
+
+
+/* ---------- شاشة موافقة قراءة الرسايل ---------- */
+.smsask{position:fixed;inset:0;z-index:9998;background:rgba(13,23,21,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.smsbox{background:var(--card);color:var(--ink);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:var(--sh-3);animation:smsup .22s ease-out}
+@keyframes smsup{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.smsic{width:46px;height:46px;border-radius:15px;background:var(--emerald-l);color:var(--emerald-d);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.smsbox h2{font-size:17.5px;font-weight:800;margin:0 0 10px}
+.smslist{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.85;color:var(--ink)}
+.smslist li{margin-bottom:7px}
 </style>
 </head>
 <body>
@@ -2770,6 +2800,72 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
   }
 
   /* market catalogue: only names, no prices — prices are always the user's own entries */
+  /* ===== العروض: منتجات حقيقية من متاجر مصر (بيانات مقروءة يوم ١ يناير ٢٠٢٧) ===== */
+  var AFF_TAG = ''; /* كود الأفلييت — مكان واحد بس */
+  var OFFERS = [{"name":"Kenwood خلاط كينوود مع مطحنة وكبة 2 لتر بقدرة 500 واط – أبيض BLP16.360WH","price":2089,"store":"جوميا","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/11/4442531/1.jpg?1381","cat":"kitchen","link":"https://www.jumia.com.eg/ar/kenwood-2-speed-blender-with-grinder-mill-chopper-2l-500w-white-blp16.360wh-white-135244411.html"},{"name":"كينوود خلاط زجاجي وأداة تحضير السموذي مع مطحنة، وقطاعة، وخاصية تكسير الثلج 2 L 1000 W BLM45.720SS فضيّ / صافي / أسود","price":3329,"store":"نون","img":"https://f.nooncdn.com/p/pzsku/Z06A70050039524A95B38Z/45/_/1778748521/efe6a380-3960-4fda-bfdf-76dd086fa18c.jpg?width=800","cat":"kitchen","link":"https://www.noon.com/egypt-ar/glass-jar-blender-with-grinder-and-chopper-mills-2-l-1000-w-blm45-720ss-silver-clear-black/N41645928A/p/?nav_ctx=eyJucCI6dHJ1ZX0.ADkFlAysrFN_JbJfOYcOrw&o=cbd4c392bdd0fe7c"},{"name":"Kenwood خلاط كينوود مع وعاء ومطحنة – 1000 واط – سعة 2 لتر – أسود ومعدني – موديل BLM45.240SS","price":3099,"store":"جوميا","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/63/1093331/1.jpg?5983","cat":"kitchen","link":"https://www.jumia.com.eg/ar/kenwood-blender-with-jar-and-grinder-1000w-2l-capacity-black-and-metallic-model-blm45.240ss-133390136.html"},{"name":"كينوود خلاط كينوود لصنع السموذي BLP16.360 500 واط 1.5 لتر وعاء عصير 2 لتر مع مطحنة طحن، مطحنة تقطيع، سرعتين + وظيفة النبض، وظيفة س","price":2240,"store":"نون","img":"https://f.nooncdn.com/p/pzsku/ZD7FA8C81CBECEF42BB96Z/45/_/1778748302/547dd1e9-f9ab-40da-8e57-1bc3a8b0210a.jpg?width=800","cat":"kitchen","link":"https://www.noon.com/egypt-ar/kenwood-blp16-360bk-blender-500w-2l-blender-jar-grinder-mill-chopper-mill-2-speeds-with-pulse-function-ice-crush-function-blp16-360bk-500-w-blp16-360bk-black/N70087583V/p/?o=c37427d6dd93153f"},{"name":"Sokany SK-3389 Vacuum Cleaner 1000 W Stainless","price":2063,"store":"جوميا","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/80/6894431/1.jpg?0110","cat":"home","link":"https://www.jumia.com.eg/ar/sokany-sk-3389-vacuum-cleaner-1000-w-stainless-134498608.html"},{"name":"كارشر مكنسة كهربائية جافة لتنظيف سهل مع حاوية غبار كبيرة جدًا وتوفر قوة شفط قابلة للتعديل بشكل متغير","price":10500,"store":"نون","img":"https://f.nooncdn.com/p/pzsku/Z416F5A32A972907C6481Z/45/_/1787123233/9175234f-b543-4ddc-a936-a24b3c0c26a0.jpg?width=800","cat":"home","link":"https://www.noon.com/egypt-ar/dvac-2200-drum-vacuum-cleaner-with-blower-function-2200w-powerful-suction-22l-bagless-dust-container-10m-operating-radius-for-carpets-hard-floors-home-cleaning-black-yellow-2-years-warranty-22-l-2200-w-1-723-972-0-1-723-975-0-black/N70083406V/p/?o=da0de283e4ee354e&pcl=%3Fpl%3DgAAAAABrN_HO3VdtCVMwHN8GlAq41wUZQMxp7EVDlitf_nnq9NPIi6QfiKRPkO2gwqX99PykIPiQmRWKNRvMu_1La8XtzMdUfU-qlF9T8r8w67ZXTI4qZEoSbNRzNfpBsAjoZsf8V-aqESOGgr9mxv468kjEuKt0AMu9xaesKq6LgMNLUrT2yR9KDZGCXomEN_F6Atc16E3INZefgTJ1zQ0iBMhjar3-KyyHimsWbR_9Rf95dTDUFUOJ9xthBRlrPGQWjwzj0IWn8-wSjq2wal5UJoj3H0LLC72uYmGR0HV98EEIwlsVHQLia3EGrzU5RLBobWpPmvLkF8eQtAk5GmG4lOv2xHuWeWa1NqNpOQjpoCSS1ixLpDLffMldjN3XIwVCZeSQx1i264SaiyxDKmT5Nc_gUgpANscGR3LrYFuuFDDTb18bCoFKuZ838jii8jUzojS1_GFtgRuRrgKsgp07r9Tof7p8gEpy2gwNg5nk3N7zN4THQFic0MEBFJNICy97dODKFnVFdq8kPp57u7ZEKhi1XNn27Q02Fm2AzN6IPPP4IiqgmAqOiQvNcuOyG4TBLggkJLlrHVrEonJOI0w6ZeaJoG7uWiMEz6ROeTtmVSRpXG7jLbhQJfvj4ZgGFwE7w6NGf4lFHwabqfTthD0i2eCf_dTT7h3c4aQ-5ma6W5ms7hMUh-lHRXYatJqk3csentOBBONgVSBLLOvr9PDitQQEv4P9ScyGOgo7rPfEN9Yw7F9O-Gf1ZBdAWHE53rLINlOEIAgSDCrc84H65ZgucGTq0TTJuZn4TftuUdFzzPeCtrvftnkcmiE9C85gVBTS9rnFjKRklaVeB-6nBfo9XBqlWr0SH4GQKPioiDNIaBbfr_jdHZvz9Zmq_KkdfGg0BeCZieoAUrTUmNazyBNKzNV7L0ecPOwdn1YoPhng5311KIgNuehxl9Sh9Yge2NWZwB950zzyb5QAvZr17Qxpg65fey18TQmwtzw6YiSOz_M648rJPbxpdQ3HsC0dqP0CVV1j7L_97c8vI9-sv-y7GJFg5g2SJg%3D%3D%26ix%3D0"},{"name":"Car Vacuum Cleaner (6132)","price":1129,"store":"جوميا","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/78/0192531/1.jpg?8575","cat":"home","link":"https://www.jumia.com.eg/ar/generic-car-vacuum-cleaner-6132-135291087.html"},{"name":"كارشر مكنسة كهربائية جافة DVAC 1800 – شفط قوي 1800 واط، خزان غبار كبير 20 لتر، شفط قابل للتعديل ووظيفة نفخ، كابل طويل وفوهات متعدد","price":7500,"store":"نون","img":"https://f.nooncdn.com/p/pzsku/ZC865FD5D84A35B17EB22Z/45/_/1779094858/adfb560e-53fd-4c37-9618-9e7a1daf0b95.jpg?width=800","cat":"home","link":"https://www.noon.com/egypt-ar/dvac-1800-dry-vacuum-cleaner-1800w-powerful-suction-20-l-large-dust-tank-adjustable-suction-blower-function-long-cable-multifunction-nozzles-20-l-1800-w-1-723-974-0-black/N70297747V/p/?o=d81fe5c53f26e7ef&pcl=%3Fpl%3DgAAAAABrN_HO3zJnvFGEqtWYLR1QE3oI21Uda_fMCyVnx7pHiTrMkEptewLhj-VO5_w4BiMnBUZkPz1C8SDmGRGLVR4FJX0e6yCoHXMwDmMmcFKvjzDBCa8h9k_7abzfBixi23J0y0ftpmqcElaUovMD78z8OB6qF10dKWYfVqWSZ0ms8PUuK_P24FjKlD8JcNfxc8Ql9tEozO6jcQppgMaFoV-WiMfaISiSZeUlXPHi8tGpYQ-Vq5jNDbsyCCrW7QjLY66OTvuEBZ_8e6IagA7wCrk5AFU1UUrxZbXYAmZuN9MT0bfzglriip06qOHRcJ1drm8U_RwgvB5_SfC4zLaG0J8pvXNU_twWljPfsLk0ckRo0TURLwkE4bUMiEKND0qVXSnbLfwYwXK1pRfKakb8qpZrehvocOvZhsBO7pVRd-wU-V7p1aeeDf-4fEHNtraowklBhsyTw1TAuJGz0QzW3Nt2WI7KILVwpq_cVxIDIknCJCwMYmVZzmea4fUcZxmwei60DXTpe5m6WJaKAC7oUxnibis3l0o_BO0ZNkvPQYKUSIqKx56qQEvYziuFNa5Crv2r-oKpug4gyuUUO4nY2ISP67rHb_UynZxzXtuBlNQrNYQ-htbTc9yIy4WlEzs3Arg63K5HQ4JRnjfgJ4VZ0IzdyRAH1B5wPgzbKU5k8uCucpopNyg6uALlcQ-DvZWc-pB4b186_PJSgs1J_vxB-HrDrKtaocheiFJHaNiIwHBm_fwVfQiBEsIrZfeXtwYzaQsBzqftT4nn6PRmnzHGvETFq3kYih5--eACE7uifCZg-p_mv2fGy6YCQJqJEg_Bo045SAhEvdRznaXWo-2H6WKXN-3pLalPIUfyr_sn6MxFcasNYE-xE7UMgpQhuENhqm1cFPndeMGTBdwAJHZGfOTSshGAY5IVFpAwi3x8sVzoXdvNbPjGI40n074W7C2PBMfd_Wl9QiMxCtGGVIffwUGCYLlKEcdLX4yLKjwty9A7Vozl9VnjNuj8LYeLh1QIRHOUkogK8xipBE-ho9ORHaIcz1THug%3D%3D%26ix%3D1"},{"name":"mintra حقيبة ظهر مدرسية بوليستر ضد الماء للجنسين من مينترا - بنفسجي","price":399,"store":"جوميا","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/78/410292/1.jpg?2947","cat":"school","link":"https://www.jumia.com.eg/ar/mintra-polyester-school-backpack-for-unisex-purple-29201487.html"},{"name":"حقيبة ظهر للابتوب – حقيبة سوداء مقاومة للماء بسعة كبيرة وأقسام متعددة، حقيبة سفر وعمل للرجال والنساء، مناسبة للعمل والدراسة والاست","price":799,"store":"نون","img":"https://f.nooncdn.com/s/app/com/noon/images/media-placeholder.svg","cat":"school","link":"https://www.noon.com/egypt-ar/laptop-backpack-black-waterproof-large-capacity-backpack-with-multiple-compartments-business-travel-backpack-for-men-and-women-work-study-and-daily-use/ZC154143C8990016B0227Z/p/?o=e9f763565a3d97ad&pcl=%3Fpl%3DgAAAAABrN_HcQbQYqCK-BYEV702qJeWM2xL1FFEkiL_lhtTtypEfILIai4yXOc3Ub2xHpyBU3TRpkVS4ozB0_kzETG2FqSu3iXZjpuwcNhe631SzUDu3JHlLS1lJ33D3TEhqrhmZbacIFNjeJKS0IOYXcJR36_frfh-5w7phaMo1recVATaJl4jABULk6GvswI9soZNijBfsqMK4cc3ZW_Zh6eBD6bBRRGaRE11s6M1CC4m0sCUQ9yG6IZNGKpNEgaqkHw_xtiLM31Mnu9im6hmrUUpvfcf7RZkAXML101wgeFOQOdqDbA4gHS2ZwqiKhOx80Vgb8cxnU2IlZ1e573Burm6SnKRnhiWit6weTM3VTAD0hiuc8OIZ9Q72QciUexvaSuZBDwX2GnxoUUpJoASt_HDFSYl8--3XuzNLnLYMRkyypw5x_5RpNz6fltraodJHQG58ud9KB5QtMYbZP376ThKML_8uFyygeRHi3fkspzXcLY3Dc9YtO-In_U8Ad5h6NeIHv7byYaUO5vs-9QPpJC0ZJIkvzJaSGLd2lx7vAvA2qI4FbjC5kUhvgocyAPJOJIJJZVZwHlJilgT5Nh0dYX8CD4SU01pOTUrOTQtbW5lgAVQphTl8u-ET6gCepS2OKN7tbKkr5fb1dld9Ak4HuKxOX6lXBCOLXg-HI2x7RBVboonVsM4ZkqdSz-DMvb2v6aSA_3YQa2ueJ6z5CxbI3xGTef29eIPCI4UOaKVOubFMqC-I0n_X4rVsirw9MvNxMKqKHGlahVtC1vcXfBPLACb4goKlnoruP7KTtwyFc5HfopvPj9Ozo_XVJ5zCMQVFS24I2yBppJ8y70xlwAEYzkAnh8SeST4EyUTv2NFIBFLQkCaR9_7ahbYWdoo5a94RCYw9YcaXcPxxc234RQpRZ1s5ZrmhebUQ--RHQczjdkMh---pBFMU5_Y9_jXOUknE2ot_B5SdsrTNMJUa_s_NVJt0RTdPP5rkbhNMHl3DYEjdt3vlwHPmhm9hwM6n-eLZm70ItcYg%26ix%3D0"},{"name":"mintra حقيبة ظهر مدرسية عالية الجودة من بوليستر للجنسين - فوشيا - 1 قطعة","price":386,"store":"جوميا","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/03/472412/1.jpg?7230","cat":"school","link":"https://www.jumia.com.eg/ar/mintra-high-quality-polyester-school-backpack-unisex-20l-fuchsia-21427430.html"},{"name":"انرجي كيس شنطة ظهر من انيرجي كيس، شنطة ظهر أنيقة للاب توب للرجال والنساء، شنطة مدرسية متعددة الوظائف للسفر، شنطة لاب توب كبيرة لون","price":328,"store":"نون","img":"https://f.nooncdn.com/s/app/com/noon/images/media-placeholder.svg","cat":"school","link":"https://www.noon.com/egypt-ar/energy-case-bag-stylish-laptop-backpack-for-men-or-women-bag-boys-school-bag-multifunction-travel-backpacks-laptop-bag-large-black/ZF5B11BD5DC0736306B15Z/p/?nav_ctx=eyJucCI6dHJ1ZX0.QPCQhVT0Otolm6cI9NmQWQ&o=zf5b11bd5dc0736306b15z-1"},{"name":"Aldoha أرز مصري من الضحى -5 كجم (عبوة من 1 قطعة) - التغليف قد يختلف","price":330,"store":"جوميا","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/61/6954431/1.jpg?3479","cat":"grocery","link":"https://www.jumia.com.eg/ar/aldoha-egyptian-rice-5-kg-pack-of-1-packing-may-vary-134459616.html"},{"name":"مهارين ارز بسمتي هندي ذهبي - طويل الحبه ، 5 كجم","price":899,"store":"نون","img":"https://f.nooncdn.com/p/pzsku/Z6ACED5EB452B223DD9EBZ/45/_/1779153485/3b27fb67-4061-4822-bbee-93012b20b58f.jpg?width=800","cat":"grocery","link":"https://www.noon.com/egypt-ar/mahareen-golden-sella-basmati-rice-xxxl-5kg/Z6ACED5EB452B223DD9EBZ/p/?o=ab536ec8edcc625f&pcl=%3Fpl%3DgAAAAABrN_Hn9bs41uqYtiYQdEYYV8e8SrKlLQxeHDFwoNWVKdZh5GOk_cb17XuLfzooImRThdIUTTkdhCTQVLeJ7ZB9tPyPdAtu8Osv3ILl94nxFu6OqJ5wTqGcxMH2uKmAcC_AdQNEiRVL1WcaxA-vOjM-MNkpZmPRHLX_CrJFPAPvE6orzUSVYx89cKkpYM6gukdDHVrcOyCFLHWOSuFaa_KiphXe9LmYn4hZ68fYnT5QGi1oq2hMWDMbZcaP_msd0BFJ6RAmqNxXU5hdVilqjpTJLUpMxWuNjk9hYf8MeRa7QAsUXYAKAv4onPKfNvLdv1K0EjdA7dz1V_8Poto2nOODeChneGG0rf1solk0qR5CrXr7ZWG4XZDHocCK8aBHqT41S8fMs1X6ovJxUHsE1f5VrbIgSOfdeIhtXT6omUtP-iBMUJMsc1Fy-5A_qabvs2mHkUPktsc72ZaVCipTGpgQOB6LaSC-mhNG_K0cQn7YP4q-yDbX06KyolUB_DyBB2dhy9FrJnGilw6QN5q3VTG3UgcEmAGzbzcdIw2ft447B7hhYPZF1ZvQu-sjPMHBRLpJ75ACEwYd9m2hn5cm6dp4T3gl5gg3FlbPGHDS0BsuESVzgLYKAnVCZO41_C7XCl6Lijvx8TFjUz5VJjMyaIBruZt1X58Zlsa4MNKobD7eGKxwSvECg4s2B__MoJ7WQ3QZX04iLwOzYywgqC9sElCGfiIChrqRaMo6G7EJtqXwEp-GY7CAwpVHH2TvkOeoH3O2GOSiM10GNRebp9pviI3miYbBeZ4xVytCTJkqbFpyJq7P1KMEU-5rPk2aFWKmNN5rGSqEdqn2jz9HPxChZB7atfsmFWJTt8wf5qCA6d64wJahvzk8F5BLW1GAn1yvBY3Q7_TY0ckgCyP8YefbDaesFImAdigjGCSBioyy0JQp-QV9Y1gbKq5kz0igZq-hCAN9zg40IFIbZV372p5uHHiOQICqANRgLMGcYCIUdgcu0KRoHSMW5qroca3ONf6QMFeqP25C1csY1qd9czCFSRQSmfH6RO_TkZeriUY5063224vOPE8%3D%26ix%3D0"},{"name":"Crystal زيت عباد الشمس كريستال - 5 لتر (التغليف قد يختلف(","price":896,"store":"جوميا","img":"https://eg.jumia.is/unsafe/fit-in/520x520/filters:fill(white)/product/80/6954431/1.jpg?9909","cat":"grocery","link":"https://www.jumia.com.eg/ar/crystal-sunflower-oil-5l-packing-may-vary-134459608.html"}];
+  /* ===== موافقة قراءة رسايل البنوك (SMS) — تظهر مرة واحدة قبل أي صلاحية ===== */
+  var smsAsk = false;
+  function smsConsent(){ return (S && S.meta && S.meta.smsConsent) || 'none'; }
+  function setSmsConsent(v){ try { S.meta = S.meta || {}; S.meta.smsConsent = v; save(); } catch(e){} }
+  try { if (/[?&]smsask=1/.test(location.search)) smsAsk = true; } catch(e){}
+  function smsConsentScreen(){
+    return '<div class="smsask"><div class="smsbox">'+
+      '<div class="smsic">'+icon('bell')+'</div>'+
+      T('<h2>معاملاتك تُسجَّل تلقائيًا</h2>')+
+      '<ul class="smslist">'+
+        T('<li>تدبيرة تقرأ رسائل البنوك والمحافظ النصية (SMS) اللي على تليفونك، وتسجل المعاملة لوحدها، حتى والتطبيق مقفول.</li>')+
+        T('<li>رسايل الأكواد (OTP) والرسايل الترويجية بتتجاهل، فمش بتتضاف لحسابك.</li>')+
+        T('<li>كل حاجة بتتقرا وبتتسجل على تليفونك بس، مفيش أي رسالة بتطلع من الجهاز ولا بتترفع على سيرفر.</li>')+
+        T('<li>مش بنبيع رسايلك ولا بنستخدمها في إعلانات.</li>')+
+      '</ul>'+
+      T('<div class="tiny muted" style="line-height:1.8">القراءة من أرقام وأسماء البنوك والمحافظ بس. أي رسالة من رقم شخصي متتقراش ومتتسجلش.</div>')+
+      '<button class="btn primary block" style="margin-top:14px" data-act="smsyes">'+T('أوافق، ابدأ التتبع')+'</button>'+
+      '<button class="btn ghost block" style="margin-top:8px" data-act="smsno">'+T('ليس الآن')+'</button>'+
+    '</div></div>';
+  }
+  function askSms(){
+    if (smsConsent() === 'yes'){ requestSmsNative(); return; }
+    smsAsk = true; render();
+  }
+  function requestSmsNative(){
+    try {
+      if (window.TadbiraNative && window.TadbiraNative.requestSmsAccess){ window.TadbiraNative.requestSmsAccess(); toast(T('وافق على الصلاحية من النافذة اللي هتظهر')); }
+      else toast(T('قراءة الرسايل متاحة في نسخة الأندرويد بس'));
+    } catch(e){}
+  }
+  function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
+  function offerUrl(o){ var u=String(o.link||''); if(!u) return ''; if(AFF_TAG){ u += (u.indexOf('?')>=0?'&':'?')+'tag='+encodeURIComponent(AFF_TAG); } return u; }
+  var offCat = 'all';
+  var OFF_CATS = [['all','الكل'],['kitchen','أجهزة المطبخ'],['home','مستلزمات البيت'],['school','أدوات مدرسية'],['grocery','عروض بقالة']];
+  function offCard(o, wide){
+    var img = o.img ? '<img src="'+esc(o.img)+'" alt="" loading="lazy" style="max-width:100%;max-height:100%;object-fit:contain">' :
+      '<span style="color:var(--emerald);opacity:.4">'+icon('store','sm')+'</span>';
+    return '<div class="offcard'+(wide?' wide':'')+'">'+
+      '<div class="offthumb">'+img+'</div>'+
+      '<div class="offbody">'+
+        '<div class="offnm">'+esc(o.name)+'</div>'+
+        '<div class="offpr num">'+fmt(o.price)+T(' ج.م</div>')+
+        '<span class="offst">'+esc(o.store)+'</span>'+
+        '<a class="btn primary sm block" style="margin-top:auto;text-decoration:none;text-align:center" href="'+esc(offerUrl(o))+'" target="_blank" rel="noopener">'+T('شوف العرض</a>')+
+      '</div></div>';
+  }
+  function offersStrip(){
+    if (!OFFERS.length) return '';
+    return T('<div class="sec"><h2 style="font-size:14px">عروض</h2><button class="link" data-act="go" data-val="offers">شوف الكل</button></div>')+
+      '<div class="offgrid">'+OFFERS.slice(0,4).map(function(o){ return offCard(o, false); }).join('')+'</div>'+
+      T('<div class="tiny faint" style="margin:6px 2px 0">أسعار من صفحات المتاجر يوم ١ يناير ٢٠٢٧ — بتتغير، والسعر النهائي عند المتجر.</div>');
+  }
+  function screenOffers(){
+    var list = OFFERS.filter(function(o){ return offCat==='all' || o.cat===offCat; });
+    return T('<div class="top"><button class="iconbtn" data-act="go" data-val="market" style="margin-top:6px">')+icon('back')+T('</button><div class="grow"><h1>عروض</h1><div class="sub">منتجات حقيقية من متاجر مصر</div></div></div>')+
+      '<div class="chips">'+OFF_CATS.map(function(c){
+        return '<button class="chip '+(offCat===c[0]?'on':'')+'" data-act="offcat" data-val="'+c[0]+'">'+T(c[1])+'</button>';
+      }).join('')+'</div>'+
+      (list.length ? '<div class="offgrid">'+list.map(function(o){ return offCard(o,false); }).join('')+'</div>'
+                   : T('<div class="card"><div class="empty"><p>مفيش عروض في القسم ده لسه.</p></div></div>'))+
+      T('<div class="note info" style="margin-top:14px">الأسعار دي مقروءة من صفحات المنتجات يوم <b>١ يناير ٢٠٢٧</b>، وبتتغير في أي وقت — السعر النهائي هو اللي على صفحة المتجر. التطبيق مش بيبيع ومش بياخد منك فلوس.</div>');
+  }
+
   var CATALOG = [
     { cat:T('خضروات'), items:[T('طماطم'),T('بطاطس'),T('بصل'),T('خيار'),T('فلفل'),T('كوسة'),T('باذنجان'),T('جزر'),T('ثوم'),T('ليمون')] },
     { cat:T('فاكهة'), items:[T('موز'),T('تفاح'),T('برتقال'),T('جوافة'),T('مانجو'),T('عنب'),T('فراولة')] },
@@ -3329,13 +3425,14 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
       case 'lessons':   html = screenLessons(); break;
       case 'lesson':    html = screenLessonForm(route.params.id); break;
       case 'market':    html = screenMarket(); break;
+      case 'offers':    html = screenOffers(); break;
       case 'reports':   html = screenReports(); break;
       case 'settings':  html = screenSettings(); break;
       default:          html = screenHome();
     }
     document.body.classList.toggle('dad-mode', mode() === 'dad');
     document.body.classList.toggle('dark', darkOn);
-    appEl.innerHTML = '<div class="screen">'+modeBar()+html+'</div>';
+    appEl.innerHTML = '<div class="screen">'+modeBar()+html+'</div>' + (smsAsk ? smsConsentScreen() : '');
     renderNav();
     translateDom(appEl);
     translateDom(navEl);
@@ -3453,7 +3550,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
       el.style.cssText = 'position:fixed;right:16px;left:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:90;display:flex;justify-content:center;pointer-events:none';
       document.body.appendChild(el);
     }
-    el.innerHTML = '<div style="background:#0D1715;color:#fff;padding:11px 16px;border-radius:14px;font-size:13.5px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:440px;text-align:center">'+esc(msg)+'</div>';
+    el.innerHTML = '<div style="background:#0D1715;color:#fff;padding:11px 16px;border-radius:14px;font-size:12.5px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:440px;text-align:center">'+esc(msg)+'</div>';
     clearTimeout(toastT);
     toastT = setTimeout(function(){ el.innerHTML=''; }, 2600);
   }
@@ -3481,7 +3578,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
         '<input type="file" id="restorefile" accept="application/json,.json" class="hide">'+
         '<details style="margin-top:10px">'+
           '<summary class="small" style="cursor:pointer;font-weight:700">'+T('منتقي الملفات مش بيفتح؟ الصق محتوى النسخة')+'</summary>'+
-          '<textarea class="input" id="restore-paste" rows="4" placeholder="الصق النص هنا" style="margin-top:8px;font-size:12px;direction:ltr;text-align:left"></textarea>'+
+          '<textarea class="input" id="restore-paste" rows="4" placeholder="الصق النص هنا" style="margin-top:8px;font-size:11px;direction:ltr;text-align:left"></textarea>'+
           '<button class="btn primary block" style="margin-top:8px" data-act="restorepaste">'+icon('up','sm')+T(' استعادة من النص</button>')+
         '</details>'+
       '</div></div>';
@@ -3491,7 +3588,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
   function wizStepHTML(){
     var s = wiz.step, body = '';
     var restoreLink = '<div style="display:flex;justify-content:flex-start;margin:2px 0 10px">'+
-      '<button class="btn ghost" style="padding:7px 12px;font-size:13px;border-radius:12px" data-act="restore">'+
+      '<button class="btn ghost" style="padding:7px 12px;font-size:12px;border-radius:12px" data-act="restore">'+
         icon('up','sm')+T(' عندك نسخة احتياطية؟ استعادتها')+'</button></div>';
     var titles = [
       { q:T('أهلاً بيكي في تدبيرة'), s:T('برنامج بيتك وميزانيتك في مكان واحد. خلينا نعرف بعض الأول.') },
@@ -3737,13 +3834,13 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
         var spendPct = pct(spent, b);
         var pace = spendPct - elapsedPct;
         return '<div class="card" style="margin-top:12px">'+
-          '<div class="between"><div style="font-weight:800;font-size:14px">'+T('الشهر في صورة')+'</div>'+
+          '<div class="between"><div style="font-weight:800;font-size:13px">'+T('الشهر في صورة')+'</div>'+
             '<span class="tiny muted">'+T('آخر ١٤ يوم')+'</span></div>'+
           '<div class="row" style="gap:14px;margin-top:12px;align-items:center">'+
             '<div style="position:relative;flex:0 0 auto">'+donutSVG(top, 124, 14)+
               '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">'+
                 '<div class="tiny muted">'+T('اتصرف')+'</div>'+
-                '<div class="num" style="font-weight:800;font-size:15px">'+fmt(spent)+'</div></div>'+
+                '<div class="num" style="font-weight:800;font-size:14px">'+fmt(spent)+'</div></div>'+
             '</div>'+
             '<div class="grow" style="min-width:0">'+
               top.map(function(p, idx){
@@ -3798,23 +3895,23 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
           var bg = a.c==='bad' ? 'var(--danger-l)' : (a.c==='warn' ? 'var(--orange-l)' : 'var(--emerald-l)');
           var col = a.c==='bad' ? 'var(--danger)' : (a.c==='warn' ? '#8A5520' : '#205C46');
           return '<div style="background:'+bg+';color:'+col+';border-radius:12px;padding:9px 11px;margin-top:8px">'+
-            '<b style="font-size:13px">'+esc(a.t)+'</b><div class="tiny" style="opacity:.9;margin-top:2px">'+esc(a.d)+'</div></div>';
+            '<b style="font-size:12px">'+esc(a.t)+'</b><div class="tiny" style="opacity:.9;margin-top:2px">'+esc(a.d)+'</div></div>';
         }).join('')+'</div>') : '')+
 
       drawer('recent',T('مصاريف الشهر'), allMonth.length ? allMonth.length+T(' مصروف · ')+EG(spent) : T('مفيش'),
         T('<div class="card panel-mint" style="margin-top:10px">'+
           '<div class="rcard"><div><div class="small muted">إجمالي الشهر</div>'+
-          '<div style="font-weight:800;font-size:22px" class="num">')+EG(spent)+'</div>'+
+          '<div style="font-weight:800;font-size:20px" class="num">')+EG(spent)+'</div>'+
           T('<div class="tiny muted">')+allMonth.length+T(' مصروف · ')+cycleLabel(mk)+'</div></div>'+
           '<button class="btn primary" data-act="mreport">'+T('التقرير كامل')+'</button></div>'+
         '</div>'+
-        (recent.length ? T('<div class="sec" style="margin:14px 0 8px"><h2 style="font-size:13px">آخر ')+recent.length+T(' مصروف</h2></div>')+
+        (recent.length ? T('<div class="sec" style="margin:14px 0 8px"><h2 style="font-size:12px">آخر ')+recent.length+T(' مصروف</h2></div>')+
           '<div class="card">'+recent.map(expRow).join('')+'</div>' : ''))+
 
       (pspent > 0 ? drawer('cmp',T('مقارنة بالدورة اللي فاتت'), EG(pspent),
         '<div class="card" style="margin-top:10px"><div class="between">'+
         '<div><div class="small muted">'+cycleLabel(pmk)+'</div>'+
-        '<div style="font-weight:800;font-size:16px;margin-top:2px" class="num">'+EG(pspent)+'</div></div>'+
+        '<div style="font-weight:800;font-size:14.5px;margin-top:2px" class="num">'+EG(pspent)+'</div></div>'+
         '<div style="text-align:left"><div class="tag '+(diff>0?'exp':'paid')+'">'+(diff>0?'+':'')+fmt(diff)+T(' ج.م</div>')+
         '<div class="tiny muted" style="margin-top:4px">'+(diff>0?T('صرفتي أكتر'):T('صرفتي أقل'))+'</div></div></div></div>') : '')+
 
@@ -3918,7 +4015,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
       byEnv[k] = (byEnv[k] || 0) + num(e.amount);
     });
     var envKeys = Object.keys(byEnv).sort(function(a,b){ return byEnv[b] - byEnv[a]; });
-    var envBlock = envKeys.length ? '<div class="sec" style="margin:16px 0 8px"><h2 style="font-size:14px">'+T('حسب الظرف')+'</h2><span class="small muted">'+envKeys.length+T(' ظرف')+'</span></div>'+
+    var envBlock = envKeys.length ? '<div class="sec" style="margin:16px 0 8px"><h2 style="font-size:13px">'+T('حسب الظرف')+'</h2><span class="small muted">'+envKeys.length+T(' ظرف')+'</span></div>'+
       '<div class="card">'+envKeys.map(function(k){
         var e = ENVMAP[k] || UNSORTED, v = byEnv[k], p = pct(v, paid);
         return '<div class="envrow">'+
@@ -3935,22 +4032,22 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     var listBlock = days.length ? days.map(function(d){
       var dt = parseISO(d), dayTotal = sum(byDay[d], function(e){ return e.status==='expected'?0:e.amount; });
       var label = d === todayISO() ? T('النهاردة') : (d === iso(new Date(Date.now()-86400000)) ? T('إمبارح') : T(DAYS[dt.getDay()])+' '+dt.getDate()+' '+T(MONTHS[dt.getMonth()]));
-      return '<div class="sec" style="margin:16px 0 8px"><h2 style="font-size:14px">'+label+'</h2><span class="small muted num">'+EG(dayTotal)+'</span></div>'+
+      return '<div class="sec" style="margin:16px 0 8px"><h2 style="font-size:13px">'+label+'</h2><span class="small muted num">'+EG(dayTotal)+'</span></div>'+
         '<div class="card">'+byDay[d].map(expRow).join('')+'</div>';
     }).join('') : T('<div class="card"><div class="empty"><div class="em">🧾</div><p>مفيش مصاريف في الدورة دي (')+cycleLabel(mk)+T(').</p></div></div>');
 
     return ''+
       '<div class="top"><button class="iconbtn" data-act="go" data-val="home" style="margin-top:6px">'+icon('back')+'</button>'+
-        T('<div class="grow"><h1 style="font-size:20px">تقرير الشهر</h1><div class="sub">كل مصاريف الشهر — مش آخر كام مصروف</div></div>')+
+        T('<div class="grow"><h1 style="font-size:18.5px">تقرير الشهر</h1><div class="sub">كل مصاريف الشهر — مش آخر كام مصروف</div></div>')+
         '<button class="iconbtn" data-act="go" data-val="expenses" style="margin-top:6px">'+icon('plus','sm')+'</button></div>'+
       '<div class="card">'+
         '<div class="between">'+
           '<button class="iconbtn" data-act="mreportmonth" data-val="-1" aria-label="'+T('الشهر اللي فات')+'">'+icon('back','sm')+'</button>'+
-          '<b style="font-size:13px">'+cycleLabel(mk)+'</b>'+
+          '<b style="font-size:12px">'+cycleLabel(mk)+'</b>'+
           '<button class="iconbtn" data-act="mreportmonth" data-val="1" aria-label="'+T('الشهر اللي جاي')+'"'+(!isNow?'':' style="opacity:.45"')+'>'+icon('back','sm')+'</button>'+
         '</div>'+
         T('<div style="margin-top:12px"><div class="small muted">إجمالي مصاريف الشهر</div>'+
-          '<div style="font-weight:800;font-size:26px" class="num">')+EG(paid)+'</div>'+
+          '<div style="font-weight:800;font-size:24px" class="num">')+EG(paid)+'</div>'+
         '<div class="two" style="margin-top:10px">'+
           T('<div><div class="tiny muted">عدد المصاريف</div><div style="font-weight:700" class="num">')+all.length+'</div></div>'+
           T('<div><div class="tiny muted">متوسط اليوم</div><div style="font-weight:700" class="num">')+EG(avg)+'</div></div>'+
@@ -3966,7 +4063,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
           '<button class="btn ghost block" style="margin-top:8px" data-act="mreportmonth" data-val="-1">'+T('افتح الدورة اللي فاتت')+'</button></div>';
       })()+
       envBlock+
-      (days.length ? T('<div class="sec" style="margin:18px 0 8px"><h2 style="font-size:14px">كل المصاريف</h2><span class="small muted">')+all.length+T(' مصروف')+'</span></div>' : '')+
+      (days.length ? T('<div class="sec" style="margin:18px 0 8px"><h2 style="font-size:13px">كل المصاريف</h2><span class="small muted">')+all.length+T(' مصروف')+'</span></div>' : '')+
       listBlock;
   }
 
@@ -3985,14 +4082,14 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
       var dt = parseISO(d);
       var label = d === todayISO() ? T('النهاردة') : (d === iso(new Date(Date.now()-86400000)) ? T('إمبارح') : T(DAYS[dt.getDay()])+' '+dt.getDate()+' '+T(MONTHS[dt.getMonth()]));
       var t = sum(byDay[d], function(e){ return e.status==='expected'?0:e.amount; });
-      return '<div class="sec" style="margin:16px 0 8px"><h2 style="font-size:14px">'+label+'</h2><span class="small muted num">'+EG(t)+'</span></div>'+
+      return '<div class="sec" style="margin:16px 0 8px"><h2 style="font-size:13px">'+label+'</h2><span class="small muted num">'+EG(t)+'</span></div>'+
         '<div class="card">'+byDay[d].map(expRow).join('')+'</div>';
     }).join('') : T('<div class="card"><div class="empty"><div class="em">🧾</div><p>مفيش مصاريف في الدورة دي (')+cycleLabel(mk)+').</p>'+
       '<button class="btn primary" style="margin-top:12px" data-act="newexpense">'+icon('plus','sm')+T(' سجلي أول مصروف</button></div></div>');
 
     return ''+
       '<div class="top"><button class="iconbtn" data-act="go" data-val="home" style="margin-top:6px">'+icon('back')+'</button>'+
-        T('<div class="grow"><h1 style="font-size:20px">مصاريفي</h1><div class="sub">كل مصروف سجلتيه، ومقدرة تعدلي أي واحد</div></div>')+
+        T('<div class="grow"><h1 style="font-size:18.5px">مصاريفي</h1><div class="sub">كل مصروف سجلتيه، ومقدرة تعدلي أي واحد</div></div>')+
         '<button class="iconbtn" data-act="newexpense" style="margin-top:6px;background:var(--emerald);color:#fff">'+icon('plus','sm')+'</button></div>'+
       '<div class="card"><div class="between">'+
         '<button class="iconbtn" data-act="expmonth" data-val="-1">'+icon('back','sm')+'</button>'+
@@ -4000,8 +4097,8 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
         '<button class="iconbtn" data-act="expmonth" data-val="1">'+icon('back','sm')+'</button>'+
       '</div>'+
       '<div class="two" style="margin-top:12px">'+
-        T('<div><div class="small muted">مدفوع</div><div style="font-weight:800;font-size:19px" class="num">')+EG(paid)+'</div></div>'+
-        T('<div><div class="small muted">متوقع (لسه)</div><div style="font-weight:800;font-size:19px;color:var(--orange-d)" class="num">')+EG(expd)+'</div></div>'+
+        T('<div><div class="small muted">مدفوع</div><div style="font-weight:800;font-size:17.5px" class="num">')+EG(paid)+'</div></div>'+
+        T('<div><div class="small muted">متوقع (لسه)</div><div style="font-weight:800;font-size:17.5px;color:var(--orange-d)" class="num">')+EG(expd)+'</div></div>'+
       '</div></div>'+
       body;
   }
@@ -4147,7 +4244,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     var it = capQueue[0];
     capShownAt = Date.now();
     var head = T('<div class="center" style="padding:6px 0 2px"><div class="small muted">')+(it.dir === 'in' ? T('وصلك') : T('صرفت'))+
-      T('</div><div style="font-weight:800;font-size:34px" class="num">')+EGp(it.amount)+'</div>'+
+      T('</div><div style="font-weight:800;font-size:31.5px" class="num">')+EGp(it.amount)+'</div>'+
       (it.note || it.merchant ? '<div class="small" style="margin-top:4px">'+esc(it.note || it.merchant)+'</div>' : '')+
       (it.date ? '<div class="tiny muted" style="margin-top:2px">'+esc(fmtDay(it.date))+(it.time?' · '+esc(it.time):'')+'</div>' : '')+
       (it.raw ? '<div class="tiny faint" style="margin-top:8px;line-height:1.6">'+esc(it.raw)+'</div>' : '')+'</div>';
@@ -4243,7 +4340,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
       if (window.TadbiraNative.notifAccess()) return '';
     } catch(e){ return ''; }
     return T('<div class="card" style="border:1.5px solid var(--orange);margin-top:12px">'+
-      '<div class="row"><div class="eicon bills">')+icon('bell','sm')+T('</div><div class="grow"><div style="font-weight:800;font-size:14px">التقاط الإشعارات مقفول</div>')+
+      '<div class="row"><div class="eicon bills">')+icon('bell','sm')+T('</div><div class="grow"><div style="font-weight:800;font-size:13px">التقاط الإشعارات مقفول</div>')+
       T('<div class="tiny muted" style="line-height:1.7;margin-top:2px">مصاريف البنك مش هتتلتقط لوحدها لحد ما تفتح «الوصول للإشعارات» لتدبيرة. لحد ساعتها سجّل المصروف بإيدك أو الصق الإشعار.</div></div></div>')+
       '<button class="btn primary block" style="margin-top:10px" data-act="notifsettings">افتح إعدادات الوصول للإشعارات</button></div>';
   }
@@ -4276,7 +4373,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     return l.map(function(x){
       var t = new Date(x.at || Date.now());
       var hh = pad2(t.getHours())+':'+pad2(t.getMinutes());
-      return '<div class="item"><div class="grow"><div class="t" style="font-size:13px">'+esc((x.text||'').slice(0,140) || T('بدون نص'))+'</div>'+
+      return '<div class="item"><div class="grow"><div class="t" style="font-size:12px">'+esc((x.text||'').slice(0,140) || T('بدون نص'))+'</div>'+
         '<div class="d">'+hh+' · '+esc(x.pkg||'')+' · '+esc(capWhy(x.why))+(x.amount?' · '+T('اتقرأ ')+EGp(x.amount):'')+'</div></div>'+
         '<div class="a">'+(x.ok ? '<span class="tag ok">'+T('اتقبل')+'</span>' : '<span class="tag exp">'+T('مرفوض')+'</span>')+'</div></div>';
     }).join('');
@@ -4315,7 +4412,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
   function hideCard(bare){
     return (bare ? '' : T('<div class="sec"><h2>إخفاء الأرصدة</h2></div>'))+
       '<div class="card">'+
-        T('<div class="between"><div><div style="font-weight:700;font-size:14px">إخفاء الأرصدة بالنجوم</div>')+
+        T('<div class="between"><div><div style="font-weight:700;font-size:13px">إخفاء الأرصدة بالنجوم</div>')+
           T('<div class="tiny muted">ده إعداد على الجهاز ده بس — مش بيتزامن.</div></div>')+
           '<button class="chip '+(hideOn?'on':'')+'" data-act="hideToggle">'+(hideOn?T('مفعّل'):T('مقفول'))+'</button></div>'+
         T('<div class="tiny muted" style="margin-top:8px;line-height:1.8">زر العين في أول كل شاشة بيخفي الرصيد المتبقي والإجماليات بس. مصاريف البنود والنسب بتفضل ظاهرة. كل دوسة تبدّل: يخفي أو يورّي.</div>')+
@@ -4347,13 +4444,13 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     var fixedInside = fixedFromMom() ? fixedTotNow() : 0;
     return ''+
       '<div class="top"><button class="iconbtn" data-act="go" data-val="home" style="margin-top:6px">'+icon('back')+'</button>'+
-        T('<div class="grow"><h1 style="font-size:20px">أظرف الشهر</h1><div class="sub">كل جنيه له مكان قبل ما يتصرف</div></div></div>')+
+        T('<div class="grow"><h1 style="font-size:18.5px">أظرف الشهر</h1><div class="sub">كل جنيه له مكان قبل ما يتصرف</div></div></div>')+
         (fixedInside>0 ? T('<div class="note info">الثابتة <b class="num">')+EG(fixedInside)+T('</b> محسوبة جوه الـ')+EG(budget())+T(' بتوع ماما، فالمتاح للتوزيع على الأظرف <b class="num">')+EG(b)+'</b>.</div>' : '')+
 
       T('<div class="card"><div class="between"><div><div class="small muted">ميزانية الشهر</div>')+
-        '<div style="font-size:22px;font-weight:800" class="num">'+EG(b)+'</div></div>'+
+        '<div style="font-size:20px;font-weight:800" class="num">'+EG(b)+'</div></div>'+
         T('<div style="text-align:left"><div class="small muted">الموزع على الأظرف</div>')+
-        '<div style="font-size:18px;font-weight:800" class="num '+(diff!==0?'':'')+'" >'+EG(alloc)+'</div></div></div>'+
+        '<div style="font-size:16.5px;font-weight:800" class="num '+(diff!==0?'':'')+'" >'+EG(alloc)+'</div></div></div>'+
         (Math.abs(diff) >= 1 ? '<div class="note warn" style="margin-top:12px">'+
           (diff>0 ? T('فاضل ')+EG(diff)+T(' مش موزعين. وزعيهم على الأظرف عشان الحساب يظبط.') : T('الموزع أكبر من الميزانية بـ ')+EG(-diff)+'.')+
           '</div><button class="btn primary block" style="margin-top:10px" data-act="autosplit">'+icon('check','sm')+T(' وزعيها بالتساوي المقترح</button>') : '')+
@@ -4371,7 +4468,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
           '<div class="between"><div class="row">'+
             '<div class="eicon '+e.color+'">'+icon(e.icon)+'</div>'+
             '<div><div style="font-weight:800">'+e.name+'</div><div class="small muted num">'+EG(sp)+T(' من ')+EG(al)+'</div></div>'+
-          '</div><div style="text-align:left"><div class="num" style="font-weight:800;font-size:17px;'+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</div>'+
+          '</div><div style="text-align:left"><div class="num" style="font-weight:800;font-size:15.5px;'+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</div>'+
           '<div class="tiny muted">'+(rest<0?T('زيادة عن الظرف'):T('فاضل'))+'</div></div></div>'+
           '<div class="mini" style="margin-top:12px"><i class="'+(p>=100?'over':(p>=80?'warn':''))+'" style="width:'+clamp(p,0,100)+'%"></i></div>'+
         '</div>';
@@ -4399,7 +4496,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
 
       '<div class="card">'+
         T('<div class="between"><span class="small muted">إجمالي مصاريفهم في الشهر</span>')+
-          '<b class="num" style="font-size:20px">'+EG(total)+'</b></div>'+
+          '<b class="num" style="font-size:18.5px">'+EG(total)+'</b></div>'+
         (b>0 ? '<div class="mini" style="margin-top:8px"><i style="width:'+clamp(pct(total,b),0,100)+'%"></i></div>'+
           '<div class="tiny muted" style="margin-top:6px">'+Math.round(pct(total,b))+T('% من ميزانية البيت · ')+EG(total*12)+T(' في السنة</div>') : '')+
       '</div>'+
@@ -4428,7 +4525,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
 
     return ''+
       '<div class="top"><button class="iconbtn" data-act="go" data-val="kids" style="margin-top:6px">'+icon('back')+'</button>'+
-        '<div class="grow"><h1 style="font-size:20px">'+esc(k.name || (isNew ? T('طفل جديد') : T('طفل')))+'</h1>'+
+        '<div class="grow"><h1 style="font-size:18.5px">'+esc(k.name || (isNew ? T('طفل جديد') : T('طفل')))+'</h1>'+
         '<div class="sub">'+(k.age?esc(k.age)+T(' سنة · '):'')+esc(k.stage||'')+'</div></div>'+kidAvatar(k,i)+'</div>'+
 
       '<div class="card">'+
@@ -4509,7 +4606,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     if (who === 'dad' && dadPrivate()){
       return ''+
         '<div class="top"><button class="iconbtn" data-act="go" data-val="home" style="margin-top:6px">'+icon('back')+'</button>'+
-          T('<div class="grow"><h1 style="font-size:20px">مصروفه</h1><div class="sub">مقفول</div></div></div>')+
+          T('<div class="grow"><h1 style="font-size:18.5px">مصروفه</h1><div class="sub">مقفول</div></div></div>')+
         '<div class="card"><div class="empty"><div class="em">🔒</div>'+
           T('<p style="font-weight:700;color:var(--ink)">مصروفه مقفول</p>')+
           T('<p class="small muted" style="line-height:1.8">ماما مش شايفة مصاريفه الشخصية. لو هو عايز يفتحها، بيدخل بحسابه ويشغّل «اسمح لماما تشوف مصاريفي» من إعداداته.</p>')+
@@ -4534,16 +4631,16 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
         ['mom','dad'].map(function(w){
           var a = envAlloc(w), sp2 = envPaid(w, mk), act = (w === key);
           return '<button data-act="person" data-val="'+w+'" class="card" style="text-align:right;padding:12px;border:1.5px solid '+(act?'var(--emerald)':'var(--line)')+';background:'+(act?'var(--emerald-l)':'#fff')+';box-shadow:none">'+
-            '<div class="row" style="gap:6px"><b style="font-size:15px">'+personName(w)+'</b>'+(act?T('<span class="tag paid">ظاهر</span>'):'')+'</div>'+
-            '<div class="num" style="font-weight:800;font-size:18px;margin-top:2px">'+EG(sp2)+'</div>'+
+            '<div class="row" style="gap:6px"><b style="font-size:14px">'+personName(w)+'</b>'+(act?T('<span class="tag paid">ظاهر</span>'):'')+'</div>'+
+            '<div class="num" style="font-weight:800;font-size:16.5px;margin-top:2px">'+EG(sp2)+'</div>'+
             T('<div class="tiny muted">من ')+EG(a)+'</div></button>';
         }).join('')+'</div>'+
 
       '<div class="card">'+
         T('<div class="between"><div><div class="small muted">المخصص الشهر ده</div>')+
-          '<div style="font-size:22px;font-weight:800" class="num">'+EG(alloc)+'</div></div>'+
+          '<div style="font-size:20px;font-weight:800" class="num">'+EG(alloc)+'</div></div>'+
           T('<div style="text-align:left"><div class="small muted">اتصرف</div>')+
-          '<div style="font-size:22px;font-weight:800;color:var(--orange-d)" class="num">'+EG(spent)+'</div></div></div>'+
+          '<div style="font-size:20px;font-weight:800;color:var(--orange-d)" class="num">'+EG(spent)+'</div></div></div>'+
         '<div class="mini" style="margin-top:12px"><i class="'+(p>=100?'over':(p>=80?'warn':''))+'" style="width:'+clamp(p,0,100)+'%"></i></div>'+
         T('<div class="between" style="margin-top:8px"><span class="small muted">فاضل في الظرف</span>')+
           '<b class="num" style="'+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</b></div>'+
@@ -4555,7 +4652,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
       '<div class="card">'+cats.map(function(c){
         var v = byCat[c] || 0;
         return '<div class="item" data-act="newpersonal" data-val="'+key+'|'+esc(c)+'">'+
-          '<div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(c)+'</div>'+
+          '<div class="grow"><div class="t" style="font-weight:600;font-size:13px">'+esc(c)+'</div>'+
           '<div class="d">'+(v>0?EG(v)+T(' الشهر ده'):T('لسه مفيش مصاريف'))+'</div></div>'+
           '<div class="a"><span class="pill">'+icon('plus','sm')+'</span></div></div>';
       }).join('')+'</div>'+
@@ -4579,17 +4676,17 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
 
     return ''+
       '<div class="top"><button class="iconbtn" data-act="go" data-val="kids" style="margin-top:6px">'+icon('back')+'</button>'+
-        T('<div class="grow"><h1 style="font-size:20px">الدروس والحضانة</h1><div class="sub">المواعيد والمدفوع والمتبقي</div></div>')+
+        T('<div class="grow"><h1 style="font-size:18.5px">الدروس والحضانة</h1><div class="sub">المواعيد والمدفوع والمتبقي</div></div>')+
         '<button class="iconbtn" data-act="newlesson" style="margin-top:8px">'+icon('plus')+'</button></div>'+
 
       '<div class="card"><div class="two">'+
-        T('<div><div class="small muted">إجمالي الدروس شهريًا</div><div style="font-size:22px;font-weight:800" class="num">')+EG(total)+'</div></div>'+
-        T('<div><div class="small muted">المتبقي هذا الشهر</div><div style="font-size:22px;font-weight:800;color:var(--orange-d)" class="num">')+EG(Math.max(0,total-paid))+'</div></div>'+
+        T('<div><div class="small muted">إجمالي الدروس شهريًا</div><div style="font-size:20px;font-weight:800" class="num">')+EG(total)+'</div></div>'+
+        T('<div><div class="small muted">المتبقي هذا الشهر</div><div style="font-size:20px;font-weight:800;color:var(--orange-d)" class="num">')+EG(Math.max(0,total-paid))+'</div></div>'+
       '</div></div>'+
 
       (S.lessons.length ? Object.keys(groups).map(function(kidId){
         var k = kidById(kidId);
-        return '<div class="sec"><h2 style="font-size:15px">'+esc(k?k.name:T('من غير طفل'))+'</h2><span class="small muted num">'+EG(sum(groups[kidId], lessonMonthly))+'</span></div>'+
+        return '<div class="sec"><h2 style="font-size:14px">'+esc(k?k.name:T('من غير طفل'))+'</h2><span class="small muted num">'+EG(sum(groups[kidId], lessonMonthly))+'</span></div>'+
           groups[kidId].map(function(l){
             var dl = l.nextDue ? daysBetween(todayISO(), l.nextDue) : null;
             return '<div class="card" style="margin-top:10px" data-act="openlesson" data-val="'+l.id+'">'+
@@ -4612,7 +4709,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     l = l || { kidId:(route.params.kidId||''), subject:'', teacher:'', day:'', time:'', mode:'monthly', monthly:'', price:'', sessions:'', transport:'', paid:'', nextDue:'', notes:'' };
     return ''+
       '<div class="top"><button class="iconbtn" data-act="go" data-val="lessons" style="margin-top:6px">'+icon('back')+'</button>'+
-        '<div class="grow"><h1 style="font-size:20px">'+(isNew?T('درس جديد'):T('تعديل الدرس'))+T('</h1><div class="sub">كل حصة بتتحسب في ميزانية الشهر</div></div></div>')+
+        '<div class="grow"><h1 style="font-size:18.5px">'+(isNew?T('درس جديد'):T('تعديل الدرس'))+T('</h1><div class="sub">كل حصة بتتحسب في ميزانية الشهر</div></div></div>')+
 
       '<div class="card">'+
         T('<div class="field"><label>الطفل</label><select class="input" id="l-kid">')+
@@ -5165,15 +5262,23 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     }
     html += T('<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">بروتين</div>');
     ESS_PROTEIN.forEach(function(it){ html += essRow(it); });
-    html += T('<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">خضار أساسية</div>');
-    ESS_VEG.forEach(function(it){ html += essRow(it); });
-    html += T('<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">فاكهة موسمية</div>');
-    ESS_FRUIT.forEach(function(it){ html += essRow(it); });
-    return T('<div class="sec"><h2 style="font-size:15px">الأساسيات</h2></div>')+
+    var veg = '';
+    veg += T('<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">خضار أساسية</div>');
+    ESS_VEG.forEach(function(it){ veg += essRow(it); });
+    veg += T('<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">فاكهة موسمية</div>');
+    ESS_FRUIT.forEach(function(it){ veg += essRow(it); });
+    return T('<div class="sec"><h2 style="font-size:14px">الأساسيات</h2></div>')+
       '<div class="card">'+html+'</div>'+
+      drawer('mk-veg',T('خضار وفاكهة'), (ESS_VEG.length+ESS_FRUIT.length)+T(' صنف'), '<div class="card" style="margin-top:10px">'+veg+'</div>', false, 'store')+
       T('<div class="tiny faint" style="margin:6px 2px 0">كل صنف بند واحد: أقل سعر وأعلى سعر بين كل العروض المتاحة له، محسوبين للكيلو أو للتر مش لسعر العبوة. دوس على الصنف تشوف كل العروض (الأنواع والأحجام) مرتبة من الأرخص، وجنب كل عرض مصدره ونوعه وتاريخه.</div>');
   }
 
+  function wholesaleMarketCount(){
+    var all = NET.data && Array.isArray(NET.data.wholesale_items) ? NET.data.wholesale_items.filter(function(x){
+      return x && x.date && x.source_id === 'obour-wholesale' && x.name && x.unit && typeof x.min === 'number' && typeof x.max === 'number';
+    }) : [];
+    return all.length ? all.length+T(' صنف') : T('مفيش نشرة');
+  }
   function wholesaleMarketSection(){
     var all = NET.data && Array.isArray(NET.data.wholesale_items) ? NET.data.wholesale_items.filter(function(x){
       return x && x.date && x.source_id === 'obour-wholesale' && x.name && x.unit && typeof x.min === 'number' && typeof x.max === 'number';
@@ -5210,6 +5315,32 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     setTimeout(function(){ moreFetch(false); }, 120);
 
     var mine = function(item){ return pricesFor(item)[0]; };
+
+    /* الأساسيات بس: كل صنف بند واحد، وسعره اللي انت سجلته هو الأول */
+    var ESS10 = [T('أرز'),T('سكر'),T('سمنة'),T('زيت'),T('فول'),T('بيض'),T('فراخ بيضاء'),T('لحمة'),
+                 T('طماطم'),T('بطاطس'),T('بصل'),T('موز'),T('برتقال')];
+    function essentialsCard(){
+      var rowsHtml = ESS10.map(function(item){
+        var my = pricesFor(item)[0];
+        var on = matchNet(item);
+        var sub, right;
+        if (my){
+          var age = daysBetween(my.date, todayISO());
+          var ageTxt = age<=0 ? T('النهاردة') : (age===1 ? T('إمبارح') : (T('قبل ')+age+T(' يوم')));
+          sub = T('سعرك · ')+esc(ageTxt)+(my.source?' · '+esc(my.source):'')+(on? T(' · النت: ')+EGp(on.avg)+T(' تقريبي') : '');
+          right = '<div class="a num">'+EGp(my.price)+'</div>';
+        } else if (on){
+          sub = esc(netStamp(String(NET.data.updated_at||'').slice(0,10)))+T(' · تقريبي');
+          right = '<div class="a num">'+EGp(on.avg)+T('<small>تقريبي</small></div>');
+        } else {
+          sub = T('لسه مفيش سعر — سجّله وانت في السوق');
+          right = '<div class="a"><span class="pill">'+icon('plus','sm')+T(' سعر</span></div>');
+        }
+        return '<div class="item" data-act="newprice" data-val="'+esc(item)+'">'+
+          '<div class="grow"><div class="t">'+esc(item)+'</div><div class="d">'+sub+'</div></div>'+right+'</div>';
+      }).join('');
+      return '<div class="card" style="margin-top:10px">'+rowsHtml+'</div>';
+    }
 
     var topCard;
     if (hasNet){
@@ -5266,32 +5397,16 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
 
     return ''+
       T('<div class="top"><div class="grow"><div class="hello">أسعار السوق</div><h1>السوق</h1>')+
-        '<div class="sub">'+(hasNet ? T('تقريبي من النت + اللي بتسجليه انت') : T('دفتر أسعارك انت'))+'</div></div>'+
+        T('<div class="sub">الأساسيات بس + العروض</div></div>')+
         '<button class="iconbtn" data-act="newprice" style="margin-top:8px">'+icon('plus')+'</button></div>'+
 
-      essentialsSection()+
-      moreSection('poultry',T('فراخ وبيض'))+
-      moreSection('meat',T('لحوم ومفروم'))+
-      moreSection('obour-fruit',T('فواكه موسمية (جملة)'))+
-      wholesaleMarketSection()+
-      drawer('mk-net',T('أسعار من النت (تقريبي)'), hasNet ? netStamp(String(NET.data.updated_at||'').slice(0,10)) : T('مش متاحة'), topCard)+
+      drawer('mk-ess',T('أسعار الأساسيات'), arNum(ESS10.length)+T(' صنف'), essentialsCard(), false, 'coin')+
+
+      offersStrip()+
 
       '<button class="btn primary block" style="margin-top:12px" data-act="newprice">'+icon('plus','sm')+T(' سجلي سعر من السوق</button>')+
 
-      drawer('mk-book',T('دفتر أسعارك'), st.count ? st.count+T(' سعر مسجل') : T('مفيش أسعار مسجلة'),
-        CATALOG.map(function(cat){
-          return '<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">'+esc(cat.cat)+'</div>'+
-            '<div class="card">'+rows(cat.cat)+'</div>';
-        }).join('')+
-        (extras.length ? T('<div class="tiny" style="margin:12px 2px 2px;font-weight:800;color:var(--ink)">سلع تانية من النت</div><div class="card">')+
-          extras.map(function(x){
-            return '<div class="item"><div class="grow"><div class="t">'+esc(x.name)+'</div>'+
-              T('<div class="d">')+esc(netStamp(String(NET.data.updated_at||'').slice(0,10)))+' · '+esc(T(x.unit||''))+'</div></div>'+
-              '<div class="a num">'+EGp(x.avg)+T('<small>تقريبي</small></div></div>');
-          }).join('')+'</div>' : ''))+
-
-      T('<div class="note info" style="margin-top:16px">الأسعار التقريبية بتتحدث من المصادر المكتوبة فوق، وكل سعر ليه تاريخ واضح. الأصناف اللي ملهاش سعر منشور بتظهر من غير رقم؛ مفيش سعر متقدّر.')+
-        (st.count ? T(' وعندك ')+st.count+T(' سعر مسجل بإيدك.') : '')+'</div>';
+      T('<div class="note info" style="margin-top:16px">أسعار الأساسيات من دفترك انت، وكل سعر ليه تاريخه. أسعار العروض من صفحات المتاجر بتاريخها — والسعر النهائي عند المتجر.</div>');
   }
 
   function fmtDay(isoStr){
@@ -5460,7 +5575,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
         '<b>'+cycleLabel(mk)+'</b>'+
         '<button class="iconbtn" data-act="repmonth" data-val="1">'+icon('back','sm')+'</button></div>'+
         '<div class="divider"></div>'+
-        T('<div class="between"><div><div class="small muted">إجمالي المصروف</div><div style="font-size:26px;font-weight:800" class="num">')+EG(spent)+'</div></div>'+
+        T('<div class="between"><div><div class="small muted">إجمالي المصروف</div><div style="font-size:24px;font-weight:800" class="num">')+EG(spent)+'</div></div>'+
         T('<div style="text-align:left"><div class="small muted">من ميزانية</div><div style="font-weight:800" class="num">')+EG(b)+'</div></div></div>'+
         '<div class="two" style="margin-top:12px">'+
           T('<div class="pill">متوسط اليوم: ')+EG(avg)+T('</div><div class="pill">متوقع لسه: ')+EG(expd)+'</div></div>'+
@@ -5486,7 +5601,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
         if (al <= 0 && sp <= 0) return '';
         var rows = catsFor(k).map(function(c){
           var v = sum(expIn(mk), function(e){ return (e.status!=='expected' && e.env===k && (e.cat||'')===c) ? e.amount : 0; });
-          return v > 0 ? '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(c)+'</div></div><div class="a num">'+EG(v)+'</div></div>' : '';
+          return v > 0 ? '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:13px">'+esc(c)+'</div></div><div class="a num">'+EG(v)+'</div></div>' : '';
         }).join('');
         var noCat = sum(expIn(mk), function(e){ return (e.status!=='expected' && e.env===k && !e.cat) ? e.amount : 0; });
         return T('<div class="sec"><h2>')+personOf(k)+'</h2><span class="small muted num">'+EG(sp)+T(' من ')+EG(al)+'</span></div>'+
@@ -5663,13 +5778,13 @@ async function rewrapForPin(header, dek, newPin){
       '<div id="wa-actions" style="margin-top:8px"></div>'+
       T('<div class="tiny faint">البصمة بتتأكد على الجهاز نفسه. دي حماية من حد يفتح موبايلك، مش حماية من حد عنده ملفاتك.</div>')+
       T('<div class="tiny faint">الكود لازم ٦ أرقام، ومش بنقبل أرقام زي بعض أو متسلسلة أو نمط متكرر. بعد ٣ محاولات غلط بيقفل الكود لفترة بتطول كل مرة.</div>')+
-      T('<div class="sec"><h2 style="font-size:14px">القفل التلقائي</h2></div>')+
+      T('<div class="sec"><h2 style="font-size:13px">القفل التلقائي</h2></div>')+
       '<div class="row" style="flex-wrap:wrap;gap:6px">'+opts.map(function(o){
         return '<button class="chip '+(num(sec.autoMin)===o[0]?'on':'')+'" data-act="secauto" data-val="'+o[0]+'">'+o[1]+'</button>';
       }).join('')+'</div>'+
       T('<div class="between" style="margin-top:12px"><span class="small muted">اقفل عند الرجوع للتطبيق</span>')+
         '<button class="chip '+(sec.onResume!==false?'on':'')+'" data-act="seconresume">'+(sec.onResume!==false?T('مفعّل'):T('مقفول'))+'</button></div>'+
-      T('<div class="sec"><h2 style="font-size:14px">حماية البيانات</h2></div>')+
+      T('<div class="sec"><h2 style="font-size:13px">حماية البيانات</h2></div>')+
       T('<div class="between"><span class="small muted">تشفير البيانات</span><b class="small">')+(S.vault ? T('مفعّل') : T('مقفول'))+'</b></div>'+
       '<div style="margin-top:8px">'+(S.vault
         ? T('<button class="btn primary block" data-act="vaexport">نسخة مشفرة (ملف .tadbira)</button>')+
@@ -5777,7 +5892,7 @@ async function rewrapForPin(header, dek, newPin){
       drawer('scapture',T('التقاط المصروف'), (function(){ try { return (window.TadbiraNative && window.TadbiraNative.notifAccess && window.TadbiraNative.notifAccess()) ? T('مفعّل') : T('مقفول'); } catch(e){ return T('مقفول'); } })(),
         T('<div class="card" style="margin-top:10px"><div class="small" style="font-weight:700">التقاط المصروف من إشعارات البنك</div>')+
         T('<div class="tiny muted" style="line-height:1.8;margin-top:4px">لما يوصلك إشعار بخصم أو دفع، التطبيق يسألك «صرفت كذا في إيه؟» وتختار الظرف بضغطة. الإشعارات بتتقرا على جهازك بس ومفيش حاجة بتطلع منه.</div>')+
-        T('<button class="btn primary block" style="margin-top:10px" data-act="notifsettings">افتح إعدادات الوصول للإشعارات</button>')+
+        T('<button class="btn primary block" style="margin-top:10px" data-act="smsask">فعّل قراءة رسايل البنوكت الوصول للإشعارات</button>')+
         T('<div class="tiny faint" style="margin-top:8px">كمان تقدر تشارك رسالة البنك للتطبيق من أي تطبيق تاني، وهيسألك برضه.</div>')+
         '</div>', false, 'bell')+
       drawer('ssecurity',T('مركز الأمان'), (S.security&&num(S.security.autoMin))?(T('قفل بعد ')+S.security.autoMin+T(' دقيقة')):T('كود وقفل وخصوصية'), securityCard())+
@@ -5792,12 +5907,12 @@ async function rewrapForPin(header, dek, newPin){
         '<input type="file" id="restorefile" accept="application/json,.json" class="hide">'+
         '<details style="margin-top:12px">'+
           '<summary class="small" style="cursor:pointer;font-weight:700">'+T('لو منتقي الملفات مش بيفتح — الصق محتوى النسخة')+'</summary>'+
-          '<textarea class="input" id="restore-paste" rows="4" placeholder="الصق النص هنا" style="margin-top:8px;font-size:12px;direction:ltr;text-align:left"></textarea>'+
+          '<textarea class="input" id="restore-paste" rows="4" placeholder="الصق النص هنا" style="margin-top:8px;font-size:11px;direction:ltr;text-align:left"></textarea>'+
           '<button class="btn primary block" style="margin-top:8px" data-act="restorepaste">'+icon('up','sm')+T(' استعادة من النص</button>')+
         '</details>'+
         '</div>')+
       drawer('sdark',T('الوضع الليلي'), darkOn ? T('مفعّل') : T('مقفول'),
-        T('<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:14px">الوضع الليلي</div>')+
+        T('<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:13px">الوضع الليلي</div>')+
           T('<div class="tiny muted">بيتحفظ على الجهاز ده ويفضل بعد ما تقفل التطبيق.</div></div>')+
           '<button class="chip '+(darkOn?'on':'')+'" data-act="darkToggle">'+(darkOn?T('مفعّل'):T('مقفول'))+'</button></div></div>')+
       drawer('ssync',T('المزامنة بين الموبايلين'), syncOn() ? T('مفعّلة') : T('مقفولة'),
@@ -5936,7 +6051,7 @@ async function rewrapForPin(header, dek, newPin){
         if (!incs.length) return '';
         return drawer('dincomes',T('الدخل الإضافي'), EG(tot),
           '<div class="card" style="margin-top:10px">'+incs.slice().sort(function(a,b){return b.date.localeCompare(a.date);}).map(function(i){
-            return '<div class="item"><div class="grow"><div class="t" style="font-size:13px">'+esc(i.note || T('تحويل وارد'))+'</div>'+
+            return '<div class="item"><div class="grow"><div class="t" style="font-size:12px">'+esc(i.note || T('تحويل وارد'))+'</div>'+
               '<div class="d">'+esc(fmtDay(i.date))+' · '+(i.src==='notif'?T('من إشعار'):T('بإيدك'))+'</div></div>'+
               '<div class="a num">+'+EGp(i.amount)+'</div>'+
               '<button class="iconbtn" data-act="delincome" data-val="'+i.id+'" aria-label="'+T('امسح')+'">'+icon('close','sm')+'</button></div>';
@@ -5973,13 +6088,13 @@ async function rewrapForPin(header, dek, newPin){
         var spendPct = pct(total, avail);
         var pace = spendPct - elapsedPct;
         return '<div class="card" style="margin-top:12px">'+
-          '<div class="between"><div style="font-weight:800;font-size:14px">'+T('الشهر في صورة')+'</div>'+
+          '<div class="between"><div style="font-weight:800;font-size:13px">'+T('الشهر في صورة')+'</div>'+
             '<span class="tiny muted">'+T('مصروف البيت')+'</span></div>'+
           '<div class="row" style="gap:14px;margin-top:12px;align-items:center">'+
             '<div style="position:relative;flex:0 0 auto">'+donutSVG(top, 124, 14)+
               '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">'+
                 '<div class="tiny muted">'+T('اتصرف')+'</div>'+
-                '<div class="num" style="font-weight:800;font-size:15px">'+fmt(total)+'</div></div>'+
+                '<div class="num" style="font-weight:800;font-size:14px">'+fmt(total)+'</div></div>'+
             '</div>'+
             '<div class="grow" style="min-width:0">'+top.map(function(p, idx){
               return '<div class="row" style="gap:8px;align-items:center;margin-bottom:6px">'+
@@ -6009,7 +6124,7 @@ async function rewrapForPin(header, dek, newPin){
       (soon.length ? '<div class="card">'+soon.map(function(x){
         var d = parseISO(x.date), left = daysBetween(todayISO(), x.date);
         var when = left < 0 ? T('فات') : (left === 0 ? T('النهاردة') : (left === 1 ? T('بكرة') : T('باقي ')+left+T(' يوم')));
-        return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(x.name)+'</div>'+
+        return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:13px">'+esc(x.name)+'</div>'+
           '<div class="d">'+esc(x.kind)+' · '+d.getDate()+' '+MONTHS[d.getMonth()]+' · '+when+'</div></div>'+
           '<div class="a num">'+EG(x.amount)+'</div></div>';
       }).join('')+'</div>' : T('<div class="card"><div class="empty"><div class="em">📅</div><p>مفيش التزامات قادمة في الدورة دي.</p></div></div>'))+
@@ -6023,12 +6138,12 @@ async function rewrapForPin(header, dek, newPin){
 
       drawer('dtawzi',T('التوزيع'), EG(oblig),
         '<div class="card" style="margin-top:10px">'+
-        T('<div class="item" data-act="openbudget"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مصروف ماما</div><div class="d">دوس تعدّل</div></div><div class="a num">')+EG(b)+'</div></div>'+
-        T('<div class="item" data-act="openfixed" data-val=""><div class="grow"><div class="t" style="font-weight:600;font-size:14px">بنود ثابتة</div>')+
+        T('<div class="item" data-act="openbudget"><div class="grow"><div class="t" style="font-weight:600;font-size:13px">مصروف ماما</div><div class="d">دوس تعدّل</div></div><div class="a num">')+EG(b)+'</div></div>'+
+        T('<div class="item" data-act="openfixed" data-val=""><div class="grow"><div class="t" style="font-weight:600;font-size:13px">بنود ثابتة</div>')+
           '<div class="d">'+(ffMom ? T('محسوبة جوه ظرف ماما — مش على الدخل') : T('دوس تعدّل'))+'</div></div><div class="a num">'+EG(fixedTot)+'</div></div>'+
-        T('<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مستحق قبل نهاية الشهر</div>')+
+        T('<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:13px">مستحق قبل نهاية الشهر</div>')+
           T('<div class="d">إيجار ودروس وفواتير جاية</div></div><div class="a num">')+EG(dueExtra)+'</div></div>'+
-        T('<div class="item" data-act="tab" data-val="dmine"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">مصاريفك الشخصية</div><div class="d">دوس تشوف وتعدّل</div></div><div class="a num">')+EG(mySpent)+'</div></div>'+
+        T('<div class="item" data-act="tab" data-val="dmine"><div class="grow"><div class="t" style="font-weight:600;font-size:13px">مصاريفك الشخصية</div><div class="d">دوس تشوف وتعدّل</div></div><div class="a num">')+EG(mySpent)+'</div></div>'+
         T('<div class="between" style="padding-top:10px"><span class="small muted">الفاضي من دخلك</span>')+
           '<b class="num" style="'+(free < 0 ? 'color:var(--danger)' : 'color:var(--emerald-d)')+'">'+EG(free)+'</b></div>'+
         '</div>')+
@@ -6037,7 +6152,7 @@ async function rewrapForPin(header, dek, newPin){
         (fixed.length
           ? '<div class="card" style="margin-top:10px">'+fixed.map(function(x){
               return '<div class="item" data-act="openfixed" data-val="'+x.recId+'">'+
-                '<div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(x.name)+'</div>'+
+                '<div class="grow"><div class="t" style="font-weight:600;font-size:13px">'+esc(x.name)+'</div>'+
                 T('<div class="d">يوم ')+parseISO(x.date).getDate()+T(' من الشهر · بيتكرر لوحده</div></div>')+
                 '<div class="a num">'+EG(x.amount)+'</div></div>';
             }).join('')+'</div>'
@@ -6045,7 +6160,7 @@ async function rewrapForPin(header, dek, newPin){
 
       drawer('dhouse',T('مصروف البيت'), EG(spMom),
         '<div class="card" style="margin-top:10px">'+
-          T('<div class="between"><span class="small muted">اتصرف على البيت</span><b class="num" style="font-size:20px">')+EG(spMom)+'</b></div>'+
+          T('<div class="between"><span class="small muted">اتصرف على البيت</span><b class="num" style="font-size:18.5px">')+EG(spMom)+'</b></div>'+
           T('<div class="between" style="margin-top:6px"><span class="small muted">فاضل من ظرف ماما (')+EG(avail)+')</span>'+
             '<b class="num" style="'+(momRest<0?'color:var(--danger)':'color:var(--emerald-d)')+'">'+EG(momRest)+'</b></div>'+
           '<div class="mini"><i class="'+(spMom>avail?'over':(pct(spMom,avail)>=80?'warn':''))+'" style="width:'+clamp(pct(spMom,avail),0,100)+'%"></i></div>'+
@@ -6063,7 +6178,7 @@ async function rewrapForPin(header, dek, newPin){
       drawer('dlast',T('آخر اللي اتصرف'), homeLast.length ? homeLast.length+T(' مصروف') : T('مفيش'),
         (homeLast.length ? '<div class="card" style="margin-top:10px">'+homeLast.map(function(e){
           var d = parseISO(e.date);
-          return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(e.note || (ENVMAP[e.env]||{}).name || T('مصروف'))+'</div>'+
+          return '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:13px">'+esc(e.note || (ENVMAP[e.env]||{}).name || T('مصروف'))+'</div>'+
             '<div class="d">'+esc((ENVMAP[e.env]||{}).name || e.env)+' · '+d.getDate()+' '+MONTHS[d.getMonth()]+'</div></div>'+
             '<div class="a num">'+EG(e.amount)+'</div></div>';
         }).join('')+'</div>' : T('<div class="card" style="margin-top:10px"><div class="empty"><div class="em">🧾</div><p>مفيش مصروف بيت متسجل في الدورة دي.</p></div></div>')))+
@@ -6071,7 +6186,7 @@ async function rewrapForPin(header, dek, newPin){
       drawer('dmyspend',T('صرفك انت'), EG(mySpent),
         '<div class="card" style="margin-top:10px;background:var(--card)">'+
           '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('wallet','sm')+'</div>'+
-            T('<div class="grow"><div style="font-weight:800;font-size:14px">مصاريفك الشخصية</div>')+
+            T('<div class="grow"><div style="font-weight:800;font-size:13px">مصاريفك الشخصية</div>')+
             T('<div class="small muted">صرفت ')+EG(mySpent)+T(' في الدورة · فاضل من متبقيك ')+EG(myRest)+'</div></div></div>'+
           '<div class="two" style="margin-top:10px">'+
             '<button class="btn ghost" data-act="tab" data-val="dmine">'+icon('wallet','sm')+T(' مصاريفي</button>')+
@@ -6271,7 +6386,7 @@ async function rewrapForPin(header, dek, newPin){
         '<button class="link" data-act="biggoal">'+(num(g.amount)>0 ? T('تعديل') : T('حدّد الهدف'))+'</button></div>'+
       '<div class="card">'+
         (num(g.amount) > 0
-          ? T('<div class="between"><span class="small muted">الهدف</span><b class="num" style="font-size:19px">')+EG(num(g.amount))+'</b></div>'+
+          ? T('<div class="between"><span class="small muted">الهدف</span><b class="num" style="font-size:17.5px">')+EG(num(g.amount))+'</b></div>'+
             T('<div class="between" style="margin-top:6px"><span class="small muted">اتحوّش لحد دلوقتي</span><span class="num">')+EG(saved)+'</span></div>'+
             '<div class="mini"><i style="width:'+clamp(p,0,100)+'%"></i></div>'+
             '<div class="between" style="margin-top:8px"><span class="tiny muted">'+p+T('% خلصت')+(g.date ? T(' · باقي ')+Math.max(0,days)+T(' يوم') : '')+'</span>'+
@@ -6325,7 +6440,7 @@ async function rewrapForPin(header, dek, newPin){
     return ''+
       T('<div class="top"><div class="grow"><h1>مصاريفي</h1><div class="sub">')+cycleLabel(mk)+'</div></div></div>'+
       '<div class="card">'+
-        T('<div class="between"><span class="small muted">اتصرف في الدورة</span><b class="num" style="font-size:19px">')+EG(sp)+'</b></div>'+
+        T('<div class="between"><span class="small muted">اتصرف في الدورة</span><b class="num" style="font-size:17.5px">')+EG(sp)+'</b></div>'+
         T('<div class="between" style="margin-top:6px"><span class="small muted">المتبقي معاك بعد المصاريف</span><span class="num bal">')+EG(al)+'</span></div>'+
       '</div>'+
       '<button class="btn primary block" style="margin-top:12px" data-act="newexpense">'+icon('plus','sm')+T(' سجل مصروف</button>')+
@@ -6351,7 +6466,7 @@ async function rewrapForPin(header, dek, newPin){
     return ''+
       T('<div class="top"><div class="grow"><h1>التقارير</h1><div class="sub">')+cycleLabel(mk)+'</div></div></div>'+
       '<div class="card">'+
-        T('<div class="between"><span class="small muted">فاضل لماما في الدورة</span><b class="num bal" style="font-size:22px;')+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</b></div>'+
+        T('<div class="between"><span class="small muted">فاضل لماما في الدورة</span><b class="num bal" style="font-size:20px;')+(rest<0?'color:var(--danger)':'')+'">'+EG(rest)+'</b></div>'+
         '<div class="mini" style="margin-top:8px"><i class="'+(sp>al?'over':(pct(sp,al)>=80?'warn':''))+'" style="width:'+clamp(pct(sp,al),0,100)+'%"></i></div>'+
         T('<div class="tiny muted" style="margin-top:6px">اتصرف ')+EG(sp)+T(' من ')+EG(al)+' · '+Math.round(pct(sp,al))+T('% · يوم ')+cycleDayIndex(mk)+T(' من ')+cycleDayCount(mk)+'</div>'+
       '</div>'+
@@ -6365,7 +6480,7 @@ async function rewrapForPin(header, dek, newPin){
         }).join('')+'</div>' : T('<div class="card" style="margin-top:10px"><div class="empty"><div class="em">📊</div><p>مفيش صرف في الدورة دي.</p></div></div>')))+
       drawer('rfixed',T('الثابت الشهري'), EG(fixedTot),
         (fixed.length ? '<div class="card" style="margin-top:10px">'+fixed.map(function(x){
-          return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+esc(x.name)+'</div>'+
+          return '<div class="item"><div class="grow"><div class="t" style="font-size:12.5px">'+esc(x.name)+'</div>'+
             T('<div class="d">يوم ')+parseISO(x.date).getDate()+'</div></div>'+
             '<div class="a num">'+EG(x.amount)+'</div></div>';
         }).join('')+'</div>' : T('<div class="card" style="margin-top:10px"><div class="empty"><div class="em">📅</div><p>مفيش بنود ثابتة متسجلة.</p></div></div>')))+
@@ -6380,7 +6495,7 @@ async function rewrapForPin(header, dek, newPin){
       drawer('rpast',T('الدورات اللي فاتت'), past.length+T(' دورة'),
         '<div class="card" style="margin-top:10px">'+past.map(function(x){
           var over = x.total > al;
-          return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+cycleLabel(x.mk)+'</div>'+
+          return '<div class="item"><div class="grow"><div class="t" style="font-size:12.5px">'+cycleLabel(x.mk)+'</div>'+
             T('<div class="d">من ')+EG(al)+'</div></div>'+
             '<div class="a num" style="'+(over?'color:var(--danger)':'')+'">'+EG(x.total)+'</div></div>';
         }).join('')+'</div>')+
@@ -6399,7 +6514,7 @@ async function rewrapForPin(header, dek, newPin){
           '<button class="btn ghost sm" style="flex:1" data-act="caplogclear">'+T('امسح السجل')+'</button>'+
         '</div>', false, 'bell')+
       drawer('daprivacy',T('خصوصية مصاريفي'), dadShareOn() ? T('ماما شايفة مصاريفي') : T('مقفول على ماما'),
-        T('<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:14px">اسمح لماما تشوف مصاريفي</div>')+
+        T('<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:13px">اسمح لماما تشوف مصاريفي</div>')+
           T('<div class="tiny muted" style="line-height:1.7">مقفول افتراضيًا. وهي مقفولة كمان على شاشتك: مامش هتقدر تفتح تبويب «مصاريفه» من غير كودك.</div></div>')+
           '<button class="chip '+(dadShareOn()?'on':'')+'" data-act="dadshare">'+(dadShareOn()?T('مفعّل'):T('مقفول'))+'</button></div>'+
         T('<div class="tiny muted" style="margin-top:10px;line-height:1.8">لما يبقى مقفول، ماما بتشوف مصاريف البيت بس — مش مصاريفك الشخصية ولا إجمالي دخلك.</div>')+
@@ -6416,7 +6531,7 @@ async function rewrapForPin(header, dek, newPin){
         '<input type="file" id="restorefile" accept="application/json,.json" class="hide">'+
         '</div>')+
       drawer('dadark',T('الوضع الليلي'), darkOn ? T('مفعّل') : T('مقفول'),
-        T('<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:14px">الوضع الليلي</div>')+
+        T('<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:13px">الوضع الليلي</div>')+
           T('<div class="tiny muted">بيتحفظ على الجهاز ده ويفضل بعد ما تقفل التطبيق.</div></div>')+
           '<button class="chip '+(darkOn?'on':'')+'" data-act="darkToggle">'+(darkOn?T('مفعّل'):T('مقفول'))+'</button></div></div>', false, 'trend')+
       drawer('dasync',T('المزامنة بين الموبايلين'), syncOn() ? T('مفعّلة') : T('مقفولة'), '<div style="margin-top:10px">'+syncCard()+'</div>', false, 'up')+
@@ -6475,11 +6590,11 @@ async function rewrapForPin(header, dek, newPin){
       T('<div class="top"><div class="grow"><h1>ابعت مصاريفي</h1>')+
         T('<div class="sub">ملف بيتعمل على جهازك — مفيش أي حاجة بتتبعت لوحدها</div></div></div>')+
       '<div class="card">'+
-        T('<div class="between"><span class="small muted">الدورة</span><b style="font-size:13.5px">')+cycleLabel(mk)+'</b></div>'+
+        T('<div class="between"><span class="small muted">الدورة</span><b style="font-size:12.5px">')+cycleLabel(mk)+'</b></div>'+
         '<div class="divider"></div>'+
         '<div class="two">'+
-          T('<div><div class="small muted">إجمالي مصاريفك</div><div class="num" style="font-size:22px;font-weight:800">')+EG(sp)+'</div></div>'+
-          T('<div style="text-align:left"><div class="small muted">عدد المصاريف</div><div class="num" style="font-size:22px;font-weight:800">')+list.length+'</div></div>'+
+          T('<div><div class="small muted">إجمالي مصاريفك</div><div class="num" style="font-size:20px;font-weight:800">')+EG(sp)+'</div></div>'+
+          T('<div style="text-align:left"><div class="small muted">عدد المصاريف</div><div class="num" style="font-size:20px;font-weight:800">')+list.length+'</div></div>'+
         '</div>'+
       '</div>';
 
@@ -6525,7 +6640,7 @@ async function rewrapForPin(header, dek, newPin){
     var li = lastImport();
     return '<div class="card panel-mint" style="margin-top:12px">'+
       '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('down','sm')+'</div>'+
-        T('<div class="grow"><div style="font-weight:800;font-size:14px">وصلك ملف مصاريف منه؟</div>')+
+        T('<div class="grow"><div style="font-weight:800;font-size:13px">وصلك ملف مصاريف منه؟</div>')+
         '<div class="small muted">'+(li ? (T('آخر استيراد: ')+dmy(new Date(li.at).toISOString().slice(0,10))+' — '+li.added+T(' مصروف')) : T('افتحيه وشوفي اللي جواه قبل ما يتحسب أي حاجة'))+'</div></div></div>'+
       '<button class="btn primary block" style="margin-top:10px" data-act="go" data-val="import">'+icon('down','sm')+T(' استقبل مصاريفه</button>')+
     '</div>';
@@ -6584,7 +6699,7 @@ async function rewrapForPin(header, dek, newPin){
         '</div>'+
         T('<div class="sec"><h2>أو الصقي محتوى الملف</h2></div>')+
         '<div class="card">'+
-          '<textarea class="input" id="imp-text" rows="5" placeholder=\'{"app":"tadbira-dad", ...}\' style="direction:ltr;text-align:left;font-size:12px;font-family:ui-monospace,Menlo,monospace"></textarea>'+
+          '<textarea class="input" id="imp-text" rows="5" placeholder=\'{"app":"tadbira-dad", ...}\' style="direction:ltr;text-align:left;font-size:11px;font-family:ui-monospace,Menlo,monospace"></textarea>'+
           T('<div class="hint" style="margin-top:6px">لو الملف مش راضي يتفتح، افتحيه وانسخي اللي جواه كله والصقيه هنا.</div>')+
           T('<button class="btn ghost block" style="margin-top:10px" data-act="impparse">افحصي الملف</button>')+
         '</div>'+
@@ -6599,9 +6714,9 @@ async function rewrapForPin(header, dek, newPin){
     return head+
       '<div class="card">'+
         T('<div class="between"><div><div class="small muted">إجمالي الملف</div>')+
-          '<div class="num" style="font-size:24px;font-weight:800">'+EG(total)+'</div></div>'+
+          '<div class="num" style="font-size:22px;font-weight:800">'+EG(total)+'</div></div>'+
           T('<div style="text-align:left"><div class="small muted">عدد المصاريف</div>')+
-          '<div class="num" style="font-size:24px;font-weight:800">'+d.rows.length+'</div></div></div>'+
+          '<div class="num" style="font-size:22px;font-weight:800">'+d.rows.length+'</div></div></div>'+
         '<div class="divider"></div>'+
         T('<div class="between"><span class="small muted">من عند</span><b>')+esc(o.from || T('بابا'))+'</b></div>'+
         (period ? T('<div class="between" style="margin-top:6px"><span class="small muted">الدورة</span><span class="small">')+esc(period)+'</span></div>' : '')+
@@ -6611,7 +6726,7 @@ async function rewrapForPin(header, dek, newPin){
       T('<div class="sec"><h2>اللي جواه</h2><span class="small muted">')+Math.min(3, sample.length)+T(' من ')+d.rows.length+'</span></div>'+
       '<div class="card">'+sample.map(function(ex){
         return '<div class="item"><div class="eicon dad" style="width:34px;height:34px;border-radius:11px">'+icon('wallet','sm')+'</div>'+
-          '<div class="grow"><div class="t" style="font-size:13.5px">'+esc((ex && ex.note) || T('مصروف'))+'</div>'+
+          '<div class="grow"><div class="t" style="font-size:12.5px">'+esc((ex && ex.note) || T('مصروف'))+'</div>'+
           '<div class="d">'+esc((ex && ex.cat) || T('من غير بند'))+' · '+(ex && ex.date ? dmy(String(ex.date)) : '')+'</div></div>'+
           '<div class="a num">'+EG(num(ex && ex.amount))+'</div></div>';
       }).join('')+'</div>'+
@@ -7071,6 +7186,7 @@ async function rewrapForPin(header, dek, newPin){
       case 'dadshare': dadShareFile(); break;
       case 'dadsave': dadSaveFile(); break;
       case 'go': go(val); break;
+      case 'offcat': offCat = val || 'all'; render(); break;
       case 'impfile': var fi = document.getElementById('imp-file'); if (fi) fi.click(); break;
       case 'impparse': parseDadFile(($('#imp-text')||{}).value || ''); break;
       case 'impapply': applyImport(); break;
@@ -7143,7 +7259,7 @@ async function rewrapForPin(header, dek, newPin){
             persist();
             openSheet(T('كود الاستعادة'),
               T('<div class="note warn">ده كود الاستعادة — هيظهر مرة واحدة بس. صوّره أو انقله لمكان آمن بره الموبايل.</div>')+
-              '<div class="card" style="margin-top:10px;text-align:center;font-weight:800;letter-spacing:2px;direction:ltr;font-size:19px">'+esc(v.recoveryKey)+'</div>'+
+              '<div class="card" style="margin-top:10px;text-align:center;font-weight:800;letter-spacing:2px;direction:ltr;font-size:17.5px">'+esc(v.recoveryKey)+'</div>'+
               '<button class="btn ghost block" style="margin-top:10px" data-act="vacopy" data-val="'+esc(v.recoveryKey)+T('">انسخ الكود</button>')+
               T('<div class="tiny faint" style="margin-top:8px">لو ضاع الكود والـPIN، البيانات المشفرة مش هتتفتح.</div>'),
               T('<button class="btn primary block" data-act="vadone">حفظته في مكان آمن</button>'));
@@ -7387,7 +7503,7 @@ async function rewrapForPin(header, dek, newPin){
       case 'cappaste':
         openSheet(T('الصق إشعار البنك'),
           T('<div class="small muted" style="line-height:1.7">انسخ نص إشعار البنك أو الرسالة زي ما هي والصقها هنا، وإحنا نطلّع منها المبلغ.</div>')+
-          '<textarea class="input" id="cap-paste" rows="4" placeholder="الصق النص هنا" style="margin-top:8px;font-size:12px"></textarea>',
+          '<textarea class="input" id="cap-paste" rows="4" placeholder="الصق النص هنا" style="margin-top:8px;font-size:11px"></textarea>',
           '<button class="btn primary block" data-act="cappastedo">'+icon('check','sm')+T(' حلّل ده')+'</button>');
         break;
       case 'cappastedo':
@@ -7419,11 +7535,11 @@ async function rewrapForPin(header, dek, newPin){
             var bg = a.c==='bad' ? 'var(--danger-l)' : (a.c==='warn' ? 'var(--orange-l)' : 'var(--emerald-l)');
             var col = a.c==='bad' ? 'var(--danger)' : (a.c==='warn' ? 'var(--orange-ink)' : 'var(--emerald-d)');
             return '<div style="background:'+bg+';color:'+col+';border-radius:12px;padding:10px 12px;margin-top:8px">'+
-              '<b style="font-size:13px">'+esc(a.t)+'</b><div class="tiny" style="opacity:.9;margin-top:2px">'+esc(a.d)+'</div></div>';
+              '<b style="font-size:12px">'+esc(a.t)+'</b><div class="tiny" style="opacity:.9;margin-top:2px">'+esc(a.d)+'</div></div>';
           }).join('');
           if (ups.length) body += T('<div class="small" style="font-weight:700;margin-top:14px">الالتزامات القادمة</div>')+
             '<div class="card" style="margin-top:8px">'+ups.map(function(u){
-              return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+esc(u.name)+'</div>'+
+              return '<div class="item"><div class="grow"><div class="t" style="font-size:12.5px">'+esc(u.name)+'</div>'+
                 '<div class="d">'+(u.daysLeft===0?T('النهاردة'):T('باقي ')+u.daysLeft+T(' يوم'))+'</div></div>'+
                 '<div class="a num">'+EG(u.amount)+'</div></div>';
             }).join('')+'</div>';
@@ -7432,6 +7548,9 @@ async function rewrapForPin(header, dek, newPin){
             '<button class="btn ghost block" data-act="closesheet">'+T('تمام')+'</button>');
         })();
         break;
+      case 'smsask': askSms(); break;
+      case 'smsyes': setSmsConsent('yes'); smsAsk = false; render(); requestSmsNative(); break;
+      case 'smsno': setSmsConsent('no'); smsAsk = false; render(); toast(T('تمام — التطبيق شغال عادي من غير تتبع، وتقدر تفعّله من الإعدادات')); break;
       case 'notifsettings':
         try { if (window.TadbiraNative && window.TadbiraNative.openNotifSettings) window.TadbiraNative.openNotifSettings(); else toast(T('ده بيشتغل في تطبيق الأندرويد بس')); } catch(e){ toast(T('ده بيشتغل في تطبيق الأندرويد بس')); }
         break;
@@ -7974,7 +8093,7 @@ async function rewrapForPin(header, dek, newPin){
         '<input class="input" id="sync-code" placeholder="XXXX-XXXX-XXXX" style="direction:ltr;text-align:left;letter-spacing:2px"></div>'+
         '<button class="btn ghost block" data-act="synclink">'+icon('check','sm')+T(' اربط بالكود</button>');
     } else {
-      body = T('<div class="note"><b>الكود:</b> <span class="num" style="font-size:17px;letter-spacing:2px">')+esc(prettyCode(S.sync.code))+'</span>'+
+      body = T('<div class="note"><b>الكود:</b> <span class="num" style="font-size:15.5px;letter-spacing:2px">')+esc(prettyCode(S.sync.code))+'</span>'+
         T('<div class="small" style="margin-top:6px">اكتبيه على الموبايل التاني مرة واحدة بس، وبعدها كل حاجة بتمشي لوحدها.</div></div>')+
         '<div class="two" style="margin-top:10px">'+
           '<button class="btn ghost" data-act="synccopy">'+icon('tag','sm')+T(' انسخي</button>')+
@@ -7984,7 +8103,7 @@ async function rewrapForPin(header, dek, newPin){
     }
     return '<div class="card" style="margin-top:12px">'+
       '<div class="row"><div class="eicon transport" style="width:38px;height:38px;border-radius:12px">'+icon('trend','sm')+'</div>'+
-        T('<div class="grow"><div style="font-weight:800;font-size:14px">المزامنة بين الموبايلين</div>')+
+        T('<div class="grow"><div style="font-weight:800;font-size:13px">المزامنة بين الموبايلين</div>')+
         '<div class="small muted">'+esc(syncLine())+'</div></div></div>'+
       '<div style="margin-top:10px">'+body+'</div>'+
     '</div>';
