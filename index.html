@@ -2759,7 +2759,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     { key:'transport', name:T('المواصلات'),            icon:'bus',       share:.07, color:'transport' },
     { key:'bills',     name:T('الفواتير والالتزامات'),  icon:'wallet',    share:.15, color:'bills' },
     { key:'mom',       name:T('مصروف ماما'),           icon:'coin',      share:.04, color:'mom' },
-    { key:'dad',       name:T('مصاريف بابا'),          icon:'wallet',    share:.04, color:'dad' },
+    { key:'dad',       name:T('مصاريفه'),          icon:'wallet',    share:.04, color:'dad' },
     { key:'emergency', name:T('ظرف الطوارئ'),          icon:'bell',      share:.03, color:'emergency' },
     { key:'savings',   name:T('ظرف التحويش'),          icon:'trend',     share:.03, color:'savings' }
   ];
@@ -2779,7 +2779,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
   function reportList(mk){
     var base = expIn(mk);
     var withDad = dadShareOn();
-    /* بنخفي بس «ظرف بابا الشخصي» — مش أي مصروف بابا كتبه في ظرف البيت */
+    /* بنخفي بس «ظرفه الشخصي» — مش أي مصروفه كتبه في ظرف البيت */
     return base.filter(function(e){
       if (!withDad && e.env === 'dad') return false;
       return true;
@@ -2798,7 +2798,9 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
   var MOM_CATS = [T('المصروف الشخصي'),T('الملابس'),T('مستحضرات التجميل'),T('العناية الشخصية'),T('المواصلات'),T('الهاتف والإنترنت'),T('العلاج والأدوية'),T('الخروجات والزيارات'),T('الهدايا'),T('الجمعيات'),T('التحويش الشخصي')];
   var DAD_CATS = [T('المصروف الشخصي'),T('المواصلات'),T('الهاتف والإنترنت'),T('الملابس'),T('العناية الشخصية'),T('العلاج والأدوية'),T('الخروجات والزيارات'),T('الهدايا'),T('الجمعيات'),T('التحويش الشخصي')];
   function catsFor(who){ return who === 'dad' ? DAD_CATS : MOM_CATS; }
-  function personName(who){ return who === 'dad' ? 'بابا' : 'ماما'; }
+  function personName(who){ return who === 'dad' ? T('هو') : T('ماما'); }
+  function personOf(who){ return who === 'dad' ? T('مصروفه') : T('مصروف ماما'); }
+  function personEnv(who){ return who === 'dad' ? T('ظرفه') : T('ظرف ماما'); }
   function lastPerson(){ var p = (S && S.meta && S.meta.lastPerson); return p === 'dad' ? 'dad' : 'mom'; }
   function setLastPerson(who){ if (!S.meta) S.meta = {}; S.meta.lastPerson = (who === 'dad') ? 'dad' : 'mom'; persist(); }
 
@@ -2976,14 +2978,14 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     });
   }
   function paidIn(mk){ return momPaid(mk); }
-  /* مصروف البيت من غير ظرف بابا الشخصي — ده اللي ماما بتشوفه وبيتحسب في ميزانية البيت */
+  /* مصروف البيت من غير ظرفه الشخصي — ده اللي ماما بتشوفه وبيتحسب في ميزانية البيت */
   function momExp(mk){ return expIn(mk).filter(function(e){ return e.env !== 'dad' && e.by !== 'dad'; }); }
   function momPaid(mk){ return sum(momExp(mk), function(e){ return e.status === 'expected' ? 0 : e.amount; }); }
   function expectedIn(mk){ return sum(expIn(mk), function(e){ return e.status === 'expected' ? e.amount : 0; }); }
   function envPaid(key, mk){ return sum(expIn(mk), function(e){ return (e.status!=='expected' && e.env===key && e.by!=='dad') ? e.amount : 0; }); }
   function envAlloc(key){ return num((S.env[key]||{}).alloc); }
   function envTotalAlloc(){ return sum(ENV, function(e){ return envAlloc(e.key); }); }
-  /* اللي ماما بتشوفه: ظرف بابا الشخصي مش موجود خالص إلا لو بابا سمح */
+  /* اللي ماما بتشوفه: ظرفه الشخصي مش موجود خالص إلا لو هو سمح */
   function visibleEnvs(){ return dadShareOn() ? ENV : ENV.filter(function(e){ return e.key !== 'dad'; }); }
   function hiddenDadAlloc(){ return dadShareOn() ? 0 : envAlloc('dad'); }
 
@@ -3073,12 +3075,12 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
   ];
   /* الافتراضي على الجهاز: بابا — الاختيار الصريح لماما محفوظ ومحترم */
   function mode(){ return (S && S.meta && S.meta.mode === 'mom') ? 'mom' : 'dad'; }
-  /* مصروف بابا مقفول على ماما إلا لو بابا سمح (القرار: مقفول افتراضيًا) */
+  /* مصروفه مقفول على ماما إلا لو هو سمح (القرار: مقفول افتراضيًا) */
   function dadShareOn(){ return !!(S && S.dadShare && S.dadShare.on === true); }
   function dadPrivate(){ return !dadShareOn(); }
   function setMode(m){
     if (m === 'dad' && dadPrivate() && !hasCode('dad')){
-      toast(T('مصروف بابا مقفول — بابا يفتحه من إعداداته'));
+      toast(T('مصروفه مقفول — هو يفتحه من إعداداته'));
       return;
     }
     if (!unlockedOk(m)){
@@ -3389,7 +3391,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
         '</div>'+
         (waCred() ? T('<button class="btn ghost block" style="margin-top:10px" data-act="wunlock">افتح بالبصمة / Face ID</button>') : '')+
       '</div>'+
-      T('<div class="tiny muted center" style="margin-top:14px">نسيت الكود؟ بابا يقدر يغيّره من إعداداته.</div>');
+      T('<div class="tiny muted center" style="margin-top:14px">نسيت الكود؟ هو يقدر يغيّره من إعداداته.</div>');
     appEl.innerHTML = '<div class="screen">'+body+'</div>';
     translateDom(appEl);
   }
@@ -4319,8 +4321,8 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
   function codesCard(){
     return T('<div class="sec"><h2>الأكواد (PIN)</h2></div>')+
       '<div class="card">'+
-        T('<div class="between"><span class="small muted">كود بابا (صفحتك انت)</span><b class="small">')+(hasCode('dad')?T('مفعّل'):T('مش متظبط'))+'</b></div>'+
-        '<button class="btn primary block" style="margin-top:8px" data-act="codesheet" data-val="dad">'+(hasCode('dad')?T('تغيير كود بابا'):T('حط كود بابا (٦ أرقام)'))+'</button>'+
+        T('<div class="between"><span class="small muted">كودك (صفحتك انت)</span><b class="small">')+(hasCode('dad')?T('مفعّل'):T('مش متظبط'))+'</b></div>'+
+        '<button class="btn primary block" style="margin-top:8px" data-act="codesheet" data-val="dad">'+(hasCode('dad')?T('تغيير كودك'):T('حط كودك (٦ أرقام)'))+'</button>'+
         T('<div class="between" style="margin-top:12px"><span class="small muted">كود ماما (واجهتها هي)</span><b class="small">')+(hasCode('mom')?T('مفعّل'):T('مش متظبط'))+'</b></div>'+
         '<button class="btn ghost block" style="margin-top:8px" data-act="codesheet" data-val="mom">'+(hasCode('mom')?T('تغيير كود ماما'):T('حط كود ماما (٦ أرقام)'))+'</button>'+
         T('<div class="tiny muted" style="margin-top:10px;line-height:1.8">انت اللي بتحدد الأكواد وتغيّرها. الكود بيتحفظ بصمة مشفّرة، ومحدش يقدر يقراه من الملف.</div>')+
@@ -4524,10 +4526,10 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     if (who === 'dad' && dadPrivate()){
       return ''+
         '<div class="top"><button class="iconbtn" data-act="go" data-val="home" style="margin-top:6px">'+icon('back')+'</button>'+
-          T('<div class="grow"><h1 style="font-size:20px">مصروف بابا</h1><div class="sub">مقفول</div></div></div>')+
+          T('<div class="grow"><h1 style="font-size:20px">مصروفه</h1><div class="sub">مقفول</div></div></div>')+
         '<div class="card"><div class="empty"><div class="em">🔒</div>'+
-          T('<p style="font-weight:700;color:var(--ink)">مصروف بابا مقفول</p>')+
-          T('<p class="small muted" style="line-height:1.8">ماما مش شايفة مصاريف بابا الشخصية. لو بابا عايز يفتحها، بيدخل بحسابه ويشغّل «اسمح لماما تشوف مصاريفي» من إعداداته.</p>')+
+          T('<p style="font-weight:700;color:var(--ink)">مصروفه مقفول</p>')+
+          T('<p class="small muted" style="line-height:1.8">ماما مش شايفة مصاريفه الشخصية. لو بابا عايز يفتحها، بيدخل بحسابه ويشغّل «اسمح لماما تشوف مصاريفي» من إعداداته.</p>')+
         '</div></div>';
     }
     var key = (who === 'dad') ? 'dad' : 'mom';
@@ -4542,8 +4544,8 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     var other = (key === 'dad') ? 'mom' : 'dad';
 
     return ''+
-      T('<div class="top"><div class="grow"><h1>مصروف ')+personName(key)+'</h1>'+
-        T('<div class="sub">ظرف مستقل — مش داخل في ظرف ')+personName(other)+'</div></div></div>'+
+      T('<div class="top"><div class="grow"><h1>')+personOf(key)+'</h1>'+
+        T('<div class="sub">ظرف مستقل — مش داخل في ')+personEnv(other)+'</div></div></div>'+
 
       '<div class="two" style="margin-bottom:14px">'+
         ['mom','dad'].map(function(w){
@@ -4577,9 +4579,9 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
 
       T('<div class="sec"><h2>مصاريف الشهر</h2><span class="small muted num">')+EG(spent)+'</span></div>'+
       (list.length ? '<div class="card">'+list.map(expRow).join('')+'</div>'
-        : T('<div class="card"><div class="empty"><div class="em">🧾</div><p>مفيش مصاريف مسجلة لـ')+personName(key)+T(' الشهر ده.</p></div></div>'))+
+        : T('<div class="card"><div class="empty"><div class="em">🧾</div><p>')+(key==='dad'?T('مفيش مصاريف مسجلة له'):T('مفيش مصاريف مسجلة لماما'))+T(' الشهر ده.</p></div></div>'))+
 
-      T('<div class="note info" style="margin-top:14px">مصروف ')+personName(key)+T(' ليه ظرف لوحده جوه الميزانية، وتقدري تنقلي بينه وبين أي ظرف تاني من «الأظرف».</div>')+
+      T('<div class="note info" style="margin-top:14px">')+personOf(key)+T(' ليه ظرف لوحده جوه الميزانية، وتقدري تنقلي بينه وبين أي ظرف تاني من «الأظرف».</div>')+
       '<div style="height:16px"></div>';
   }
 
@@ -5504,7 +5506,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
           return v > 0 ? '<div class="item"><div class="grow"><div class="t" style="font-weight:600;font-size:14px">'+esc(c)+'</div></div><div class="a num">'+EG(v)+'</div></div>' : '';
         }).join('');
         var noCat = sum(expIn(mk), function(e){ return (e.status!=='expected' && e.env===k && !e.cat) ? e.amount : 0; });
-        return T('<div class="sec"><h2>مصروف ')+personName(k)+'</h2><span class="small muted num">'+EG(sp)+T(' من ')+EG(al)+'</span></div>'+
+        return T('<div class="sec"><h2>')+personOf(k)+'</h2><span class="small muted num">'+EG(sp)+T(' من ')+EG(al)+'</span></div>'+
           '<div class="card">'+(rows || T('<div class="empty" style="padding:12px"><p>مفيش مصاريف مسجلة بالبنود.</p></div>'))+
           (noCat>0 ? T('<div class="between" style="padding-top:8px"><span class="small muted">من غير بند</span><b class="num">')+EG(noCat)+'</b></div>' : '')+
           '</div>';
@@ -5671,7 +5673,7 @@ async function rewrapForPin(header, dek, newPin){
     var sec = S.security || { autoMin:0, onResume:true };
     var opts = [[0,T('مقفول')],[1,T('دقيقة')],[5,T('٥ دقايق')],[15,T('١٥ دقيقة')],[30,T('٣٠ دقيقة')]];
     return '<div class="card" style="margin-top:10px">'+
-      T('<div class="between"><span class="small muted">كود بابا</span><b class="small">')+(hasCode('dad')?T('مفعّل'):T('مفيش'))+'</b></div>'+
+      T('<div class="between"><span class="small muted">كودك</span><b class="small">')+(hasCode('dad')?T('مفعّل'):T('مفيش'))+'</b></div>'+
       T('<div class="between" style="margin-top:6px"><span class="small muted">كود ماما</span><b class="small">')+(hasCode('mom')?T('مفعّل'):T('مفيش'))+'</b></div>'+
       '<button class="btn ghost block" style="margin-top:10px" data-act="opencodes" data-val="'+mode()+T('">تعيين أو تغيير الكود</button>')+
       T('<div class="between" style="margin-top:14px"><span class="small muted">البصمة / Face ID</span><b class="small" id="wa-state">بنتأكد…</b></div>')+
@@ -6542,7 +6544,7 @@ async function rewrapForPin(header, dek, newPin){
       '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('down','sm')+'</div>'+
         T('<div class="grow"><div style="font-weight:800;font-size:14px">وصلك ملف مصاريف من بابا؟</div>')+
         '<div class="small muted">'+(li ? (T('آخر استيراد: ')+dmy(new Date(li.at).toISOString().slice(0,10))+' — '+li.added+T(' مصروف')) : T('افتحيه وشوفي اللي جواه قبل ما يتحسب أي حاجة'))+'</div></div></div>'+
-      '<button class="btn primary block" style="margin-top:10px" data-act="go" data-val="import">'+icon('down','sm')+T(' استقبل مصاريف بابا</button>')+
+      '<button class="btn primary block" style="margin-top:10px" data-act="go" data-val="import">'+icon('down','sm')+T(' استقبل مصاريفه</button>')+
     '</div>';
   }
   function parseDadFile(text){
@@ -6584,7 +6586,7 @@ async function rewrapForPin(header, dek, newPin){
   }
   function screenImport(){
     var d = impDraft;
-    var head = T('<div class="top"><div class="grow"><h1>استقبل مصاريف بابا</h1>')+
+    var head = T('<div class="top"><div class="grow"><h1>استقبل مصاريفه</h1>')+
       T('<div class="sub">هتشوفي اللي جواه قبل ما يتحسب أي حاجة</div></div></div>');
 
     if (!d || d.err){
@@ -6622,7 +6624,7 @@ async function rewrapForPin(header, dek, newPin){
         (period ? T('<div class="between" style="margin-top:6px"><span class="small muted">الدورة</span><span class="small">')+esc(period)+'</span></div>' : '')+
         (o.generated_at ? T('<div class="between" style="margin-top:6px"><span class="small muted">تاريخ الملف</span><span class="small">')+esc(dmy(String(o.generated_at).slice(0,10)))+'</span></div>' : '')+
       '</div>'+
-      T('<div class="note" style="margin-top:12px">هيتضاف على <b>«مصاريف بابا»</b> — بتتخصم من متبقيه هو، وميزانية ماما مش بتتأثر.</div>')+
+      T('<div class="note" style="margin-top:12px">هيتضاف على <b>«مصاريفه»</b> — بتتخصم من متبقيه هو، وميزانية ماما مش بتتأثر.</div>')+
       T('<div class="sec"><h2>اللي جواه</h2><span class="small muted">')+Math.min(3, sample.length)+T(' من ')+d.rows.length+'</span></div>'+
       '<div class="card">'+sample.map(function(ex){
         return '<div class="item"><div class="eicon dad" style="width:34px;height:34px;border-radius:11px">'+icon('wallet','sm')+'</div>'+
@@ -7625,7 +7627,7 @@ async function rewrapForPin(header, dek, newPin){
   function openCodes(who){
     var w = (who === 'mom') ? 'mom' : 'dad';
     var has = hasCode(w);
-    var body = '<div class="field"><label>'+(has ? 'الكود الجديد' : 'الكود')+' ('+ (w==='dad'?'بابا':'ماما') +')</label>'+
+    var body = '<div class="field"><label>'+(has ? 'الكود الجديد' : 'الكود')+' ('+ (w==='dad'?'كودك':'كود ماما') +')</label>'+
         T('<input class="input num" id="c-new" inputmode="numeric" maxlength="6" placeholder="٦ أرقام" style="direction:ltr;text-align:center;letter-spacing:8px"></div>')+
       T('<div class="field"><label>تاني مرة</label>')+
         T('<input class="input num" id="c-rep" inputmode="numeric" maxlength="6" placeholder="٦ أرقام" style="direction:ltr;text-align:center;letter-spacing:8px"></div>')+
@@ -7633,7 +7635,7 @@ async function rewrapForPin(header, dek, newPin){
         ? T('الكود ده بيفتح صفحتك انت: دخلك وتقاريرك ومصروف البيت. ماما مش هتشوفهم.')
         : T('الكود ده بيفتح واجهة ماما بس — مش هتشوف دخلك ولا تقاريرك.'))+
       '</div>';
-    openSheet(has ? ('تغيير كود '+(w==='dad'?'بابا':'ماما')) : ('كود '+(w==='dad'?'بابا':'ماما')), body,
+    openSheet(has ? ((w==='dad'?'تغيير كودك':'تغيير كود ماما')) : ((w==='dad'?'كودك':'كود ماما')), body,
       '<button class="btn primary block" data-act="savecode" data-val="'+w+'">'+icon('check','sm')+T(' حفظ الكود</button>')+
       (has && w==='mom' ? '<button class="btn ghost block" style="margin-top:8px" data-act="clearMomCode">شيل كود ماما</button>' : ''));
   }
@@ -7649,7 +7651,7 @@ async function rewrapForPin(header, dek, newPin){
       if (w === mode()) unlocked[w] = true;
       closeSheet();
       render();
-      toast('كود '+(w==='dad'?'بابا':'ماما')+' اتحفظ');
+      toast((w==='dad'?'كودك':'كود ماما')+' اتحفظ');
     });
   }
 
@@ -7970,7 +7972,7 @@ async function rewrapForPin(header, dek, newPin){
     return (h%12||12)+':'+pad2(m)+' '+(h<12?T('ص'):T('م'));
   }
   function syncLine(){
-    if (!syncOn()) return T('مش مفعّلة — فعّليها عشان مصاريف بابا توصلك لوحدها.');
+    if (!syncOn()) return T('مش مفعّلة — فعّليها عشان مصاريفه توصلك لوحدها.');
     var st = SYNC_STATUS.state;
     if (st === 'syncing') return 'بيزامن دلوقتي…';
     if (st === 'offline') return 'مفيش نت دلوقتي — أول ما يرجع هيزامن لوحده.';
@@ -7982,7 +7984,7 @@ async function rewrapForPin(header, dek, newPin){
     var on = syncOn();
     var body;
     if (!on){
-      body = T('<div class="note info">المزامنة بتخلي مصاريف بابا توصلك لوحدها، وإنتي كمان تشوفي اللي هو سجله. كل موبايل بيفضل شغال لو النت قطع.</div>')+
+      body = T('<div class="note info">المزامنة بتخلي مصاريفه توصلك لوحدها، وإنتي كمان تشوفي اللي هو سجله. كل موبايل بيفضل شغال لو النت قطع.</div>')+
         '<button class="btn primary block" style="margin-top:10px" data-act="syncon">'+icon('trend','sm')+T(' فعّلي المزامنة</button>')+
         '<div class="divider"></div>'+
         T('<div class="field" style="margin-bottom:8px"><label>عندك كود من الموبايل التاني؟</label>')+
