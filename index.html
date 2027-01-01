@@ -1657,7 +1657,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "مصدر": "Source",
  "مصدر غير مذكور": "source not stated",
  "مصروف (": "expense (",
- "مصروف البيت": "Household spending",
+ "مصروف البيت": "household spend",
  "مصروف ماما:": "Mom's spending:",
  "مصروف مسجل الشهر ده:": "Recorded spending this month:",
  "مصروف مكرر": "duplicate expense",
@@ -1913,6 +1913,8 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "% من الشهر · صرفتي ": "% of the month elapsed · you spent ",
  "أسرع من الشهر": "ahead of the month",
  "ماشي تمام": "on track",
+ "صرف البيت": "household spending",
+ "مصاريفك انت آخر ١٤ يوم:": "Your own spending, last 14 days:",
  " (الثابتة جوه ماما)": " (fixed inside mom's)",
  " (بعد استبعاد <b class=\"num\">": " (after excluding <b class=\"num\">",
  " + ثابتة ": " + Fixed ",
@@ -2083,6 +2085,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "% · يوم ": "% · day ",
  "% خلصت": "% Done",
  "% من البند). لو رجعت لحد الميزانية توفر <b class=\"num\">": "% of the item). If you get back to the budget limit you save <b class=\"num\">",
+ "% من الشهر · صرف البيت ": "% of the month · household spending ",
  "% من الهدف": "% of the goal",
  "% من مصروف البيت": "% from the household spending",
  "% من ميزانية البيت · ": "% from the household budget · ",
@@ -2440,6 +2443,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">انت اللي بتحدد الأكواد وتغيّرها. الكود بيتحفظ بصمة مشفّرة، ومحدش يقدر يقراه من الملف.</div>": "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">You set and change the codes. The code is saved as an encrypted fingerprint, and nobody can read it from the file.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">لما يبقى مقفول، ماما بتشوف مصاريف البيت بس — مش مصاريفك الشخصية ولا إجمالي دخلك.</div>": "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">While it's locked, mom sees household spending only — not your personal spending and not your total income.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:10px;text-align:center\">دي تبع إيه؟ دوسة واحدة وبتتسجل.</div>": "<div class=\"tiny muted\" style=\"margin-top:10px;text-align:center\">Which envelope? One tap and it's recorded.</div>",
+ "<div class=\"tiny muted\" style=\"margin-top:2px\">مصاريفك انت آخر ١٤ يوم: <b class=\"num\">": "<div class=\"tiny muted\" style=\"margin-top:2px\">Your own spending, last 14 days: <b class=\"num\">",
  "<div class=\"tiny muted\" style=\"margin-top:6px\">اتصرف ": "<div class=\"tiny muted\" style=\"margin-top:6px\">spent ",
  "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">ده تحويل داخل، يعني دخل مش مصروف.</div>": "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">This is an incoming transfer, so it's income, not an expense.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">مجموع الظروف = إجمالي المصروف بالظبط.</div>": "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">The envelopes add up to exactly the total.</div>",
@@ -2495,7 +2499,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "<input class=\"input\" id=\"w-area\" data-wiz=\"area\" placeholder=\"مثال: بنها — وسط البلد\" value=\"": "<input class=\"input\" id=\"w-area\" data-wiz=\"area\" placeholder=\"e.g. Banha — downtown\" value=\"",
  "<input class=\"input\" id=\"x-note\" placeholder=\"مثال: خضار من السوق\" value=\"": "<input class=\"input\" id=\"x-note\" placeholder=\"e.g. vegetables from the market\" value=\"",
  "<option value=\"\">— اختاري —</option>": "<option value=\"\">— Choose —</option>",
- "<option value=\"\">— مصروف البيت —</option>": "<option value=\"\">— Household spending —</option>",
+ "<option value=\"\">— مصروف البيت —</option>": "<option value=\"\">— household spend —</option>",
  "<p class=\"small muted\" style=\"line-height:1.8\">ماما مش شايفة مصاريف بابا الشخصية. لو بابا عايز يفتحها، بيدخل بحسابه ويشغّل «اسمح لماما تشوف مصاريفي» من إعداداته.</p>": "<p class=\"small muted\" style=\"line-height:1.8\">Mom can't see dad's personal spending. If dad wants to open it, he signs in with his code and turns on “Let mom see my spending” in his settings.</p>",
  "<p style=\"font-weight:700;color:var(--ink)\">مصروف بابا مقفول</p>": "<p style=\"font-weight:700;color:var(--ink)\">Dad's spending is locked</p>",
  "<p>ضيفي أولادك عشان نحسب مصروفهم اليومي والدروس والمواصلات.</p>": "<p>Add your kids so we can work out their daily spending, lessons and transport.</p>",
@@ -5780,6 +5784,50 @@ async function rewrapForPin(header, dek, newPin){
             : (T('ماما ')+fmt(b)+T(' + ثابتة ')+fmt(fixedTot)+T(' + مستحق ')+fmt(dueExtra)))+
         numCard(T('ميزانية البيت'), avail, 'bal', ffMom ? (T('من ')+fmt(b)+T(' بعد الثابتة ')+fmt(fixedTot)) : T('اللي بتصرفه ماما'))+
       '</div>'+
+
+      (function(){
+        var all = expIn(mk).filter(function(e){ return e.status !== 'expected'; });
+        if (!all.length) return '';
+        var byEnv = {};
+        all.forEach(function(e){ var k = envKeyOf(e); byEnv[k] = (byEnv[k] || 0) + num(e.amount); });
+        var parts = Object.keys(byEnv).map(function(k){ var meta = ENVMAP[k] || UNSORTED; return { k:k, name:meta.name, v:byEnv[k] }; })
+          .sort(function(x,y){ return y.v - x.v; });
+        var top = parts.slice(0, 5), rest = parts.slice(5).reduce(function(a,p){ return a + p.v; }, 0);
+        if (rest > 0) top = top.concat([{ k:'rest', name:'باقي الأظرف', v:rest }]);
+        var total = parts.reduce(function(a,p){ return a + p.v; }, 0);
+        var mine = [], mineTot = 0;
+        for (var i = 13; i >= 0; i--){
+          var d = iso(new Date(Date.now() - i*86400000));
+          var v = sum(all, function(e){ return (e.date === d && (e.env === 'dad' || e.by === 'dad')) ? num(e.amount) : 0; });
+          mine.push(v); mineTot += v;
+        }
+        var elapsedPct = pct(cycleDayIndex(mk), cycleDayCount(mk));
+        var spendPct = pct(total, avail);
+        var pace = spendPct - elapsedPct;
+        return '<div class="card" style="margin-top:12px">'+
+          '<div class="between"><div style="font-weight:800;font-size:14px">'+T('الشهر في صورة')+'</div>'+
+            '<span class="tiny muted">'+T('مصروف البيت')+'</span></div>'+
+          '<div class="row" style="gap:14px;margin-top:12px;align-items:center">'+
+            '<div style="position:relative;flex:0 0 auto">'+donutSVG(top, 124, 14)+
+              '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">'+
+                '<div class="tiny muted">'+T('اتصرف')+'</div>'+
+                '<div class="num" style="font-weight:800;font-size:15px">'+fmt(total)+'</div></div>'+
+            '</div>'+
+            '<div class="grow" style="min-width:0">'+top.map(function(p, idx){
+              return '<div class="row" style="gap:8px;align-items:center;margin-bottom:6px">'+
+                '<i style="width:9px;height:9px;border-radius:3px;background:'+CHART_COLORS[idx % CHART_COLORS.length]+';flex:0 0 auto"></i>'+
+                '<span class="tiny" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(T(p.name))+'</span>'+
+                '<span class="tiny num muted">'+fmt(p.v)+'</span></div>';
+            }).join('')+'</div>'+
+          '</div>'+
+          (mineTot > 0 ? '<div style="margin-top:10px">'+sparkSVG(mine, 240, 52, 'var(--gold)')+'</div>'+
+            T('<div class="tiny muted" style="margin-top:2px">مصاريفك انت آخر ١٤ يوم: <b class="num">')+fmt(mineTot)+'</b></div>' : '')+
+          '<div class="between" style="margin-top:8px">'+
+            T('<span class="tiny muted">عدّى ')+Math.round(elapsedPct)+T('% من الشهر · صرف البيت ')+Math.round(spendPct)+'%</span>'+
+            '<span class="tag '+(pace > 8 ? 'exp' : 'paid')+'">'+(pace > 8 ? T('أسرع من الشهر') : T('ماشي تمام'))+'</span>'+
+          '</div>'+
+        '</div>';
+      })()+
 
       (inc <= 0 ? T('<div class="note warn" style="margin-top:12px">لسه مدخلتش دخلك الشهري.</div>') : '')+
       (inc > 0 && free < 0 ? T('<div class="note warn" style="margin-top:12px">توزيعك أكبر من دخلك بـ <b class="num">')+EG(-free)+'</b>.</div>' : '')+
