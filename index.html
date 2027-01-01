@@ -3348,6 +3348,26 @@ body.scr-settings .btn{font-size:12.5px}
     }}).then(function(a){ return !!a; });
   }
 
+  /* بصمة تلقائية أول ما شاشة القفل تظهر — محاولة واحدة كل مرة */
+  var waAutoTried = false, wasLockScreen = false;
+  function waUnlockNow(silentFail){
+    var who = lockWho === 'dad' ? 'dad' : 'mom';
+    unlocked[who] = true; lockOpen = false; lockPin = ''; lockFails = 0; lockUntil = 0;
+    armIdleCfg(); setMode(who); toast(T('أهلاً بيك'));
+  }
+  function maybeAutoBio(){
+    try {
+      if (!lockOpen || waAutoTried) return;
+      if (!waCred()) return;
+      if (lockUntil > Date.now()) return;
+      waAutoTried = true;
+      waVerify().then(function(ok){
+        if (!ok) return;
+        waUnlockNow(true);
+      }, function(){ /* المستخدم لغى أو فشلت — نسيب شاشة الكود زي ما هي */ });
+    } catch(e){}
+  }
+
   function armIdle(){
     clearTimeout(idleTimer);
     idleTimer = setTimeout(function(){
@@ -3355,7 +3375,7 @@ body.scr-settings .btn{font-size:12.5px}
       if (hasCode('mom')) unlocked.mom = false;
       if (hasCode('dad')) unlocked.dad = false;
       if (!unlockedOk(mode())){ lockOpen = true; lockWho = mode(); lockPin = ''; }
-      if (lockOpen) render();
+      if (lockOpen){ waAutoTried = false; render(); }
     }, 60000);
   }
   function armIdleCfg(){
@@ -3367,7 +3387,7 @@ body.scr-settings .btn{font-size:12.5px}
       if (hasCode('mom')) unlocked.mom = false;
       if (hasCode('dad')) unlocked.dad = false;
       if (!unlockedOk(mode())){ lockOpen = true; lockWho = mode(); lockPin = ''; }
-      if (lockOpen) render();
+      if (lockOpen){ waAutoTried = false; render(); }
     }, Math.max(1000, m * 60000));
   }
 
@@ -3416,6 +3436,7 @@ body.scr-settings .btn{font-size:12.5px}
   }
 
   function render(){
+    wasLockScreen = false;
     if (!S || !S.setup){ renderWizard(); return; }
     if (lockOpen){ renderLock(); return; }
     var dadRoute = ['dhome','dmine','dreports','dsettings','dsend'].indexOf(route.name) >= 0;
@@ -3456,6 +3477,7 @@ body.scr-settings .btn{font-size:12.5px}
   }
 
   function renderLock(){
+    if (!wasLockScreen){ waAutoTried = false; wasLockScreen = true; }
     document.body.classList.remove('dad-mode');
     document.body.classList.toggle('dark', darkOn);
     navEl.innerHTML = '';
@@ -3488,6 +3510,8 @@ body.scr-settings .btn{font-size:12.5px}
       T('<div class="tiny muted center" style="margin-top:14px">نسيت الكود؟ هو يقدر يغيّره من إعداداته.</div>');
     appEl.innerHTML = '<div class="screen">'+body+'</div>';
     translateDom(appEl);
+    /* محاولة بصمة واحدة تلقائيًا بعد ما الشاشة تترسم */
+    setTimeout(maybeAutoBio, 420);
   }
 
   function paintLockDots(){
@@ -5870,6 +5894,7 @@ async function rewrapForPin(header, dek, newPin){
     if (sec.onResume === false){ secAwayAt = 0; secLastAct = Date.now(); return; }
     if (secAwayAt && !unlockedOk(mode())){
       lockWho = mode(); lockOpen = true; lockPin = '';
+      waAutoTried = false;
       render();
     }
     secAwayAt = 0; secLastAct = Date.now();
@@ -7393,11 +7418,10 @@ async function rewrapForPin(header, dek, newPin){
         render(); toast(T('البصمة اتشالت من الجهاز'));
         break;
       case 'wunlock':
+        waAutoTried = true;
         waVerify().then(function(ok){
           if (!ok){ toast(T('البصمة مش مقروءة')); return; }
-          var who = lockWho === 'dad' ? 'dad' : 'mom';
-          unlocked[who] = true; lockOpen = false; lockPin = ''; lockFails = 0; lockUntil = 0;
-          armIdleCfg(); setMode(who); toast(T('أهلاً بيك'));
+          waUnlockNow(false);
         }, function(){ toast(T('البصمة مش متاحة دلوقتي — استخدم الكود')); });
         break;
       case 'envpick':
