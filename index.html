@@ -5952,9 +5952,10 @@ async function rewrapForPin(header, dek, newPin){
         '<div class="card" style="margin-top:10px">'+
         T('<div class="small muted" style="line-height:1.7">البيانات كلها محفوظة على الجهاز ده لوحده. لو مسحتي بيانات المتصفح أو غيرتي الموبايل، مش هتلاقيها — خدي نسخة كل فترة.</div>')+
         '<div class="two" style="margin-top:12px">'+
-          '<button class="btn ghost" data-act="backup">'+icon('down','sm')+T(' نسخة احتياطية</button>')+
+          '<button class="btn primary" data-act="backup">'+icon('down','sm')+T(' نسخة احتياطية</button>')+
           '<button class="btn ghost" data-act="restore">'+icon('up','sm')+T(' استعادة نسخة احتياطية</button>')+
         '</div>'+
+        T('<button class="btn ghost block" style="margin-top:8px" data-act="backupshare">مشاركة النسخة (واتساب/درايف)</button>')+
         '<input type="file" id="restorefile" accept="application/json,.json" class="hide">'+
         '<details style="margin-top:12px">'+
           '<summary class="small" style="cursor:pointer;font-weight:700">'+T('لو منتقي الملفات مش بيفتح — الصق محتوى النسخة')+'</summary>'+
@@ -6579,6 +6580,7 @@ async function rewrapForPin(header, dek, newPin){
           '<button class="btn ghost" data-act="backup">'+icon('down','sm')+T(' نسخة احتياطية</button>')+
           '<button class="btn ghost" data-act="restore">'+icon('up','sm')+T(' استعادة نسخة احتياطية</button>')+
         '</div>'+
+        T('<button class="btn ghost block" style="margin-top:8px" data-act="backupshare">مشاركة النسخة (واتساب/درايف)</button>')+
         '<input type="file" id="restorefile" accept="application/json,.json" class="hide">'+
         '</div>')+
       drawer('dadark',T('الوضع الليلي'), darkOn ? T('مفعّل') : T('مقفول'),
@@ -7542,6 +7544,7 @@ async function rewrapForPin(header, dek, newPin){
 
       case 'savesettings': saveSettings(); break;
       case 'backup': doBackup(); break;
+      case 'backupshare': doBackupShare(); break;
       case 'dadshare':
         if (!dadShareOn() && hasCode('dad') && !unlockedOk('dad')){ lockWho='dad'; lockOpen=true; lockPin=''; render(); break; }
         S.dadShare = { on: !dadShareOn(), at: Date.now() };
@@ -7819,8 +7822,46 @@ async function rewrapForPin(header, dek, newPin){
   function backupText(){ return JSON.stringify(S, null, 1); }
   function backupName(){ return 'tadbira-backup-'+iso(new Date())+'.json'; }
   /* النسخة بتتشارك عن طريق share sheet (أندرويد/المتصفح) لو متاح، وإلا بتنزل كملف */
+  function doBackupShare(){
+    var name = backupName(), text = backupText();
+    try {
+      if (window.TadbiraNative && typeof window.TadbiraNative.shareJson === 'function'){
+        window.TadbiraNative.shareJson(name, text);
+        toast(T('هتختار تطبيق تبعته عليه'));
+        return;
+      }
+    } catch(e){}
+    try {
+      if (window.File && navigator.canShare){
+        var f = new File([text], name, { type:'application/json' });
+        if (navigator.canShare({ files:[f] })){
+          navigator.share({ files:[f], title:T('نسخة احتياطية من تدبيرة') }).catch(function(){});
+          toast(T('هتختار تطبيق تبعته عليه'));
+          return;
+        }
+      }
+    } catch(e){}
+    download(name, text, 'application/json');
+    toast(T('النسخة نزلت على جهازك — ')+name);
+  }
   function doBackup(){
     var name = backupName(), text = backupText();
+    /* ١) الحفظ المباشر على التليفون (جوه الـAPK) — من غير شير شيت */
+    try {
+      if (window.TadbiraNative && typeof window.TadbiraNative.saveBackup === 'function'){
+        var where = window.TadbiraNative.saveBackup(name, text);
+        if (where){ toast(T('اتحفظ في ')+where); return; }
+      }
+    } catch(e){}
+    /* ٢) متصفح: تنزيل عادي */
+    try {
+      if (!(window.TadbiraNative && window.TadbiraNative.saveBackup)){
+        download(name, text, 'application/json');
+        toast(T('النسخة نزلت على جهازك — ')+name);
+        return;
+      }
+    } catch(e){}
+    /* ٣) آخر حل: شير شيت */
     try {
       if (window.TadbiraNative && typeof window.TadbiraNative.shareJson === 'function'){
         window.TadbiraNative.shareJson(name, text);
