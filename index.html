@@ -624,6 +624,48 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
 @keyframes tadFadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .screen{animation:tadFadeUp .22s cubic-bezier(.2,.7,.3,1)}
 @media(prefers-reduced-motion:reduce){.screen{animation:none}.nav button:active{transform:none}}
+
+/* ================= الهيدر: لوجو + جرس ================= */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 2px 6px;max-width:1080px}
+.tb-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.tb-logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#0E7C5A,#0A6248);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(14,124,90,.22);flex:0 0 auto}
+.tb-logo svg{width:24px;height:24px}
+.tb-name{font-size:19px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+.tb-bell{position:relative;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:var(--card);border:1px solid var(--hair);color:var(--ink);box-shadow:var(--sh-1);flex:0 0 auto}
+.tb-bell:active{transform:scale(.96)}
+.tb-bell .ic{width:21px;height:21px}
+.tb-badge{position:absolute;top:-5px;left:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;
+  background:var(--danger);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+body.dark .tb-logo{background:linear-gradient(145deg,#10B981,#0E7C5A);box-shadow:none}
+body.dark .tb-bell{background:var(--card);border-color:var(--line);color:var(--ink)}
+body.dark .tb-badge{color:#1A0A0A}
+@media(min-width:900px){.topbar{padding-top:18px}}
+
+/* ================= شاشة الحساب/الإعدادات (هيكل المرجع) ================= */
+.acc{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--hair);
+  border-radius:var(--r-lg);padding:14px;box-shadow:var(--sh-2);margin-top:6px}
+.acc-av{width:52px;height:52px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:20px;color:#fff;background:linear-gradient(145deg,#0E7C5A,#0A6248)}
+body.dark .acc-av{background:linear-gradient(145deg,#10B981,#0E7C5A);color:#06140F}
+.acc-txt{flex:1;min-width:0}
+.acc-nm{font-weight:800;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.acc-role{font-size:11px;font-weight:700;color:var(--emerald-d);background:var(--emerald-l);
+  padding:3px 9px;border-radius:99px;flex:0 0 auto}
+.drw{margin-top:10px;border-radius:var(--r-md);overflow:hidden}
+.drw-h{width:100%;display:flex;align-items:center;gap:10px;padding:14px 12px;text-align:right;background:transparent}
+.drw-h .drw-ic{width:34px;height:34px;border-radius:11px;background:var(--emerald-l);color:var(--emerald-d);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
+.drw-h .drw-t{font-weight:700;font-size:14.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drw-h .drw-n{font-size:12px;color:var(--muted);flex:0 0 auto;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drw-h .drw-c{color:var(--faint);flex:0 0 auto;transform:rotate(0)}
+.drw.open .drw-h .drw-c{transform:rotate(90deg)}
+.drw-b{padding:0 12px 12px}
 </style>
 </head>
 <body>
@@ -1932,6 +1974,20 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "الرسالة فيها تحويل من غير ما تقول داخل ولا خارج. اختار.": "The message is a transfer but doesn't say in or out. Pick one.",
  "مصروف — خرج منك": "Expense — money out",
  "دخل — وصلك": "Income — money in",
+ "التنبيهات": "Alerts",
+ "مفيش تنبيهات دلوقتي. تمام كده.": "No alerts right now. All good.",
+ "ضيف إيميلك": "Add your email",
+ "إيميلك": "Your email",
+ "الإيميل بيتحفظ على الجهاز بس، زي باقي بياناتك. مفيش تسجيل دخول ومفيش سيرفر — بيستخدم إنك تعرف حسابك وتلاقيه في النسخة الاحتياطية.": "The email is stored on your device only, like the rest of your data. No sign-in and no server — it just identifies your account and travels with your backup.",
+ "احفظ": "Save",
+ "امسح الإيميل": "Remove the email",
+ "الإيميل مش صحيح": "That email isn't valid",
+ "الحساب الرئيسي": "main account",
+ "حساب ماما": "mom's account",
+ "مصروف البيت ": "Household budget ",
+ "الإيميل بيتحفظ على الجهاز بس، زي باقي بياناتك. مفيش تسجيل دخول ومفيش سيرفر": "The email is stored on your device only, like the rest of your data. No sign-in and no server",
+ "بيستخدم إنك تعرف حسابك وتلاقيه في النسخة الاحتياطية.": "it just identifies your account and travels with your backup.",
+ "لسه مدخلتش دخلك": "you haven't entered your income yet",
  " (الثابتة جوه ماما)": " (fixed inside mom's)",
  " (بعد استبعاد <b class=\"num\">": " (after excluding <b class=\"num\">",
  " + ثابتة ": " + Fixed ",
@@ -1950,6 +2006,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  " إشعار": " notification",
  " ابعت مصاريفي</button>": " Send my spending</button>",
  " اتعدى": " Exceeded",
+ " احفظ": " Save",
  " اربط بالكود</button>": " Link with the code</button>",
  " ارجع لشاشة البيت (أنا)</button>": " Back to home (Me)</button>",
  " استخدم الرقم ده": " Use this number",
@@ -2018,6 +2075,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  " صنفًا أحد طرفي النطاق فيها صفر كما ورد من المصدر؛ ده مش معناه إن الصنف مجاني.</div>": " items where one end of the range is zero as it came from the source; that doesn't mean the item is free.</div>",
  " صوّر فاتورة السوبر ماركت</button>": " Photograph a supermarket receipt</button>",
  " صوّر فاتورة بدل ما تكتب</button>": " Photograph a receipt instead of typing</button>",
+ " ضيف إيميلك": " Add your email",
  " ضيف بند</button></div>": " Add an item</button></div>",
  " ضيفي الالتزام</button>": " Add a bill</button>",
  " ضيفي التزام</button>": " Add a bill</button>",
@@ -2261,6 +2319,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "<div class=\"empty\" style=\"padding:12px\"><p>مفيش مصاريف في الدورة دي.</p></div>": "<div class=\"empty\" style=\"padding:12px\"><p>no expenses in this cycle.</p></div>",
  "<div class=\"empty\" style=\"padding:12px\"><p>مفيش مصاريف مسجلة بالبنود.</p></div>": "<div class=\"empty\" style=\"padding:12px\"><p>no expenses recorded with items.</p></div>",
  "<div class=\"empty\" style=\"padding:14px\"><p>مفيش التزامات مسجلة.</p></div>": "<div class=\"empty\" style=\"padding:14px\"><p>No bills recorded.</p></div>",
+ "<div class=\"empty\" style=\"padding:14px\"><p>مفيش تنبيهات دلوقتي. تمام كده.</p></div>": "<div class=\"empty\" style=\"padding:14px\"><p>No alerts right now. All good.</p></div>",
  "<div class=\"empty\" style=\"padding:14px\"><p>مفيش دروس مسجلة لـ": "<div class=\"empty\" style=\"padding:14px\"><p>no lessons recorded for",
  "<div class=\"empty\" style=\"padding:8px 0\"><div class=\"em\">🐖</div><p>حدّد مبلغ وتاريخ لتحويشة العمر، وكل مبلغ بتحوّشه بيتحسب فيها.</p></div>": "<div class=\"empty\" style=\"padding:8px 0\"><div class=\"em\">🐖</div><p>Set an amount and a date for your life savings, and every amount you set aside counts toward it.</p></div>",
  "<div class=\"empty\"><p>مفيش سعر مسجل للسلعة دي.</p></div>": "<div class=\"empty\"><p>no recorded price for this item.</p></div>",
@@ -2423,12 +2482,14 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "<div class=\"sec\"><h2>مصاريف موسمية (بالشهر)</h2></div>": "<div class=\"sec\"><h2>Seasonal expenses (monthly)</h2></div>",
  "<div class=\"sec\"><h2>مصروف ": "<div class=\"sec\"><h2>Expense ",
  "<div class=\"sec\"><h2>ملاحظات</h2></div>": "<div class=\"sec\"><h2>Notes</h2></div>",
+ "<div class=\"small muted\" style=\"line-height:1.7\">الإيميل بيتحفظ على الجهاز بس، زي باقي بياناتك. مفيش تسجيل دخول ومفيش سيرفر — بيستخدم إنك تعرف حسابك وتلاقيه في النسخة الاحتياطية.</div>": "<div class=\"small muted\" style=\"line-height:1.7\">The email is stored on your device only, like the rest of your data. No sign-in and no server — it just identifies your account and travels with your backup.</div>",
  "<div class=\"small muted\" style=\"line-height:1.7\">البيانات كلها محفوظة على الجهاز ده لوحده. لو مسحتي بيانات المتصفح أو غيرتي الموبايل، مش هتلاقيها — خدي نسخة كل فترة.</div>": "<div class=\"small muted\" style=\"line-height:1.7\">All the data is saved on this device alone. If you clear the browser data or change the phone, you won't find it — take a backup now and then.</div>",
  "<div class=\"small muted\" style=\"line-height:1.7\">انسخ نص إشعار البنك أو الرسالة زي ما هي والصقها هنا، وإحنا نطلّع منها المبلغ.</div>": "<div class=\"small muted\" style=\"line-height:1.7\">Copy the bank notification or message as it is and paste it here; we'll pull the amount out of it.</div>",
  "<div class=\"small muted\" style=\"line-height:1.8\">البيانات على جهازك، والبرنامج شغال من غير إنترنت. لو المزامنة مفعّلة، فيه نسخة على Supabase وتقدر تقفلها في أي وقت.</div>": "<div class=\"small muted\" style=\"line-height:1.8\">Your data is on your device, and the app works without internet. If sync is on, there's a copy on Supabase and you can switch it off any time.</div>",
  "<div class=\"small muted\" style=\"line-height:1.8\">بياناتك محفوظة على جهازك، والبرنامج شغال من غير إنترنت. لو فعّلتي المزامنة، نسخة مشفّرة بتروح لسيرفر Supabase عشان الموبايل التاني يشوفها — تقدر تقفلها في أي وقت.</div>": "<div class=\"small muted\" style=\"line-height:1.8\">Your data is saved on your device, and the app works without internet. If you turn sync on, an encrypted copy goes to a server Supabase so the other phone sees it — you can switch it off any time.</div>",
  "<div class=\"small muted\">الملف اللي وصلك على واتساب اسمه بيبدأ بـ tadbira-dad</div></div></div>": "<div class=\"small muted\">The file you got on WhatsApp starts with tadbira-dad</div></div></div>",
  "<div class=\"small muted\">صرفت ": "<div class=\"small muted\">spent ",
+ "<div class=\"small\" style=\"font-weight:700;margin-top:14px\">الالتزامات القادمة</div>": "<div class=\"small\" style=\"font-weight:700;margin-top:14px\">Upcoming bills</div>",
  "<div class=\"small\" style=\"margin-top:6px\">اكتبيه على الموبايل التاني مرة واحدة بس، وبعدها كل حاجة بتمشي لوحدها.</div></div>": "<div class=\"small\" style=\"margin-top:6px\">Type it on the other phone just once, then everything runs on its own.</div></div>",
  "<div class=\"small\" style=\"margin-top:6px;line-height:1.7\">متوسطات تجزئة تقريبية من ": "<div class=\"small\" style=\"margin-top:6px;line-height:1.7\">Approximate retail averages from ",
  "<div class=\"split\"><span>حدده بابا: <b class=\"num\">": "<div class=\"split\"><span>Set by Dad: <b class=\"num\">",
@@ -2502,7 +2563,6 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "<div style=\"text-align:left\"><div class=\"small muted\">عدد المصاريف</div>": "<div style=\"text-align:left\"><div class=\"small muted\">Number of expenses</div>",
  "<div style=\"text-align:left\"><div class=\"small muted\">عدد المصاريف</div><div class=\"num\" style=\"font-size:22px;font-weight:800\">": "<div style=\"text-align:left\"><div class=\"small muted\">Number of expenses</div><div class=\"num\" style=\"font-size:22px;font-weight:800\">",
  "<div style=\"text-align:left\"><div class=\"small muted\">من ميزانية</div><div style=\"font-weight:800\" class=\"num\">": "<div style=\"text-align:left\"><div class=\"small muted\">from the budget</div><div style=\"font-weight:800\" class=\"num\">",
- "<div><div class=\"nm\">شيّال الحمول</div><div class=\"sl\">عشان كل مسؤولية تبقى محسوبة</div></div></div>": "<div><div class=\"nm\">the load carrier</div><div class=\"sl\">so every responsibility is counted</div></div></div>",
  "<div><div class=\"small muted\">إجمالي الدروس شهريًا</div><div style=\"font-size:22px;font-weight:800\" class=\"num\">": "<div><div class=\"small muted\">Total lessons per month</div><div style=\"font-size:22px;font-weight:800\" class=\"num\">",
  "<div><div class=\"small muted\">إجمالي مصاريفك</div><div class=\"num\" style=\"font-size:22px;font-weight:800\">": "<div><div class=\"small muted\">Your total spending</div><div class=\"num\" style=\"font-size:22px;font-weight:800\">",
  "<div><div class=\"small muted\">المتبقي هذا الشهر</div><div style=\"font-size:22px;font-weight:800;color:var(--orange-d)\" class=\"num\">": "<div><div class=\"small muted\">Left this month</div><div style=\"font-size:22px;font-weight:800;color:var(--orange-d)\" class=\"num\">",
@@ -2589,6 +2649,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "تحذفي ": "Delete ",
  "حضانة ": "Nursery ",
  "حوّشت <b class=\"num\">": "Set aside <b class=\"num\">",
+ "دخلك الشهري ": "Your monthly income ",
  "دخلك الشهري: ": "Your monthly income: ",
  "رجعت بيانات ما قبل استيراد ": "Data from before the import restored ",
  "رصد ": "Observed ",
@@ -3221,10 +3282,31 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
     }, Math.max(1000, m * 60000));
   }
 
+  /* شارة الجرس: تنبيهات + معاملات ملتقطة مستنية المراجعة */
+  function bellCount(){
+    var n = 0;
+    try { n += alerts().length; } catch(e){}
+    try { n += capQueue.length; } catch(e){}
+    return n;
+  }
+  function topBar(){
+    if (!S || !S.setup) return '';
+    var n = bellCount();
+    return '<div class="topbar">'+
+      '<div class="tb-brand">'+
+        '<span class="tb-logo">'+logoSVG()+'</span>'+
+        '<span class="tb-name">'+T('تدبيرة')+'</span>'+
+      '</div>'+
+      '<button class="tb-bell" data-act="bell" aria-label="'+T('التنبيهات')+'">'+icon('bell')+
+        (n > 0 ? '<i class="tb-badge num">'+(n > 9 ? '9+' : n)+'</i>' : '')+
+      '</button>'+
+    '</div>';
+  }
+
   function modeBar(){
     var m = mode();
     var showEye = !lockOpen && !!S.setup;
-    return '<div class="modesw"><div class="row">'+
+    return topBar() + '<div class="modesw"><div class="row">'+
       '<div class="in">'+
         '<button data-act="mode" data-val="mom" class="'+(m==='mom'?'on':'')+'">'+icon('users')+' أنا</button>'+
         '<button data-act="mode" data-val="dad" class="'+(m==='dad'?'on':'')+'">'+icon('wallet')+' بابا</button>'+
@@ -3769,12 +3851,13 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
     var el = document.querySelector('[data-drw="'+id+'"]');
     if (el) el.classList.toggle('open', !!drawers[id]);
   }
-  function drawer(id, title, note, body, bare){
+  function drawer(id, title, note, body, bare, ic){
     return '<section class="drw '+(drwOpen(id)?'open':'')+'" data-drw="'+id+'">'+
       (bare ? '' : '<button class="drw-h" data-act="drw" data-val="'+id+'">'+
+        (ic ? '<span class="drw-ic">'+icon(ic,'sm')+'</span>' : '')+
         '<span class="drw-t">'+esc(title)+'</span>'+
         (note ? '<span class="drw-n">'+esc(note)+'</span>' : '')+
-        '<span class="drw-c">'+icon('down','sm')+'</span>'+
+        '<span class="drw-c">'+icon('back','sm')+'</span>'+
       '</button>')+
       '<div class="drw-b">'+body+'</div>'+
     '</section>';
@@ -4217,6 +4300,25 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
         '<div class="d">'+hh+' · '+esc(x.pkg||'')+' · '+esc(capWhy(x.why))+(x.amount?' · '+T('اتقرأ ')+EGp(x.amount):'')+'</div></div>'+
         '<div class="a">'+(x.ok ? '<span class="tag ok">'+T('اتقبل')+'</span>' : '<span class="tag exp">'+T('مرفوض')+'</span>')+'</div></div>';
     }).join('');
+  }
+
+  /* كارت الحساب أعلى الإعدادات (زي مرجع محمد) */
+  function accCard(who){
+    var name = (S.setup && S.setup.motherName) || T('ماما');
+    var isDad = who === 'dad';
+    var title = isDad ? T('بابا') : name;
+    var sub = isDad ? (income() > 0 ? T('دخلك الشهري ') + EG(income()) : T('لسه مدخلتش دخلك')) : T('مصروف البيت ') + EG(momAvail());
+    var mail = (S.setup && S.setup.email) ? String(S.setup.email) : '';
+    var initial = (title || 'ت').trim().charAt(0);
+    return '<div class="acc">'+
+      '<div class="acc-av">'+esc(initial)+'</div>'+
+      '<div class="acc-txt"><div class="acc-nm">'+esc(title)+'</div>'+
+        '<div class="acc-sub num">'+esc(sub)+'</div>'+
+        (mail ? '<div class="acc-mail">'+esc(mail)+'</div>'
+              : '<button class="acc-add" data-act="setemail">'+icon('plus','sm')+T(' ضيف إيميلك')+'</button>')+
+      '</div>'+
+      '<span class="acc-role">'+(isDad ? T('الحساب الرئيسي') : T('حساب ماما'))+'</span>'+
+    '</div>';
   }
 
   function codesCard(){
@@ -5696,22 +5798,23 @@ async function rewrapForPin(header, dek, newPin){
         T('<div class="between" style="margin-top:6px"><span class="small muted">ميزانية البيت</span><b class="num">')+EG(budget())+'</b></div>'+
       '</div>'+
 
-      drawer('sdata',T('بيانات البيت'),T('اسمك والدخل والدورة'), dataBody)+
+      accCard('mom')+
+      drawer('sdata',T('بيانات البيت'),T('اسمك والدخل والدورة'), dataBody, false, 'home')+
       drawer('scommit',T('الالتزامات الشهرية'), commitments.length ? commitments.length+T(' التزام') : T('مفيش'),
         '<div class="card" style="margin-top:10px">'+(commitments.length ? commitments.map(function(c){
           return '<div class="item"><div class="grow"><div class="t">'+esc(c.name)+T('</div><div class="d">يوم ')+c.day+T(' من الشهر</div></div>')+
             '<div class="a num">'+EG(c.amount)+'<small><button class="link" style="color:var(--danger)" data-act="delcommit" data-val="'+c.id+T('">حذف</button></small></div></div>');
         }).join('') : T('<div class="empty" style="padding:14px"><p>مفيش التزامات مسجلة.</p></div>'))+
         '<button class="btn ghost block" style="margin-top:10px" data-act="newcommit">'+icon('plus','sm')+T(' ضيفي التزام</button>')+
-        '</div>')+
-      drawer('sfixed',T('المصاريف الثابتة'), fixedFromMom() ? T('من ظرف ماما') : T('من الدخل'), fixedFromCard(true))+
-      drawer('shide',T('إخفاء الأرصدة'), hideOn ? T('مفعّل') : T('مقفول'), hideCard(true))+
+        '</div>', false, 'coin')+
+      drawer('sfixed',T('المصاريف الثابتة'), fixedFromMom() ? T('من ظرف ماما') : T('من الدخل'), fixedFromCard(true), false, 'cal')+
+      drawer('shide',T('إخفاء الأرصدة'), hideOn ? T('مفعّل') : T('مقفول'), hideCard(true), false, 'lock')+
       drawer('scapture',T('التقاط المصروف'), (function(){ try { return (window.TadbiraNative && window.TadbiraNative.notifAccess && window.TadbiraNative.notifAccess()) ? T('مفعّل') : T('مقفول'); } catch(e){ return T('مقفول'); } })(),
         T('<div class="card" style="margin-top:10px"><div class="small" style="font-weight:700">التقاط المصروف من إشعارات البنك</div>')+
         T('<div class="tiny muted" style="line-height:1.8;margin-top:4px">لما يوصلك إشعار بخصم أو دفع، التطبيق يسألك «صرفت كذا في إيه؟» وتختار الظرف بضغطة. الإشعارات بتتقرا على جهازك بس ومفيش حاجة بتطلع منه.</div>')+
         T('<button class="btn primary block" style="margin-top:10px" data-act="notifsettings">افتح إعدادات الوصول للإشعارات</button>')+
         T('<div class="tiny faint" style="margin-top:8px">كمان تقدر تشارك رسالة البنك للتطبيق من أي تطبيق تاني، وهيسألك برضه.</div>')+
-        '</div>')+
+        '</div>', false, 'bell')+
       drawer('ssecurity',T('مركز الأمان'), (S.security&&num(S.security.autoMin))?(T('قفل بعد ')+S.security.autoMin+T(' دقيقة')):T('كود وقفل وخصوصية'), securityCard())+
       drawer('slang',T('اللغة / Language'), isEN() ? 'English' : 'العربي', langCard())+
       drawer('sbackup',T('النسخ الاحتياطي'),T('نسخة على جهازك'),
@@ -5862,8 +5965,6 @@ async function rewrapForPin(header, dek, newPin){
 
     return ''+
       capWarnCard()+
-      '<div class="dadbrand"><div class="logo" style="width:46px;height:46px;border-radius:15px">'+logoSVG()+'</div>'+
-        T('<div><div class="nm">شيّال الحمول</div><div class="sl">عشان كل مسؤولية تبقى محسوبة</div></div></div>')+
 
       (function(){
         var incs = incomesIn(mk), tot = incomeTotal(mk);
@@ -6328,33 +6429,34 @@ async function rewrapForPin(header, dek, newPin){
         T('<div class="between"><span class="small muted">المتبقي معاك في الدورة</span><b class="num bal" style="font-size:19px">')+EG(dadRestNow())+'</b></div>'+
         T('<div class="between" style="margin-top:6px"><span class="small muted">الشهر بيبدأ يوم</span><b>')+cycleStartDay()+'</b></div>'+
       '</div>'+
+      accCard('dad')+
       drawer('caplog',T('آخر الإشعارات'), caplogNote(),
         '<div class="card" style="margin-top:10px">'+caplogBody()+'</div>'+
         '<div class="row" style="gap:8px;margin-top:8px">'+
           '<button class="btn ghost sm" style="flex:1" data-act="cappaste">'+icon('plus','sm')+T(' الصق إشعار')+'</button>'+
           '<button class="btn ghost sm" style="flex:1" data-act="caplogclear">'+T('امسح السجل')+'</button>'+
-        '</div>')+
+        '</div>', false, 'bell')+
       drawer('daprivacy',T('خصوصية مصاريفي'), dadShareOn() ? T('ماما شايفة مصاريفي') : T('مقفول على ماما'),
         T('<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:14px">اسمح لماما تشوف مصاريفي</div>')+
           T('<div class="tiny muted" style="line-height:1.7">مقفول افتراضيًا. وهي مقفولة كمان على شاشتك: مامش هتقدر تفتح تبويب «بابا» من غير كودك.</div></div>')+
           '<button class="chip '+(dadShareOn()?'on':'')+'" data-act="dadshare">'+(dadShareOn()?T('مفعّل'):T('مقفول'))+'</button></div>'+
         T('<div class="tiny muted" style="margin-top:10px;line-height:1.8">لما يبقى مقفول، ماما بتشوف مصاريف البيت بس — مش مصاريفك الشخصية ولا إجمالي دخلك.</div>')+
-        '</div>')+
-      drawer('dacodes',T('أكواد الدخول'),T('كود ماما وكودك'), '<div style="margin-top:10px">'+codesCard()+'</div>')+
-      drawer('dafixed',T('المصاريف الثابتة'), fixedFromMom() ? T('من ظرف ماما') : T('من الدخل'), fixedFromCard(true))+
-      drawer('dahide',T('إخفاء الأرصدة'), hideOn ? T('مفعّل') : T('مقفول'), hideCard(true))+
+        '</div>', false, 'lock')+
+      drawer('dacodes',T('أكواد الدخول'),T('كود ماما وكودك'), '<div style="margin-top:10px">'+codesCard()+'</div>', false, 'lock')+
+      drawer('dafixed',T('المصاريف الثابتة'), fixedFromMom() ? T('من ظرف ماما') : T('من الدخل'), fixedFromCard(true), false, 'cal')+
+      drawer('dahide',T('إخفاء الأرصدة'), hideOn ? T('مفعّل') : T('مقفول'), hideCard(true), false, 'lock')+
       drawer('dadark',T('الوضع الليلي'), darkOn ? T('مفعّل') : T('مقفول'),
         T('<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:14px">الوضع الليلي</div>')+
           T('<div class="tiny muted">بيتحفظ على الجهاز ده ويفضل بعد ما تقفل التطبيق.</div></div>')+
-          '<button class="chip '+(darkOn?'on':'')+'" data-act="darkToggle">'+(darkOn?T('مفعّل'):T('مقفول'))+'</button></div></div>')+
-      drawer('dasync',T('المزامنة بين الموبايلين'), syncOn() ? T('مفعّلة') : T('مقفولة'), '<div style="margin-top:10px">'+syncCard()+'</div>')+
+          '<button class="chip '+(darkOn?'on':'')+'" data-act="darkToggle">'+(darkOn?T('مفعّل'):T('مقفول'))+'</button></div></div>', false, 'trend')+
+      drawer('dasync',T('المزامنة بين الموبايلين'), syncOn() ? T('مفعّلة') : T('مقفولة'), '<div style="margin-top:10px">'+syncCard()+'</div>', false, 'up')+
       drawer('daabout',T('عن البرنامج'),T('نسخة ')+APP_VER,
         '<div class="card" style="margin-top:10px"><div class="row"><div class="logo" style="width:44px;height:44px;border-radius:14px">'+logoSVG()+'</div>'+
         T('<div><div style="font-weight:800">شيّال الحمول</div><div class="small muted">عشان كل مسؤولية تبقى محسوبة — نسخة ')+APP_VER+'</div></div></div>'+
         '<button class="btn ghost block" style="margin-top:10px" data-act="forceupdate">'+icon('down','sm')+T(' حدّث التطبيق</button>')+
         '<div class="divider"></div>'+
         T('<div class="small muted" style="line-height:1.8">البيانات على جهازك، والبرنامج شغال من غير إنترنت. لو المزامنة مفعّلة، فيه نسخة على Supabase وتقدر تقفلها في أي وقت.</div>')+
-        '</div>')+
+        '</div>', false, 'info')+
       '<button class="btn primary block" style="margin-top:16px" data-act="mode" data-val="mom">'+icon('users','sm')+T(' ارجع لشاشة البيت (أنا)</button>')+
       '<div style="height:20px"></div>';
   }
@@ -7323,6 +7425,42 @@ async function rewrapForPin(header, dek, newPin){
         var parsed = capParse(cp);
         if (!parsed){ toast(T('مش لاقي مبلغ في النص ده — اكتب المصروف بإيدك')); break; }
         closeSheet(true); capPush(parsed); capShownAt = 0; setTimeout(capShow, 120);
+        break;
+      case 'setemail':
+        openSheet(T('إيميلك'),
+          T('<div class="small muted" style="line-height:1.7">الإيميل بيتحفظ على الجهاز بس، زي باقي بياناتك. مفيش تسجيل دخول ومفيش سيرفر — بيستخدم إنك تعرف حسابك وتلاقيه في النسخة الاحتياطية.</div>')+
+          '<input class="input" id="acc-email" type="email" inputmode="email" dir="ltr" style="margin-top:10px;text-align:left" placeholder="name@example.com" value="'+esc((S.setup && S.setup.email) || '')+'">',
+          '<button class="btn primary block" data-act="saveemail">'+icon('check','sm')+T(' احفظ')+'</button>'+
+          (((S.setup && S.setup.email) ? '<button class="btn ghost block" style="margin-top:8px" data-act="clearemail">'+T('امسح الإيميل')+'</button>' : '')));
+        break;
+      case 'saveemail':
+        var em = String((($('#acc-email') || {}).value) || '').trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)){ toast(T('الإيميل مش صحيح')); break; }
+        S.setup.email = em; persist(); closeSheet(true); render(); toast(T('اتحفظ'));
+        break;
+      case 'clearemail':
+        if (S.setup) delete S.setup.email;
+        persist(); closeSheet(true); render(); toast(T('اتمسح')); break;
+      case 'bell':
+        (function(){
+          var al = alerts(), ups = upcoming().filter(function(u){ return u.daysLeft >= 0; }).slice(0, 4);
+          var body = '';
+          if (al.length) body += al.slice(0, 5).map(function(a){
+            var bg = a.c==='bad' ? 'var(--danger-l)' : (a.c==='warn' ? 'var(--orange-l)' : 'var(--emerald-l)');
+            var col = a.c==='bad' ? 'var(--danger)' : (a.c==='warn' ? 'var(--orange-ink)' : 'var(--emerald-d)');
+            return '<div style="background:'+bg+';color:'+col+';border-radius:12px;padding:10px 12px;margin-top:8px">'+
+              '<b style="font-size:13px">'+esc(a.t)+'</b><div class="tiny" style="opacity:.9;margin-top:2px">'+esc(a.d)+'</div></div>';
+          }).join('');
+          if (ups.length) body += T('<div class="small" style="font-weight:700;margin-top:14px">الالتزامات القادمة</div>')+
+            '<div class="card" style="margin-top:8px">'+ups.map(function(u){
+              return '<div class="item"><div class="grow"><div class="t" style="font-size:13.5px">'+esc(u.name)+'</div>'+
+                '<div class="d">'+(u.daysLeft===0?T('النهاردة'):T('باقي ')+u.daysLeft+T(' يوم'))+'</div></div>'+
+                '<div class="a num">'+EG(u.amount)+'</div></div>';
+            }).join('')+'</div>';
+          if (!body) body = T('<div class="empty" style="padding:14px"><p>مفيش تنبيهات دلوقتي. تمام كده.</p></div>');
+          openSheet(T('التنبيهات'), body,
+            '<button class="btn ghost block" data-act="closesheet">'+T('تمام')+'</button>');
+        })();
         break;
       case 'notifsettings':
         try { if (window.TadbiraNative && window.TadbiraNative.openNotifSettings) window.TadbiraNative.openNotifSettings(); else toast(T('ده بيشتغل في تطبيق الأندرويد بس')); } catch(e){ toast(T('ده بيشتغل في تطبيق الأندرويد بس')); }
