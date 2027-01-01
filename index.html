@@ -3355,16 +3355,27 @@ body.scr-settings .btn{font-size:12.5px}
     unlocked[who] = true; lockOpen = false; lockPin = ''; lockFails = 0; lockUntil = 0;
     armIdleCfg(); setMode(who); toast(T('أهلاً بيك'));
   }
+  /* بصمة أندرويد الأصلية (جوه الـAPK) — مش محتاجة لمسة، فبتشتغل تلقائي كل مرة */
+  function bioNative(){
+    try { return !!(window.TadbiraNative && window.TadbiraNative.bioAvailable && window.TadbiraNative.bioAvailable()); } catch(e){ return false; }
+  }
+  window.__tadbiraBioOk = function(){ try { if (lockOpen) waUnlockNow(true); } catch(e){} };
+  window.__tadbiraBioFail = function(){ /* المستخدم لغى أو فشلت — شاشة الكود زي ما هي، ومفيش محاولة تانية */ };
   function maybeAutoBio(){
     try {
       if (!lockOpen || waAutoTried) return;
-      if (!waCred()) return;
       if (lockUntil > Date.now()) return;
+      if (bioNative()){
+        waAutoTried = true;
+        window.TadbiraNative.bioPrompt();
+        return;
+      }
+      if (!waCred()) return;
       waAutoTried = true;
       waVerify().then(function(ok){
         if (!ok) return;
         waUnlockNow(true);
-      }, function(){ /* المستخدم لغى أو فشلت — نسيب شاشة الكود زي ما هي */ });
+      }, function(){ /* لغى أو فشلت — نسيب شاشة الكود زي ما هي */ });
     } catch(e){}
   }
 
@@ -3476,6 +3487,7 @@ body.scr-settings .btn{font-size:12.5px}
     if (html.indexOf('ratescard') >= 0) setTimeout(ratesAuto, 60);
   }
 
+  function hasBio(){ try { return bioNative() || !!waCred(); } catch(e){ return false; } }
   function renderLock(){
     if (!wasLockScreen){ waAutoTried = false; wasLockScreen = true; }
     document.body.classList.remove('dad-mode');
@@ -3505,7 +3517,7 @@ body.scr-settings .btn{font-size:12.5px}
             return '<button data-act="lockpad" data-val="'+k+'">'+k+'</button>';
           }).join('')+
         '</div>'+
-        (waCred() ? T('<button class="btn ghost block" style="margin-top:10px" data-act="wunlock">افتح بالبصمة / Face ID</button>') : '')+
+        (hasBio() ? T('<button class="btn ghost block" style="margin-top:10px" data-act="wunlock">افتح بالبصمة / Face ID</button>') : '')+
       '</div>'+
       T('<div class="tiny muted center" style="margin-top:14px">نسيت الكود؟ هو يقدر يغيّره من إعداداته.</div>');
     appEl.innerHTML = '<div class="screen">'+body+'</div>';
@@ -7419,6 +7431,7 @@ async function rewrapForPin(header, dek, newPin){
         break;
       case 'wunlock':
         waAutoTried = true;
+        if (bioNative()){ try { window.TadbiraNative.bioPrompt(); } catch(e){} break; }
         waVerify().then(function(ok){
           if (!ok){ toast(T('البصمة مش مقروءة')); return; }
           waUnlockNow(false);
