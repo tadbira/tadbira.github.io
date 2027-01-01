@@ -2016,7 +2016,6 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  " استخدم الرقم ده": " Use this number",
  " استعادة نسخة احتياطية": " Restore a backup",
  " استعادة نسخة احتياطية</button>": " Restore a backup</button>",
- " استقبل مصاريف بابا</button>": " Receive dad's spending</button>",
  " افتحي الملف من الجهاز</button>": " Open the file from the device</button>",
  " البيانات محفوظة على الجهاز ده بس. خدي نسخة احتياطية من الإعدادات كل فترة.</div>": " Your data is on this device only. Take a backup from Settings now and then.</div>",
  " الشهر ده": " this month",
@@ -2025,6 +2024,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  " الصق إشعار": " Paste a notification",
  " انسخي</button>": " Copy</button>",
  " باب": " envelopes",
+ " باب</b></div>": " envelopes</b></div>",
  " بتوع ماما: المتاح لها ": " for mom: what's available to her ",
  " بتوع ماما، فالمتاح للتوزيع على الأظرف <b class=\"num\">": " for mom, so what's available to spread across envelopes <b class=\"num\">",
  " بعد استبعاد <b class=\"num\">": " after excluding <b class=\"num\">",
@@ -2276,15 +2276,13 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"between\"><span class=\"small muted\">الهدف</span><b class=\"num\" style=\"font-size:19px\">": "<div class=\"between\"><span class=\"small muted\">Goal</span><b class=\"num\" style=\"font-size:19px\">",
  "<div class=\"between\"><span class=\"small muted\">تشفير البيانات</span><b class=\"small\">": "<div class=\"between\"><span class=\"small muted\">Data encryption</span><b class=\"small\">",
  "<div class=\"between\"><span class=\"small muted\">فاضل لماما في الدورة</span><b class=\"num bal\" style=\"font-size:22px;": "<div class=\"between\"><span class=\"small muted\">left for mom this cycle</span><b class=\"num bal\" style=\"font-size:22px;",
- "<div class=\"between\"><span class=\"small muted\">كود بابا (صفحتك انت)</span><b class=\"small\">": "<div class=\"between\"><span class=\"small muted\">dad's code (your page)</span><b class=\"small\">",
- "<div class=\"between\"><span class=\"small muted\">كود بابا</span><b class=\"small\">": "<div class=\"between\"><span class=\"small muted\">Dad's code</span><b class=\"small\">",
+ "<div class=\"between\"><span class=\"small muted\">مقسّم على البنود</span><b class=\"small\">": "<div class=\"between\"><span class=\"small muted\">split across items</span><b class=\"small\">",
  "<div class=\"between\"><span class=\"small muted\">من عند</span><b>": "<div class=\"between\"><span class=\"small muted\">from</span><b>",
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"between\"><div><div style=\"font-weight:700;font-size:14px\">اسمح لماما تشوف مصاريفي</div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"between\"><div><div style=\"font-weight:700;font-size:14px\">Let mom see my spending</div>",
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"between\"><div><div style=\"font-weight:700;font-size:14px\">الوضع الليلي</div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"between\"><div><div style=\"font-weight:700;font-size:14px\">Dark mode</div>",
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"between\"><span class=\"small muted\">المتبقي معاك في الدورة</span>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"between\"><span class=\"small muted\">What's left with you this cycle</span>",
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📅</div><p>مفيش بنود ثابتة متسجلة.</p></div></div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📅</div><p>no fixed items recorded.</p></div></div>",
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📅</div><p>مفيش بنود ثابتة. ضيف القسط والبنزين والنت مرة واحدة.</p></div></div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📅</div><p>No fixed items. Add the instalment, petrol and internet once.</p></div></div>",
- "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📊</div><p>لسه مفيش صرف متسجل في الدورة دي.</p></div></div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📊</div><p>no spending recorded in this cycle yet.</p></div></div>",
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📊</div><p>مفيش صرف في الدورة دي.</p></div></div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">📊</div><p>no spending in this cycle.</p></div></div>",
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">🧾</div><p>مفيش مصروف بيت متسجل في الدورة دي.</p></div></div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"empty\"><div class=\"em\">🧾</div><p>no household spending recorded in this cycle.</p></div></div>",
  "<div class=\"card\" style=\"margin-top:10px\"><div class=\"small\" style=\"font-weight:700\">التقاط المصروف من إشعارات البنك</div>": "<div class=\"card\" style=\"margin-top:10px\"><div class=\"small\" style=\"font-weight:700\">Capture expenses from bank notifications</div>",
@@ -2292,9 +2290,9 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"card\"><div class=\"between\"><span class=\"small muted\">هدف التحويش الشهري</span><b class=\"num\">": "<div class=\"card\"><div class=\"between\"><span class=\"small muted\">Monthly saving target</span><b class=\"num\">",
  "<div class=\"card\"><div class=\"empty\"><div class=\"em\">📅</div><p>مفيش التزامات قادمة في الدورة دي.</p></div></div>": "<div class=\"card\"><div class=\"empty\"><div class=\"em\">📅</div><p>no upcoming bills in this cycle.</p></div></div>",
  "<div class=\"card\"><div class=\"empty\"><div class=\"em\">📚</div><p>ضيفي الدروس: المادة، المدرس، الموعد، وسعر الحصة.</p>": "<div class=\"card\"><div class=\"empty\"><div class=\"em\">📚</div><p>Add the lessons: subject, teacher, time and price of the lesson.</p>",
+ "<div class=\"card\"><div class=\"empty\"><div class=\"em\">🧾</div><p>": "<div class=\"card\"><div class=\"empty\"><div class=\"em\">🧾</div><p>",
  "<div class=\"card\"><div class=\"empty\"><div class=\"em\">🧾</div><p>مفيش مصاريف في الدورة دي (": "<div class=\"card\"><div class=\"empty\"><div class=\"em\">🧾</div><p>no expenses in this cycle (",
  "<div class=\"card\"><div class=\"empty\"><div class=\"em\">🧾</div><p>مفيش مصاريف في الدورة دي.</p></div></div>": "<div class=\"card\"><div class=\"empty\"><div class=\"em\">🧾</div><p>no expenses in this cycle.</p></div></div>",
- "<div class=\"card\"><div class=\"empty\"><div class=\"em\">🧾</div><p>مفيش مصاريف مسجلة لـ": "<div class=\"card\"><div class=\"empty\"><div class=\"em\">🧾</div><p>no expenses recorded for",
  "<div class=\"card\"><textarea class=\"input\" id=\"k-notes\" rows=\"2\" placeholder=\"أي حاجة تحبي تفتكريها عنه\">": "<div class=\"card\"><textarea class=\"input\" id=\"k-notes\" rows=\"2\" placeholder=\"Anything you want to remember about him\">",
  "<div class=\"center\" style=\"padding:6px 0 2px\"><div class=\"small muted\">": "<div class=\"center\" style=\"padding:6px 0 2px\"><div class=\"small muted\">",
  "<div class=\"d faint\">أرخص من بين ": "<div class=\"d faint\">Cheapest of ",
@@ -2312,6 +2310,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"d\">يوم ": "<div class=\"d\">day ",
  "<div class=\"empty\" style=\"padding:12px\"><p>السجل ده بيفتح في تطبيق الأندرويد بس.</p></div>": "<div class=\"empty\" style=\"padding:12px\"><p>This log opens in the Android app only.</p></div>",
  "<div class=\"empty\" style=\"padding:12px\"><p>لسه مفيش إشعارات وصلت. لو البنك بيبعت إشعارات، شوفي إن «الوصول للإشعارات» مفتوح.</p></div>": "<div class=\"empty\" style=\"padding:12px\"><p>No notifications have arrived yet. If your bank sends notifications, check that notification access is on.</p></div>",
+ "<div class=\"empty\" style=\"padding:12px\"><p>لسه مفيش صرف متسجل في الدورة دي.</p></div>": "<div class=\"empty\" style=\"padding:12px\"><p>no spending recorded in this cycle yet.</p></div>",
  "<div class=\"empty\" style=\"padding:12px\"><p>مفيش مصاريف في الدورة دي.</p></div>": "<div class=\"empty\" style=\"padding:12px\"><p>no expenses in this cycle.</p></div>",
  "<div class=\"empty\" style=\"padding:12px\"><p>مفيش مصاريف مسجلة بالبنود.</p></div>": "<div class=\"empty\" style=\"padding:12px\"><p>no expenses recorded with items.</p></div>",
  "<div class=\"empty\" style=\"padding:14px\"><p>مفيش تنبيهات دلوقتي. تمام كده.</p></div>": "<div class=\"empty\" style=\"padding:14px\"><p>No alerts right now. All good.</p></div>",
@@ -2372,15 +2371,12 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"field\"><label>يوم الاستحقاق</label><input class=\"input num\" id=\"c-day\" inputmode=\"numeric\" placeholder=\"1\"></div></div>": "<div class=\"field\"><label>due day</label><input class=\"input num\" id=\"c-day\" inputmode=\"numeric\" placeholder=\"1\"></div></div>",
  "<div class=\"field\"><label>يوم الاستحقاق</label><input class=\"input num\" id=\"f-day\" inputmode=\"numeric\" value=\"": "<div class=\"field\"><label>due day</label><input class=\"input num\" id=\"f-day\" inputmode=\"numeric\" value=\"",
  "<div class=\"foot\"><span>استهلكتي ": "<div class=\"foot\"><span>You've used ",
- "<div class=\"grow\"><div style=\"font-weight:800\">اختاري ملف بابا</div>": "<div class=\"grow\"><div style=\"font-weight:800\">Choose dad's file</div>",
  "<div class=\"grow\"><div style=\"font-weight:800;font-size:14px\">المزامنة بين الموبايلين</div>": "<div class=\"grow\"><div style=\"font-weight:800;font-size:14px\">Sync between phones</div>",
  "<div class=\"grow\"><div style=\"font-weight:800;font-size:14px\">مصاريفك الشخصية</div>": "<div class=\"grow\"><div style=\"font-weight:800;font-size:14px\">Your personal spending</div>",
- "<div class=\"grow\"><div style=\"font-weight:800;font-size:14px\">وصلك ملف مصاريف من بابا؟</div>": "<div class=\"grow\"><div style=\"font-weight:800;font-size:14px\">Did you get an expense file from dad?</div>",
  "<div class=\"grow\"><h1 style=\"font-size:20px\">أظرف الشهر</h1><div class=\"sub\">كل جنيه له مكان قبل ما يتصرف</div></div></div>": "<div class=\"grow\"><h1 style=\"font-size:20px\">Month envelopes</h1><div class=\"sub\">Every pound has a place before it's spent</div></div></div>",
  "<div class=\"grow\"><h1 style=\"font-size:20px\">الدروس والحضانة</h1><div class=\"sub\">المواعيد والمدفوع والمتبقي</div></div>": "<div class=\"grow\"><h1 style=\"font-size:20px\">Lessons and nursery</h1><div class=\"sub\">Due dates, paid and left</div></div>",
  "<div class=\"grow\"><h1 style=\"font-size:20px\">تقرير الشهر</h1><div class=\"sub\">كل مصاريف الشهر — مش آخر كام مصروف</div></div>": "<div class=\"grow\"><h1 style=\"font-size:20px\">Monthly report</h1><div class=\"sub\">every expense this month — not just the last few</div></div>",
  "<div class=\"grow\"><h1 style=\"font-size:20px\">مصاريفي</h1><div class=\"sub\">كل مصروف سجلتيه، ومقدرة تعدلي أي واحد</div></div>": "<div class=\"grow\"><h1 style=\"font-size:20px\">My spending</h1><div class=\"sub\">every expense you recorded, and you can edit any of them</div></div>",
- "<div class=\"grow\"><h1 style=\"font-size:20px\">مصروف بابا</h1><div class=\"sub\">مقفول</div></div></div>": "<div class=\"grow\"><h1 style=\"font-size:20px\">Dad's spending</h1><div class=\"sub\">Off</div></div></div>",
  "<div class=\"hint\" style=\"color:var(--emerald-d);font-weight:700\">دورتك الحالية: ": "<div class=\"hint\" style=\"color:var(--emerald-d);font-weight:700\">Your current cycle: ",
  "<div class=\"hint\" style=\"margin-bottom:10px\">اكتبي المبلغ الشهري المكافئ: لو الكتب بتكلف 1200 في السنة، اكتبي 100.</div>": "<div class=\"hint\" style=\"margin-bottom:10px\">Enter the equivalent monthly amount: if the books cost 1,200 a year, enter 100.</div>",
  "<div class=\"hint\" style=\"margin-top:6px\">لو الملف مش راضي يتفتح، افتحيه وانسخي اللي جواه كله والصقيه هنا.</div>": "<div class=\"hint\" style=\"margin-top:6px\">if the file won't open, open it, copy everything inside and paste it here.</div>",
@@ -2402,13 +2398,12 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"item\"><div class=\"grow\"><div class=\"t\">بقالة</div><div class=\"d\">": "<div class=\"item\"><div class=\"grow\"><div class=\"t\">Groceries</div><div class=\"d\">",
  "<div class=\"item\"><div class=\"grow\"><div class=\"t\">بقالة</div><div class=\"d\">مفيش عروض منشورة للبقالة دلوقتي</div></div><div class=\"a\"><span class=\"pill\">مش متاح</span></div></div>": "<div class=\"item\"><div class=\"grow\"><div class=\"t\">Groceries</div><div class=\"d\">no published grocery offers right now</div></div><div class=\"a\"><span class=\"pill\">Not available</span></div></div>",
  "<div class=\"lbl\">تكلفة ": "<div class=\"lbl\">Cost ",
- "<div class=\"lbl\">فاضل من مصروفك اللي حدده بابا</div>": "<div class=\"lbl\">Left of the allowance Dad set</div>",
  "<div class=\"note info\" style=\"margin-top:10px\"><b>الملف ده بيتعمل على جهازك:</b> انت اللي بتختار تبعته فين — واتساب أو أي حاجة تانية. (المزامنة بين الموبايلين حاجة تانية، بتشتغل من إعدادات المزامنة.)</div>": "<div class=\"note info\" style=\"margin-top:10px\"><b>This file is made on your device:</b> You choose where it goes — WhatsApp or anything else. (Syncing between the two phones is something else, it works from the sync settings.)</div>",
  "<div class=\"note info\" style=\"margin-top:12px\">فحص التكرار: <b>": "<div class=\"note info\" style=\"margin-top:12px\">Duplicate check: <b>",
  "<div class=\"note info\" style=\"margin-top:12px\">لو «مشاركة» مش شغالة على المتصفح ده، اضغط «حفظ على الجهاز» وبعدين ابعت الملف من واتساب.</div>": "<div class=\"note info\" style=\"margin-top:12px\">If “Share” doesn't work in this browser, tap “Save on the device” and then send the file from WhatsApp.</div>",
+ "<div class=\"note info\" style=\"margin-top:14px\">": "<div class=\"note info\" style=\"margin-top:14px\">",
  "<div class=\"note info\" style=\"margin-top:14px\">كل دورة بتبدأ يوم ": "<div class=\"note info\" style=\"margin-top:14px\">every cycle starts on day ",
  "<div class=\"note info\" style=\"margin-top:14px\">مصاريف كل طفل (مصروف يومي، دروس، مواصلات) هنظبطها بعد كده من «أولادي».</div>": "<div class=\"note info\" style=\"margin-top:14px\">each child's expenses (daily spending, lessons, transport) we'll set up afterwards from “Kids”.</div>",
- "<div class=\"note info\" style=\"margin-top:14px\">مصروف ": "<div class=\"note info\" style=\"margin-top:14px\">Expense ",
  "<div class=\"note info\" style=\"margin-top:14px\">ملف Excel بينزل على جهازك، وملف PDF بيطلع من أمر الطباعة (اختياري «حفظ كـ PDF»).</div>": "<div class=\"note info\" style=\"margin-top:14px\">file Excel downloads to your device, and a file PDF comes from the print dialog (optionally “Save as PDF»).</div>",
  "<div class=\"note info\" style=\"margin-top:16px\">اضغطي على أي ظرف تغيري المبلغ المخصص له.</div>": "<div class=\"note info\" style=\"margin-top:16px\">Tap any envelope to change the amount set for it.</div>",
  "<div class=\"note info\" style=\"margin-top:16px\">الأسعار التقريبية بتتحدث من المصادر المكتوبة فوق، وكل سعر ليه تاريخ واضح. الأصناف اللي ملهاش سعر منشور بتظهر من غير رقم؛ مفيش سعر متقدّر.": "<div class=\"note info\" style=\"margin-top:16px\">Approximate prices update from the sources listed above, and every price shows its date. Items with no published price appear with no number; we don't write an estimated price.",
@@ -2418,7 +2413,6 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"note info\">الثابتة <b class=\"num\">": "<div class=\"note info\">Fixed <b class=\"num\">",
  "<div class=\"note info\">الحساب الشهري على أساس ": "<div class=\"note info\">The monthly account is based on ",
  "<div class=\"note info\">المبلغ ده بيتسجل مصروف في «ظرف التحويش» وبيزيد في تحويشة العمر بنفس القيمة.</div>": "<div class=\"note info\">This amount is recorded as spending in the saving envelope and adds the same amount to your life savings.</div>",
- "<div class=\"note info\">المزامنة بتخلي مصاريف بابا توصلك لوحدها، وإنتي كمان تشوفي اللي هو سجله. كل موبايل بيفضل شغال لو النت قطع.</div>": "<div class=\"note info\">Sync brings dad's spending to you on its own, and you see what he recorded too. Each phone keeps working if the internet drops.</div>",
  "<div class=\"note info\">الملف بيتشفر بمفتاحك على الجهاز قبل ما ينزل. مفيش أي بيانات بتطلع مشفرة غلط.</div>": "<div class=\"note info\">The file is encrypted with your key on the device before it downloads. No data goes out encrypted wrongly.</div>",
  "<div class=\"note info\">الملف بيتفتح بمفتاحه على جهازك. بنعمل نسخة من بياناتك الحالية قبل الدمج، والدمج بيضيف الجديد وما بيمسحش حاجة.</div>": "<div class=\"note info\">The file opens with its key on your device. We take a copy of your current data before merging, and merging adds the new and deletes nothing.</div>",
  "<div class=\"note info\">النقل بين الأظرف مش بيغير إجمالي ميزانية الشهر، بس بيغيّر مكان الفلوس.</div>": "<div class=\"note info\">Moving money between envelopes doesn't change the month's total budget, it only changes where the money sits.</div>",
@@ -2439,10 +2433,8 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"note warn\" style=\"margin-top:8px\">دي آخر نشرة متاحة بتاريخ ": "<div class=\"note warn\" style=\"margin-top:8px\">this is the latest bulletin available, dated ",
  "<div class=\"note warn\">جرّبتي كتير. استنى ": "<div class=\"note warn\">Too many tries. Wait ",
  "<div class=\"note warn\">ده كود الاستعادة — هيظهر مرة واحدة بس. صوّره أو انقله لمكان آمن بره الموبايل.</div>": "<div class=\"note warn\">this is the recovery code — it shows only once. Photograph it or move it somewhere safe off the phone.</div>",
- "<div class=\"note\" style=\"margin-top:10px\">إجمالي ماما وبابا مع بعض: <b>": "<div class=\"note\" style=\"margin-top:10px\">Mom and dad's total together: <b>",
  "<div class=\"note\" style=\"margin-top:10px\">فيه ": "<div class=\"note\" style=\"margin-top:10px\">There are ",
  "<div class=\"note\" style=\"margin-top:12px\">الملف فيه <b>تفاصيل كل مصروف</b> — اليوم والمبلغ والبند والملاحظة، مش الإجمالي بس.</div>": "<div class=\"note\" style=\"margin-top:12px\">The file has <b>Details of every expense</b> — The day, amount, item and note, not just the total.</div>",
- "<div class=\"note\" style=\"margin-top:12px\">هيتضاف على <b>«مصاريف بابا»</b> — بتتخصم من متبقيه هو، وميزانية ماما مش بتتأثر.</div>": "<div class=\"note\" style=\"margin-top:12px\">will be added to <b>«dad's expenses”</b> — is deducted from what's left for him, and mom's budget isn't affected.</div>",
  "<div class=\"note\" style=\"margin-top:14px\">مش لازم تكتبي كل حاجة دلوقتي — تقدري تضيفي التزامات في أي وقت من الإعدادات.</div>": "<div class=\"note\" style=\"margin-top:14px\">you don't have to write everything now — you can add bills any time from settings.</div>",
  "<div class=\"note\"><b>الكود:</b> <span class=\"num\" style=\"font-size:17px;letter-spacing:2px\">": "<div class=\"note\"><b>Code:</b> <span class=\"num\" style=\"font-size:17px;letter-spacing:2px\">",
  "<div class=\"note\">فاضل في الظرف: <b>": "<div class=\"note\">left in the envelope: <b>",
@@ -2454,6 +2446,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"sec\"><h2 style=\"font-size:14px\">القفل التلقائي</h2></div>": "<div class=\"sec\"><h2 style=\"font-size:14px\">Auto-lock</h2></div>",
  "<div class=\"sec\"><h2 style=\"font-size:14px\">حماية البيانات</h2></div>": "<div class=\"sec\"><h2 style=\"font-size:14px\">Data protection</h2></div>",
  "<div class=\"sec\"><h2 style=\"font-size:15px\">الأساسيات</h2></div>": "<div class=\"sec\"><h2 style=\"font-size:15px\">Basics</h2></div>",
+ "<div class=\"sec\"><h2>": "<div class=\"sec\"><h2>",
  "<div class=\"sec\"><h2>أقرب التزامين</h2>": "<div class=\"sec\"><h2>Next two bills</h2>",
  "<div class=\"sec\"><h2>أكبر 5 مصاريف</h2></div><div class=\"card\">": "<div class=\"sec\"><h2>Top 5 expenses</h2></div><div class=\"card\">",
  "<div class=\"sec\"><h2>أو الصقي محتوى الملف</h2></div>": "<div class=\"sec\"><h2>Or paste the file contents</h2></div>",
@@ -2475,7 +2468,6 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"sec\"><h2>كل المصاريف</h2><span class=\"small muted num\">": "<div class=\"sec\"><h2>All expenses</h2><span class=\"small muted num\">",
  "<div class=\"sec\"><h2>مصاريف الشهر</h2><span class=\"small muted num\">": "<div class=\"sec\"><h2>This month's expenses</h2><span class=\"small muted num\">",
  "<div class=\"sec\"><h2>مصاريف موسمية (بالشهر)</h2></div>": "<div class=\"sec\"><h2>Seasonal expenses (monthly)</h2></div>",
- "<div class=\"sec\"><h2>مصروف ": "<div class=\"sec\"><h2>Expense ",
  "<div class=\"sec\"><h2>ملاحظات</h2></div>": "<div class=\"sec\"><h2>Notes</h2></div>",
  "<div class=\"small muted\" style=\"line-height:1.7\">الإيميل بيتحفظ على الجهاز بس، زي باقي بياناتك. مفيش تسجيل دخول ومفيش سيرفر — بيستخدم إنك تعرف حسابك وتلاقيه في النسخة الاحتياطية.</div>": "<div class=\"small muted\" style=\"line-height:1.7\">The email is stored on your device only, like the rest of your data. No sign-in and no server — it just identifies your account and travels with your backup.</div>",
  "<div class=\"small muted\" style=\"line-height:1.7\">البيانات كلها محفوظة على الجهاز ده لوحده. لو مسحتي بيانات المتصفح أو غيرتي الموبايل، مش هتلاقيها — خدي نسخة كل فترة.</div>": "<div class=\"small muted\" style=\"line-height:1.7\">All the data is saved on this device alone. If you clear the browser data or change the phone, you won't find it — take a backup now and then.</div>",
@@ -2487,9 +2479,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"small\" style=\"font-weight:700;margin-top:14px\">الالتزامات القادمة</div>": "<div class=\"small\" style=\"font-weight:700;margin-top:14px\">Upcoming bills</div>",
  "<div class=\"small\" style=\"margin-top:6px\">اكتبيه على الموبايل التاني مرة واحدة بس، وبعدها كل حاجة بتمشي لوحدها.</div></div>": "<div class=\"small\" style=\"margin-top:6px\">Type it on the other phone just once, then everything runs on its own.</div></div>",
  "<div class=\"small\" style=\"margin-top:6px;line-height:1.7\">متوسطات تجزئة تقريبية من ": "<div class=\"small\" style=\"margin-top:6px;line-height:1.7\">Approximate retail averages from ",
- "<div class=\"split\"><span>حدده بابا: <b class=\"num\">": "<div class=\"split\"><span>Set by Dad: <b class=\"num\">",
  "<div class=\"split\"><span>في اليوم: <b class=\"num\">": "<div class=\"split\"><span>per day: <b class=\"num\">",
- "<div class=\"sub\">ظرف مستقل — مش داخل في ظرف ": "<div class=\"sub\">separate envelope — not inside an envelope ",
  "<div class=\"sub\">كل طفل بتكلفته اليومية والشهرية</div></div>": "<div class=\"sub\">Each child with daily and monthly costs</div></div>",
  "<div class=\"sub\">ملف بيتعمل على جهازك — مفيش أي حاجة بتتبعت لوحدها</div></div></div>": "<div class=\"sub\">a file made on your device — nothing is sent on its own</div></div></div>",
  "<div class=\"sub\">هتشوفي اللي جواه قبل ما يتحسب أي حاجة</div></div></div>": "<div class=\"sub\">you'll see what's inside before anything is counted</div></div></div>",
@@ -2509,9 +2499,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"tiny faint\">الكود لازم ٦ أرقام، ومش بنقبل أرقام زي بعض أو متسلسلة أو نمط متكرر. بعد ٣ محاولات غلط بيقفل الكود لفترة بتطول كل مرة.</div>": "<div class=\"tiny faint\">The code must be 6 digits; repeated, sequential or patterned numbers are rejected. After 3 wrong tries the code locks for a wait that grows each time.</div>",
  "<div class=\"tiny faint\">لو ضفت بصمة في إعدادات الموبايل وفتحت التطبيق تاني، هتظهر هنا.</div>": "<div class=\"tiny faint\">if you add a fingerprint in the phone settings and open the app again, it shows here.</div>",
  "<div class=\"tiny faint\">هتقدر تدخل بالكود.</div>": "<div class=\"tiny faint\">she'll be able to get in with the code.</div>",
- "<div class=\"tiny muted center\" style=\"margin-top:14px\">نسيت الكود؟ بابا يقدر يغيّره من إعداداته.</div>": "<div class=\"tiny muted center\" style=\"margin-top:14px\">Forgot the code? Dad can change it from his settings.</div>",
  "<div class=\"tiny muted center\" style=\"margin-top:2px\">اكتب ٦ أرقام</div>": "<div class=\"tiny muted center\" style=\"margin-top:2px\">Enter 6 digits</div>",
- "<div class=\"tiny muted\" style=\"line-height:1.7\">مقفول افتراضيًا. وهي مقفولة كمان على شاشتك: مامش هتقدر تفتح تبويب «بابا» من غير كودك.</div></div>": "<div class=\"tiny muted\" style=\"line-height:1.7\">Locked by default. It's also locked on your own screen: she can't open the “Dad” tab without your code.</div></div>",
  "<div class=\"tiny muted\" style=\"line-height:1.7;margin-top:2px\">مصاريف البنك مش هتتلتقط لوحدها لحد ما تفتح «الوصول للإشعارات» لتدبيرة. لحد ساعتها سجّل المصروف بإيدك أو الصق الإشعار.</div></div></div>": "<div class=\"tiny muted\" style=\"line-height:1.7;margin-top:2px\">Bank expenses won't be captured on their own until you give Tadbira notification access. Until then, record the expense by hand or paste the notification.</div></div></div>",
  "<div class=\"tiny muted\" style=\"line-height:1.8;margin-top:4px\">لما يوصلك إشعار بخصم أو دفع، التطبيق يسألك «صرفت كذا في إيه؟» وتختار الظرف بضغطة. الإشعارات بتتقرا على جهازك بس ومفيش حاجة بتطلع منه.</div>": "<div class=\"tiny muted\" style=\"line-height:1.8;margin-top:4px\">When a debit or payment notification arrives, the app asks “What did you spend that on?” and you pick the envelope with one tap. Notifications are read on your device only and nothing leaves it.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">انت اللي بتحدد الأكواد وتغيّرها. الكود بيتحفظ بصمة مشفّرة، ومحدش يقدر يقراه من الملف.</div>": "<div class=\"tiny muted\" style=\"margin-top:10px;line-height:1.8\">You set and change the codes. The code is saved as an encrypted fingerprint, and nobody can read it from the file.</div>",
@@ -2538,14 +2526,13 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<div class=\"top\" style=\"padding-top:34px\"><div class=\"grow\"><div class=\"hello\">تدبيرة</div>": "<div class=\"top\" style=\"padding-top:34px\"><div class=\"grow\"><div class=\"hello\">Tadbira</div>",
  "<div class=\"top\"><div class=\"grow\"><div class=\"hello\">أسعار السوق</div><h1>السوق</h1>": "<div class=\"top\"><div class=\"grow\"><div class=\"hello\">Market prices</div><h1>Market</h1>",
  "<div class=\"top\"><div class=\"grow\"><div class=\"hello\">فلوسك بتروح فين</div><h1>التقارير</h1><div class=\"sub\">صورة كاملة عن الشهر</div></div></div>": "<div class=\"top\"><div class=\"grow\"><div class=\"hello\">Where your money goes</div><h1>Reports</h1><div class=\"sub\">A full picture of the month</div></div></div>",
+ "<div class=\"top\"><div class=\"grow\"><h1>": "<div class=\"top\"><div class=\"grow\"><h1>",
  "<div class=\"top\"><div class=\"grow\"><h1>أولادي</h1>": "<div class=\"top\"><div class=\"grow\"><h1>Kids</h1>",
  "<div class=\"top\"><div class=\"grow\"><h1>ابعت مصاريفي</h1>": "<div class=\"top\"><div class=\"grow\"><h1>Send my spending</h1>",
- "<div class=\"top\"><div class=\"grow\"><h1>استقبل مصاريف بابا</h1>": "<div class=\"top\"><div class=\"grow\"><h1>Receive dad's spending</h1>",
  "<div class=\"top\"><div class=\"grow\"><h1>الإعدادات</h1><div class=\"sub\">كل حاجة في درج — افتح اللي تحتاجه</div></div></div>": "<div class=\"top\"><div class=\"grow\"><h1>Settings</h1><div class=\"sub\">Everything in a drawer — Open what you need</div></div></div>",
  "<div class=\"top\"><div class=\"grow\"><h1>الإعدادات</h1><div class=\"sub\">كل حاجة في درج</div></div></div>": "<div class=\"top\"><div class=\"grow\"><h1>Settings</h1><div class=\"sub\">Everything in a drawer</div></div></div>",
  "<div class=\"top\"><div class=\"grow\"><h1>التقارير</h1><div class=\"sub\">": "<div class=\"top\"><div class=\"grow\"><h1>Reports</h1><div class=\"sub\">",
  "<div class=\"top\"><div class=\"grow\"><h1>مصاريفي</h1><div class=\"sub\">": "<div class=\"top\"><div class=\"grow\"><h1>My spending</h1><div class=\"sub\">",
- "<div class=\"top\"><div class=\"grow\"><h1>مصروف ": "<div class=\"top\"><div class=\"grow\"><h1>Expense ",
  "<div class=\"two\"><div class=\"field\"><label>السعر (ج.م)</label><input class=\"input num\" id=\"p-price\" inputmode=\"decimal\" placeholder=\"0\"></div>": "<div class=\"two\"><div class=\"field\"><label>Price (EGP)</label><input class=\"input num\" id=\"p-price\" inputmode=\"decimal\" placeholder=\"0\"></div>",
  "<div class=\"two\"><div class=\"field\"><label>المبلغ (ج.م)</label><input class=\"input num\" id=\"f-amt\" inputmode=\"decimal\" value=\"": "<div class=\"two\"><div class=\"field\"><label>Amount (EGP)</label><input class=\"input num\" id=\"f-amt\" inputmode=\"decimal\" value=\"",
  "<div class=\"two\"><div class=\"field\"><label>المبلغ</label><input class=\"input num\" id=\"c-amt\" inputmode=\"decimal\" placeholder=\"0\"></div>": "<div class=\"two\"><div class=\"field\"><label>Amount</label><input class=\"input num\" id=\"c-amt\" inputmode=\"decimal\" placeholder=\"0\"></div>",
@@ -2575,8 +2562,6 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "<input class=\"input\" id=\"x-note\" placeholder=\"مثال: خضار من السوق\" value=\"": "<input class=\"input\" id=\"x-note\" placeholder=\"e.g. vegetables from the market\" value=\"",
  "<option value=\"\">— اختاري —</option>": "<option value=\"\">— Choose —</option>",
  "<option value=\"\">— مصروف البيت —</option>": "<option value=\"\">— household spend —</option>",
- "<p class=\"small muted\" style=\"line-height:1.8\">ماما مش شايفة مصاريف بابا الشخصية. لو بابا عايز يفتحها، بيدخل بحسابه ويشغّل «اسمح لماما تشوف مصاريفي» من إعداداته.</p>": "<p class=\"small muted\" style=\"line-height:1.8\">Mom can't see dad's personal spending. If dad wants to open it, he signs in with his code and turns on “Let mom see my spending” in his settings.</p>",
- "<p style=\"font-weight:700;color:var(--ink)\">مصروف بابا مقفول</p>": "<p style=\"font-weight:700;color:var(--ink)\">Dad's spending is locked</p>",
  "<p>ضيفي أولادك عشان نحسب مصروفهم اليومي والدروس والمواصلات.</p>": "<p>Add your kids so we can work out their daily spending, lessons and transport.</p>",
  "<p>مفيش مصاريف في الدورة دي، فمفيش حاجة تتبعت.<br>سجل مصروف الأول وبعدين ابعت.</p></div></div>": "<p>no expenses in this cycle, so there's nothing to send.<br>Record an expense first, then send.</p></div></div>",
  "<small class=\"muted\">سعر الوحدة مش معروف</small>": "<small class=\"muted\">Unit price unknown</small>",
@@ -2644,7 +2629,6 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "تحذفي ": "Delete ",
  "حضانة ": "Nursery ",
  "حوّشت <b class=\"num\">": "Set aside <b class=\"num\">",
- "دخلك الشهري ": "Your monthly income ",
  "دخلك الشهري: ": "Your monthly income: ",
  "رجعت بيانات ما قبل استيراد ": "Data from before the import restored ",
  "رصد ": "Observed ",
@@ -2668,7 +2652,6 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
  "مش اتسجلت: ": "not recorded: ",
  "مش قادرين نعمل نسخة احتياطية قبل الاستيراد — الاستيراد اتوقف": "we can't make a backup before the import — Import stopped",
  "مش قادرين نوصل لملف الأسعار. بنعرضلك دفتر أسعارك انت بس، ومفيش أي رقم مخترع.</div>": "We can't reach the price file. We show you your own price notebook only, and no invented numbers.</div>",
- "مش مفعّلة — فعّليها عشان مصاريف بابا توصلك لوحدها.": "Off — turn it on so dad's spending reaches you on its own.",
  "مصاريفي — ": "My spending — ",
  "مصروف ماما: ": "Mom's spending: ",
  "مفيش هدف محدد — تحدده من الإعدادات": "no goal set — set it in settings",
@@ -3725,9 +3708,9 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
       '</div>'+
 
       '<div class="hero">'+
-        T('<div class="lbl">فاضل من مصروفك اللي حدده بابا</div>')+
+        T('<div class="lbl">فاضل من مصروفك اللي حدده هو</div>')+
         '<div class="big num bal">'+fmt(rem)+T('<span>ج.م</span></div>')+
-        T('<div class="split"><span>حدده بابا: <b class="num">')+fmt(fullBudget)+T('</b></span><span>اتصرف: <b class="num">')+fmt(spent)+'</b></span></div>'+
+        T('<div class="split"><span>حدده هو: <b class="num">')+fmt(fullBudget)+T('</b></span><span>اتصرف: <b class="num">')+fmt(spent)+'</b></span></div>'+
         (fixedIn>0 ? T('<div class="tiny" style="margin-top:6px;opacity:.9">الثابتة <b class="num">')+fmt(fixedIn)+T('</b> محسوبة جوه المبلغ ده — المتاح للصرف <b class="num">')+fmt(b)+'</b></div>' : '')+
         '<div class="track"><i style="width:'+clamp(used,0,100)+'%"></i></div>'+
         T('<div class="foot"><span>استهلكتي ')+Math.round(used)+'% ('+fmt(spent)+T(' من ')+fmt(b)+T(')</span><span>فاضل ')+daysLeft+T(' يوم في الدورة</span></div>')+
@@ -3903,7 +3886,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
     var kid = e.kidId ? kidById(e.kidId) : null;
     var d = parseISO(e.date);
     var catTxt = unsorted ? T('بدون بند') : (e.cat ? T(env.name) + ' · ' + e.cat : T(env.name));
-    var sub = (kid ? kid.name : catTxt) + ' · ' + T(DAYS[d.getDay()]) + (e.src === 'dad' ? T(' · من ملف بابا') : '');
+    var sub = (kid ? kid.name : catTxt) + ' · ' + T(DAYS[d.getDay()]) + (e.src === 'dad' ? T(' · من ملفه') : '');
     var title = e.note ? e.note : (unsorted ? T('بدون بند') : T(env.name));
     return '<div class="item" data-act="editexpense" data-val="'+e.id+'">'+
       '<div class="eicon '+env.color+'" style="width:38px;height:38px;border-radius:13px">'+icon(env.icon,'sm')+'</div>'+
@@ -4529,7 +4512,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
           T('<div class="grow"><h1 style="font-size:20px">مصروفه</h1><div class="sub">مقفول</div></div></div>')+
         '<div class="card"><div class="empty"><div class="em">🔒</div>'+
           T('<p style="font-weight:700;color:var(--ink)">مصروفه مقفول</p>')+
-          T('<p class="small muted" style="line-height:1.8">ماما مش شايفة مصاريفه الشخصية. لو بابا عايز يفتحها، بيدخل بحسابه ويشغّل «اسمح لماما تشوف مصاريفي» من إعداداته.</p>')+
+          T('<p class="small muted" style="line-height:1.8">ماما مش شايفة مصاريفه الشخصية. لو هو عايز يفتحها، بيدخل بحسابه ويشغّل «اسمح لماما تشوف مصاريفي» من إعداداته.</p>')+
         '</div></div>';
     }
     var key = (who === 'dad') ? 'dad' : 'mom';
@@ -5514,7 +5497,7 @@ body.dark .drw-h .drw-ic{background:var(--emerald-l);color:var(--emerald)}
       (function(){
         if (!dadShareOn()) return '';
         var t = envPaid('mom', mk) + envPaid('dad', mk);
-        return t > 0 ? T('<div class="note" style="margin-top:10px">إجمالي ماما وبابا مع بعض: <b>')+EG(t)+T('</b> — وكل واحد فيهم ظرف لوحده.</div>') : '';
+        return t > 0 ? T('<div class="note" style="margin-top:10px">إجمالي الاثنين مع بعض: <b>')+EG(t)+T('</b> — وكل واحد فيهم ظرف لوحده.</div>') : '';
       })()+
 
       (top.length ? T('<div class="sec"><h2>أكبر 5 مصاريف</h2></div><div class="card">')+top.map(function(e){
@@ -6417,7 +6400,7 @@ async function rewrapForPin(header, dek, newPin){
         '</div>', false, 'bell')+
       drawer('daprivacy',T('خصوصية مصاريفي'), dadShareOn() ? T('ماما شايفة مصاريفي') : T('مقفول على ماما'),
         T('<div class="card" style="margin-top:10px"><div class="between"><div><div style="font-weight:700;font-size:14px">اسمح لماما تشوف مصاريفي</div>')+
-          T('<div class="tiny muted" style="line-height:1.7">مقفول افتراضيًا. وهي مقفولة كمان على شاشتك: مامش هتقدر تفتح تبويب «بابا» من غير كودك.</div></div>')+
+          T('<div class="tiny muted" style="line-height:1.7">مقفول افتراضيًا. وهي مقفولة كمان على شاشتك: مامش هتقدر تفتح تبويب «مصاريفه» من غير كودك.</div></div>')+
           '<button class="chip '+(dadShareOn()?'on':'')+'" data-act="dadshare">'+(dadShareOn()?T('مفعّل'):T('مقفول'))+'</button></div>'+
         T('<div class="tiny muted" style="margin-top:10px;line-height:1.8">لما يبقى مقفول، ماما بتشوف مصاريف البيت بس — مش مصاريفك الشخصية ولا إجمالي دخلك.</div>')+
         '</div>', false, 'lock')+
@@ -6542,7 +6525,7 @@ async function rewrapForPin(header, dek, newPin){
     var li = lastImport();
     return '<div class="card panel-mint" style="margin-top:12px">'+
       '<div class="row"><div class="eicon dad" style="width:38px;height:38px;border-radius:12px">'+icon('down','sm')+'</div>'+
-        T('<div class="grow"><div style="font-weight:800;font-size:14px">وصلك ملف مصاريف من بابا؟</div>')+
+        T('<div class="grow"><div style="font-weight:800;font-size:14px">وصلك ملف مصاريف منه؟</div>')+
         '<div class="small muted">'+(li ? (T('آخر استيراد: ')+dmy(new Date(li.at).toISOString().slice(0,10))+' — '+li.added+T(' مصروف')) : T('افتحيه وشوفي اللي جواه قبل ما يتحسب أي حاجة'))+'</div></div></div>'+
       '<button class="btn primary block" style="margin-top:10px" data-act="go" data-val="import">'+icon('down','sm')+T(' استقبل مصاريفه</button>')+
     '</div>';
@@ -6550,9 +6533,9 @@ async function rewrapForPin(header, dek, newPin){
   function parseDadFile(text){
     var obj;
     try { obj = JSON.parse(String(text||'')); }
-    catch(e){ impDraft = { err:T('الملف مش مقروء. اتأكدي إنك فتحتي الملف اللي بابا بعته زي ما هو.') }; render(); return; }
+    catch(e){ impDraft = { err:T('الملف مش مقروء. اتأكدي إنك فتحتي الملف اللي هو بعته زي ما هو.') }; render(); return; }
     if (!obj || obj.app !== DAD_FILE_APP || !Array.isArray(obj.expenses)){
-      impDraft = { err:T('الملف ده مش ملف مصاريف من تطبيق بابا.') }; render(); return;
+      impDraft = { err:T('الملف ده مش ملف مصاريف من تطبيقه.') }; render(); return;
     }
     var seen = {};
     S.expenses.forEach(function(x){ if (x.srcId) seen[x.srcId] = 1; });
@@ -6594,7 +6577,7 @@ async function rewrapForPin(header, dek, newPin){
         (d && d.err ? '<div class="note warn" style="margin-bottom:12px">'+esc(d.err)+'</div>' : '')+
         '<div class="card">'+
           '<div class="row"><div class="eicon dad">'+icon('down')+'</div>'+
-            T('<div class="grow"><div style="font-weight:800">اختاري ملف بابا</div>')+
+            T('<div class="grow"><div style="font-weight:800">اختاري ملفه</div>')+
             T('<div class="small muted">الملف اللي وصلك على واتساب اسمه بيبدأ بـ tadbira-dad</div></div></div>')+
           '<input type="file" id="imp-file" accept=".json,application/json" class="hide">'+
           '<button class="btn primary block" style="margin-top:12px" data-act="impfile">'+icon('down','sm')+T(' افتحي الملف من الجهاز</button>')+
