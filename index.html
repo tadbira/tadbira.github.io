@@ -603,6 +603,27 @@ body.dark .nav button.on{color:var(--emerald)}
 /* الذهبي للادخار والإنجازات */
 .tag.gold{background:var(--gold-l);color:var(--gold-d)}
 body.dark .tag.gold{color:var(--gold)}
+
+/* ================= المرحلة ١: الهيكل والتنقل ================= */
+#app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(min-width:900px){#app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}}
+.nav{padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--hair);
+  background:rgba(255,255,255,.97);backdrop-filter:saturate(1.4) blur(14px)}
+body.dark .nav{background:rgba(11,21,19,.97)}
+.nav .in{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:0 8px;background:transparent}
+body.dark .nav .in{background:transparent}
+.nav button{position:relative;min-height:54px;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:0;
+  border-radius:14px;color:var(--muted);transition:background .16s ease,color .16s ease}
+.nav button .ic{width:21px;height:21px;stroke-width:1.9}
+.nav button.on{color:var(--emerald-d);background:var(--emerald-l)}
+body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
+.nav button.on .ic{stroke-width:2.2}
+.nav button:active{transform:scale(.97)}
+.nav .dot{display:none}
+/* انتقال ناعم بين الشاشات */
+@keyframes tadFadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.screen{animation:tadFadeUp .22s cubic-bezier(.2,.7,.3,1)}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}.nav button:active{transform:none}}
 </style>
 </head>
 <body>
