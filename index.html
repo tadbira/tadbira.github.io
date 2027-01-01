@@ -1915,6 +1915,23 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "ماشي تمام": "on track",
  "صرف البيت": "household spending",
  "مصاريفك انت آخر ١٤ يوم:": "Your own spending, last 14 days:",
+ "المبلغ مش واضح": "Amount isn't clear",
+ "في الرسالة أكتر من رقم. اختار مبلغ العملية الصح، أو اكتبه.": "The message has more than one number. Pick the transaction amount, or type it.",
+ "اكتب المبلغ": "Type the amount",
+ "استخدم الرقم ده": "Use this number",
+ "اتقرأ": "read as",
+ "خصم — مصروف": "debit — expense",
+ "دخل — تحويل وارد": "income — incoming transfer",
+ "الرقم جنبه اسم العملة": "the number next to the currency",
+ "الرقم جنبه كلمة المبلغ": "the number next to an amount word",
+ "مفيش عملة — الرقم جنبه كلمة مبلغ": "no currency — number next to an amount word",
+ "الرقم الوحيد في الرسالة": "the only number in the message",
+ "أكتر من رقم — محتاج مراجعة": "more than one number — needs review",
+ "اتكتب بإيدك": "typed by hand",
+ "العملية دي إيه؟": "What is this transaction?",
+ "الرسالة فيها تحويل من غير ما تقول داخل ولا خارج. اختار.": "The message is a transfer but doesn't say in or out. Pick one.",
+ "مصروف — خرج منك": "Expense — money out",
+ "دخل — وصلك": "Income — money in",
  " (الثابتة جوه ماما)": " (fixed inside mom's)",
  " (بعد استبعاد <b class=\"num\">": " (after excluding <b class=\"num\">",
  " + ثابتة ": " + Fixed ",
@@ -1935,6 +1952,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  " اتعدى": " Exceeded",
  " اربط بالكود</button>": " Link with the code</button>",
  " ارجع لشاشة البيت (أنا)</button>": " Back to home (Me)</button>",
+ " استخدم الرقم ده": " Use this number",
  " استعادة نسخة احتياطية": " Restore a backup",
  " استعادة نسخة احتياطية</button>": " Restore a backup</button>",
  " استقبل مصاريف بابا</button>": " Receive dad's spending</button>",
@@ -2445,7 +2463,9 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "<div class=\"tiny muted\" style=\"margin-top:10px;text-align:center\">دي تبع إيه؟ دوسة واحدة وبتتسجل.</div>": "<div class=\"tiny muted\" style=\"margin-top:10px;text-align:center\">Which envelope? One tap and it's recorded.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:2px\">مصاريفك انت آخر ١٤ يوم: <b class=\"num\">": "<div class=\"tiny muted\" style=\"margin-top:2px\">Your own spending, last 14 days: <b class=\"num\">",
  "<div class=\"tiny muted\" style=\"margin-top:6px\">اتصرف ": "<div class=\"tiny muted\" style=\"margin-top:6px\">spent ",
+ "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">الرسالة فيها تحويل من غير ما تقول داخل ولا خارج. اختار.</div>": "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">The message is a transfer but doesn't say in or out. Pick one.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">ده تحويل داخل، يعني دخل مش مصروف.</div>": "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">This is an incoming transfer, so it's income, not an expense.</div>",
+ "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">في الرسالة أكتر من رقم. اختار مبلغ العملية الصح، أو اكتبه.</div>": "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">The message has more than one number. Pick the transaction amount, or type it.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">مجموع الظروف = إجمالي المصروف بالظبط.</div>": "<div class=\"tiny muted\" style=\"margin-top:6px;text-align:center\">The envelopes add up to exactly the total.</div>",
  "<div class=\"tiny muted\" style=\"margin-top:8px;line-height:1.8\">زر العين في أول كل شاشة بيخفي الرصيد المتبقي والإجماليات بس. مصاريف البنود والنسب بتفضل ظاهرة. كل دوسة تبدّل: يخفي أو يورّي.</div>": "<div class=\"tiny muted\" style=\"margin-top:8px;line-height:1.8\">The eye button at the top of each screen hides only the remaining balance and the totals. Item spending and percentages stay visible. Each tap toggles: hide or show.</div>",
  "<div class=\"tiny muted\">": "<div class=\"tiny muted\">",
@@ -2538,6 +2558,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
  "اتصرف فيه <b class=\"num\">": "Spent from it <b class=\"num\">",
  "اتضاف ": "Added ",
  "اتعدل: ": "Edited: ",
+ "اتقرأ ": "read as ",
  "اتقرا: ": "Read: ",
  "اتنقل ": "Moved ",
  "البصمة مش متاحة دلوقتي — استخدم الكود": "Fingerprint isn't available right now — Use the code",
@@ -3932,23 +3953,76 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
   }
   /* اتجاه العملية من الكلمات: صادر = خصم، وارد = دخل. اسم القناة (إنستا باي) مش اتجاه. */
   var CAP_OUT = /(خصم|تم الخصم|مدين|دفع|تم الدفع|مدفوع|شراء|مشتريات|سحب|مسحوب|فاتورة|تحويل صادر|حوالة صادرة|فيزا|ماستر|بطاقة|كارت|كارد|atm|pos|debit|deduct|purchase|payment|paid|charged|withdraw|transfer out|spent)/i;
-  var CAP_IN  = /(ايداع|إيداع|اضافة|إضافة|دائن|استلام|وارد|تحويل وارد|حوالة واردة|رصيد متاح|رصيدك|كاش باك|cashback|credit|deposit|received|refund|استرداد)/i;
+  var CAP_IN  = /(ايداع|إيداع|اضافة|إضافة|دائن|استلام|وارد|تحويل وارد|حوالة واردة|كاش باك|cashback|credit|deposit|received|refund|استرداد)/i;
   /* صيغ التحويل البنكي/إنستا باي: EGP قبل المبلغ، وتاريخ ووقت ومرجع */
   var CAP_TRANSFER = /(instapay|ipn|انستا|إنستا|انستاباي|إنستاباي|تحويل|transfer)/i;
   var CAP_REF = /\bRef\.?\s*[:#]?\s*([A-Za-z0-9]{4,})/i;
   var CAP_STAMP = /\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})\b(?:\s+|T)(\d{1,2}):(\d{2})/;
+  /* كلمات بتدل على المبلغ نفسه */
+  var CAP_AMT_KW = /(بمبلغ|مبلغ|قيمة|تم خصم|خصم|تم دفع|دفع|مدفوع|تم تحويل|حولت|تحويل بمبلغ|شراء|مشتريات|سحب|تم إيداع|إيداع|استلام|amount|transfer of|payment of|paid|debited|credited|purchase|withdraw)/i;
+  /* كلمات بتدل على رقم مش المبلغ: رصيد، رسوم، حد، مرجع، حساب، تاريخ، وقت */
+  /* كلمات قبل الرقم بتقول إنه مش مبلغ العملية (رصيد/رسوم/حد/مرجع/حساب) */
+  var CAP_ANTI = /(رصيد|الرصيد|رصيدك|المتاح|available|balance|بعد العملية|after the|الرسوم|رسوم|fees?|commission|عمولة|الحد الأقصى|الحد اليومي|limit|سعر الصرف|rate|exchange|رقم المرجع|المرجع|\bref\b|مرجع|كود|otp|password|حساب|account|xxx|آخر ٤|last 4)/i;
+  /* وبعد الرقم: تواريخ وأوقات بس (مش كلمات زي «حساب») */
+  var CAP_ANTI_AFTER = /^\s*(?:بتاريخ|on\s+\d|at\s+\d|الساعة|\d{1,2}:\d{2}|[-\/.]\d{1,2}[-\/.]\d{2,4})/i;
+
+  /* بيختار مبلغ العملية من النص. لو مش واضح بيرجع ambiguous بدل ما يخمّن. */
+  function capPickAmount(t){
+    var found = [];
+    function scan(re){
+      var m; while ((m = re.exec(t)) !== null){
+        var v = num(String(m[1]).replace(/,/g, ''));
+        if (!(v > 0)) continue;
+        var before = t.slice(Math.max(0, m.index - 25), m.index);
+        var after = t.slice(m.index + m[0].length, m.index + m[0].length + 12);
+        found.push({
+          v: v, at: m.index,
+          anti: CAP_ANTI.test(before) || CAP_ANTI_AFTER.test(after),
+          kw: CAP_AMT_KW.test(before)
+        });
+      }
+    }
+    scan(/([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(?:جنيه|جنية|ج\.م|EGP|LE|ريال|درهم)/gi);
+    scan(/(?:EGP|LE|USD|SAR|AED)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/gi);
+    /* شيل المكرر */
+    var seen = {}, cur = [];
+    found.forEach(function(c){ var k = c.at + ':' + c.v; if (!seen[k]) { seen[k] = 1; cur.push(c); } });
+
+    var clean = cur.filter(function(c){ return !c.anti; });
+    if (clean.length === 1) return { amount: clean[0].v, why:'currency', candidates: clean.map(function(c){ return c.v; }) };
+    if (clean.length > 1){
+      var kw = clean.filter(function(c){ return c.kw; });
+      if (kw.length === 1) return { amount: kw[0].v, why:'keyword', candidates: clean.map(function(c){ return c.v; }) };
+      return { ambiguous:true, why:'ambiguous', candidates: clean.map(function(c){ return c.v; }) };
+    }
+    /* كل الأرقام اللي جنبها عملة كانت مرصودة كرصيد/رسوم/حد/مرجع → مفيش عملية */
+    if (cur.length && !clean.length) return { reject:true, why:'not_transaction' };
+    /* مفيش عملة: رقم جنبه كلمة مبلغ */
+    var mk = t.match(/(?:بمبلغ|مبلغ|قيمة|amount of|transfer of)\s*(?:EGP|LE)?\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);
+    if (mk){
+      var v2 = num(String(mk[1]).replace(/,/g, ''));
+      if (v2 > 0) return { amount:v2, why:'keyword_only', candidates:[v2] };
+    }
+    var allNums = (t.match(/[0-9][0-9,]*(?:\.[0-9]{1,2})?/g) || []).map(function(x){ return num(x.replace(/,/g,'')); })
+      .filter(function(v){ return v > 0; });
+    var uniqNums = allNums.filter(function(v, i){ return allNums.indexOf(v) === i; });
+    if (uniqNums.length === 1) return { amount: uniqNums[0], why:'only_number', candidates: uniqNums };
+    return { ambiguous:true, why:'ambiguous', candidates: uniqNums.slice(0, 4) };
+  }
+
   function capParse(text){
     var t = arDigits(String(text||'')).replace(/\s+/g, ' ').trim();
     if (!t) return null;
     var out = CAP_OUT.test(t), inc = CAP_IN.test(t);
-    if (!out && !inc) return null;
-    var dir = out ? 'out' : 'in';              // خصم = مصروف، وارد/إيداع = دخل
-    var m = t.match(/([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*(?:جنيه|جنية|ج\.م|EGP|LE)/i);       // 62.50 EGP / 45.00 ج.م
-    if (!m) m = t.match(/(?:EGP|LE|USD|SAR|AED)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);        // EGP 62.50
-    if (!m) m = t.match(/(?:بمبلغ|مبلغ|amount of)\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i);
-    if (!m) return null;
-    var amt = num(String(m[1]).replace(/,/g, ''));
+    /* تحويل من غير كلمة صادر/وارد: منسجّلوش على العمياء — نسأل */
+    if (!out && !inc && !CAP_TRANSFER.test(t)) return null;
+    var dir = out ? 'out' : (inc ? 'in' : 'unknown');
+    var pick = capPickAmount(t);
+    if (pick.reject) return null;
+    if (pick.ambiguous) return { ambiguous:true, why:pick.why, candidates:pick.candidates, dir:dir, raw:t.slice(0,220), at:Date.now() };
+    var amt = pick.amount;
     if (!(amt > 0)) return null;
+    var m = { 0: String(amt) };
     /* تاريخ ووقت العملية لو مكتوبين في النص */
     var dateISO = '', timeTxt = '';
     var sm = t.match(CAP_STAMP);
@@ -3979,9 +4053,9 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
       if (!note) note = t.match(/ipn|instapay|انستا|إنستا/i) ? T('تحويل إنستا باي') : T('تحويل بنكي');
       if (!/وارد/.test(note)) note = note + T(' وارد');
     }
-    return { dir: dir, amount: amt, merchant: merchant, note: note, date: dateISO, time: timeTxt, ref: ref, raw: t.slice(0, 220), at: Date.now() };
+    return { dir: dir, amount: amt, why: pick.why, merchant: merchant, note: note, date: dateISO, time: timeTxt, ref: ref, raw: t.slice(0, 220), at: Date.now() };
   }
-  function capPush(o){ if (o && o.amount > 0) capQueue.push(o); }
+  function capPush(o){ if (o && (o.amount > 0 || o.ambiguous)) capQueue.push(o); }
   function capPoll(){
     try {
       if (window.TadbiraNative && window.TadbiraNative.pendingTx){
@@ -4015,6 +4089,26 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
       (it.date ? '<div class="tiny muted" style="margin-top:2px">'+esc(fmtDay(it.date))+(it.time?' · '+esc(it.time):'')+'</div>' : '')+
       (it.raw ? '<div class="tiny faint" style="margin-top:8px;line-height:1.6">'+esc(it.raw)+'</div>' : '')+'</div>';
 
+    if (it.ambiguous){
+      var cands = (it.candidates || []).slice(0, 4).map(function(v){
+        return '<button class="btn ghost" data-act="capamount" data-val="'+v+'">'+EGp(v)+'</button>';
+      }).join('');
+      openSheet(T('المبلغ مش واضح'),
+        head + T('<div class="tiny muted" style="margin-top:6px;text-align:center">في الرسالة أكتر من رقم. اختار مبلغ العملية الصح، أو اكتبه.</div>')+
+        '<div class="grid2" style="margin-top:10px;gap:8px">'+cands+'</div>'+
+        '<input class="input num" id="cap-manual" inputmode="decimal" placeholder="'+T('اكتب المبلغ')+'" style="margin-top:10px">',
+        '<button class="btn primary block" data-act="capmanual">'+icon('check','sm')+T(' استخدم الرقم ده')+'</button>'+
+        '<button class="btn ghost block" style="margin-top:8px" data-act="capskip">'+T('تجاهل')+'</button>');
+      return;
+    }
+    if (it.dir === 'unknown'){
+      openSheet(T('العملية دي إيه؟'),
+        head + T('<div class="tiny muted" style="margin-top:6px;text-align:center">الرسالة فيها تحويل من غير ما تقول داخل ولا خارج. اختار.</div>'),
+        '<button class="btn primary block" data-act="capasout">'+T('مصروف — خرج منك')+'</button>'+
+        '<button class="btn ghost block" style="margin-top:8px" data-act="capasin">'+T('دخل — وصلك')+'</button>'+
+        '<button class="btn ghost block" style="margin-top:8px" data-act="capskip">'+T('تجاهل')+'</button>');
+      return;
+    }
     if (it.dir === 'in'){
       openSheet(T('وصلك كذا — دخل'),
         head + T('<div class="tiny muted" style="margin-top:6px;text-align:center">ده تحويل داخل، يعني دخل مش مصروف.</div>'),
@@ -4069,6 +4163,7 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
   }
   /* تحويل اتجاه العملية: ده مصروف فعلًا / ده دخل */
   function capFlip(dir){
+    if (capQueue[0]) capQueue[0].why = 'manual';
     var it = capQueue[0];
     if (!it) return;
     it.dir = dir;
@@ -4095,7 +4190,14 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
     return [];
   }
   function capWhy(why){
-    var m = { ok:'اتقبل', no_keyword:'مفيش كلمة دفع في النص', income:'إيداع أو استلام — مش مصروف', no_amount:'مفيش مبلغ مكتوب', empty:'الإشعار فاضي', parse_error:'النص مش مفهوم' };
+    var m = {
+      ok:'اتقبل', out:'خصم — مصروف', in:'دخل — تحويل وارد',
+      currency:'الرقم جنبه اسم العملة', keyword:'الرقم جنبه كلمة المبلغ',
+      keyword_only:'مفيش عملة — الرقم جنبه كلمة مبلغ', only_number:'الرقم الوحيد في الرسالة',
+      ambiguous:'أكتر من رقم — محتاج مراجعة', manual:'اتكتب بإيدك',
+      no_keyword:'مفيش كلمة دفع في النص', income:'إيداع أو استلام — مش مصروف',
+      no_amount:'مفيش مبلغ مكتوب', empty:'الإشعار فاضي', parse_error:'النص مش مفهوم'
+    };
     return T(m[why] || why || '');
   }
   function caplogNote(){
@@ -4111,8 +4213,8 @@ body.dark .nav button.on{color:var(--emerald);background:var(--emerald-l)}
     return l.map(function(x){
       var t = new Date(x.at || Date.now());
       var hh = pad2(t.getHours())+':'+pad2(t.getMinutes());
-      return '<div class="item"><div class="grow"><div class="t" style="font-size:13px">'+esc((x.text||'').slice(0,80) || T('بدون نص'))+'</div>'+
-        '<div class="d">'+hh+' · '+esc(x.pkg||'')+' · '+esc(capWhy(x.why))+'</div></div>'+
+      return '<div class="item"><div class="grow"><div class="t" style="font-size:13px">'+esc((x.text||'').slice(0,140) || T('بدون نص'))+'</div>'+
+        '<div class="d">'+hh+' · '+esc(x.pkg||'')+' · '+esc(capWhy(x.why))+(x.amount?' · '+T('اتقرأ ')+EGp(x.amount):'')+'</div></div>'+
         '<div class="a">'+(x.ok ? '<span class="tag ok">'+T('اتقبل')+'</span>' : '<span class="tag exp">'+T('مرفوض')+'</span>')+'</div></div>';
     }).join('');
   }
@@ -7226,6 +7328,14 @@ async function rewrapForPin(header, dek, newPin){
         try { if (window.TadbiraNative && window.TadbiraNative.openNotifSettings) window.TadbiraNative.openNotifSettings(); else toast(T('ده بيشتغل في تطبيق الأندرويد بس')); } catch(e){ toast(T('ده بيشتغل في تطبيق الأندرويد بس')); }
         break;
       case 'capenv': capApply(val); break;
+      case 'capamount':
+        if (capQueue[0]){ capQueue[0].amount = num(val); capQueue[0].ambiguous = false; capQueue[0].why = 'manual'; }
+        closeSheet(true); setTimeout(capShow, 60); break;
+      case 'capmanual':
+        var mv = num(($('#cap-manual') || {}).value || 0);
+        if (!(mv > 0)){ toast(T('اكتب مبلغ صحيح')); break; }
+        if (capQueue[0]){ capQueue[0].amount = mv; capQueue[0].ambiguous = false; capQueue[0].why = 'manual'; }
+        closeSheet(true); setTimeout(capShow, 60); break;
       case 'capin': capApplyIn(); break;
       case 'delincome':
         S.incomes = (S.incomes||[]).filter(function(i){ return i.id !== val; });
