@@ -1,4 +1,4 @@
-var C = 'tadbira-v58';
+var C = 'tadbira-v59';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './splash.jpg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
